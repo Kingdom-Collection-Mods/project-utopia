@@ -204,6 +204,11 @@
  event_new_dawn_fascist.1.a: "Let the struggle continue"
  event_new_dawn_fascist.1.b: "The Industrialists rise"
  event_new_dawn_fascist.1.c: "The Bourgeoisie rise"
+ event_new_dawn_fascist.2.a: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetName]"
+ event_new_dawn_fascist.2.b: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetName]"
+ event_new_dawn_fascist.2.c: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetLanguageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetName]"
+ event_new_dawn_fascist.2.reroll: "Reroll"
+ event_new_dawn_fascist.2.no_target: "There is no suitable target"
 
  event_new_dawn_fascist.2.t: "A well organized Raid"
  event_new_dawn_fascist.2.d: "Our paramilitary groups have identified the [SCOPE.sPoliticalMovement('ut_fascist_raid_movement').GetName] as a target. We can intimidate its supporters into silence or provoke them into a more radical response."
