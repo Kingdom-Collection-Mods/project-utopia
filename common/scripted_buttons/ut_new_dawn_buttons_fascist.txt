@@ -534,6 +534,7 @@ je_ut_new_dawn_unite_heritage = {
 		set_variable = {
 			name = je_ut_new_dawn_unite_heritage_done
 		}
+		custom_tooltip = je_ut_new_dawn_unlock_unlock_world_war
 	}
 	
 	ai_chance = {
@@ -569,16 +570,15 @@ je_ut_new_dawn_expansionism = {
 		}
 		custom_tooltip = {
 			text = je_ut_new_dawn_expansionism_goal_tt
-			var:je_ut_new_dawn_expansionism_goal > root.num_states
+			var:je_ut_new_dawn_expansionism_goal < root.num_states
 		}
-		NOT = {
-			any_country = {
-				OR = {
-					NOT = { this = root }
-					NOT = { is_subject_of = root }
-				}
-				has_strategic_adjacency = root
-			}
+
+		
+		any_state = {
+			owner ?= root 
+			
+			NOT = { is_homeland_of_country_cultures = root }
+			count >= 4 
 		}
 	}
 
@@ -592,8 +592,60 @@ je_ut_new_dawn_expansionism = {
 		set_variable = {
 			name = je_ut_new_dawn_expansionism_done
 		}
+		custom_tooltip = je_ut_new_dawn_unlock_unlock_world_war
 	}
 	
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_ut_new_dawn_unlock_world_war = {
+	name = "je_ut_new_dawn_unlock_world_war"
+	desc = "je_ut_new_dawn_unlock_world_war_desc"
+
+	visible = {
+		NOT = {
+			has_variable = je_ut_new_dawn_unlock_world_war_done
+		}
+		OR = {
+			has_variable = je_ut_new_dawn_unite_heritage_done
+			has_variable = je_ut_new_dawn_expansionism_done
+		}
+	}
+
+	possible = {
+		OR = {
+			has_modifier = je_ut_new_dawn_fascist_petty_bourgeoisie_in_power_mod
+			has_modifier = je_ut_new_dawn_fascist_big_bourgeoisie_in_power_mod
+		}
+		custom_tooltip = {
+			text = new_dawn_ideology_required_points_tt
+			je:je_ut_new_dawn_fascist = { 
+				"scripted_bar_progress(je_ut_new_dawn_fascist_points_bar)" >= new_dawn_ideology_required_points
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = je_ut_new_dawn_unlock_world_war
+		set_variable = {
+			name = je_ut_new_dawn_unlock_world_war_done
+		}
+
+		if = {
+			limit = {
+				has_modifier = je_ut_new_dawn_fascist_petty_bourgeoisie_in_power_mod
+			}
+			custom_tooltip = je_ut_new_dawn_unlock_world_war
+			custom_tooltip = je_ut_new_dawn_unlock_world_war
+		}
+		else = {
+			custom_tooltip = je_ut_new_dawn_unlock_world_war
+			custom_tooltip = je_ut_new_dawn_unlock_world_war
+		}
+	}
+
 	ai_chance = {
 		value = 1
 	}
