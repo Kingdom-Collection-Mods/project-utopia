@@ -607,13 +607,17 @@ ut_democrat_enact_law_variants = {
 	}
 
 	when_taken = {
-		ig:ig_petty_bourgeoisie ?= {
-			is_in_government = yes
-		}
-		active_law:lawgroup_governance_principles ?= {
-			add_amendment = {
-				type = amendment_council_republic_democratic
-				sponsor = scope:petty_bourgeoisie_ig
+		if = {
+			limit = {
+				ig:ig_petty_bourgeoisie ?= {
+					is_in_government = yes
+				}
+			}
+			active_law:lawgroup_governance_principles ?= {
+				add_amendment = {
+					type = amendment_council_republic_democratic
+					sponsor = scope:petty_bourgeoisie_ig
+				}
 			}
 		}
 		custom_tooltip = {

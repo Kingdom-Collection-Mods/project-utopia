@@ -1192,14 +1192,14 @@ je_ut_new_dawn_pressure_points_bar = {
 			if = {
 				limit = {
 					has_modifier = ut_new_dawn_core_fascist_mod
-					je_ut_new_dawn_common_pressure_progress_from_war_support > 0
+					root.var:je_ut_new_dawn_common_pressure_progress_from_war_support > 0
 				}
 				multiply = 4
 			}
 			if = {
 				limit = {
-					has_modifier = ut_new_dawn_core_autocrat_mod
-					je_ut_new_dawn_common_pressure_progress_from_war_support > 0
+					has_modifier = ut_new_dawn_core_autocratic_mod
+					root.var:je_ut_new_dawn_common_pressure_progress_from_war_support > 0
 				}
 				multiply = 2
 			}
