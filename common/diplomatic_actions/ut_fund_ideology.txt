@@ -7,7 +7,7 @@ ut_fund_ideology = {
 	should_notify_third_parties = no
 
 	unlocking_technologies = {
-		union_new_mandates
+		union_trade
 	}
 
 	selectable = {
@@ -97,10 +97,8 @@ ut_fund_ideology = {
 				min = 0
 			}
 		}
-
-		monthly_effect = {
-			custom_tooltip = ut_fund_ideology_effect_progress
-			custom_tooltip = ut_fund_ideology_effect_focus
+		
+		accept_effect = {
 			if = {
 				limit = {
 					has_modifier = ut_new_dawn_core_autocratic_mod
@@ -224,6 +222,11 @@ ut_fund_ideology = {
 			else = {
 				custom_tooltip = utopia.error
 			}
+		}
+
+		monthly_effect = {
+			custom_tooltip = ut_fund_ideology_effect_progress
+			custom_tooltip = ut_fund_ideology_effect_focus
 		}
 
 		requirement_to_maintain = {

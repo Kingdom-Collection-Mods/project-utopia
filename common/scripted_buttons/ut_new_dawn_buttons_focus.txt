@@ -137,6 +137,19 @@ ut_new_dawn_fascist_focus = {
 			}
 			add = 5
 		}
+		
+		if = {
+			limit = {
+				any_diplomatically_relevant_country = {
+					has_modifier = ut_new_dawn_core_fascist_mod
+					has_diplomatic_pact = {
+						who = root
+						type = ut_fund_ideology
+					}
+				}
+			}
+			add = 50
+		}
 		#For Rule Start Era 4/5, so monarchies are more likely to choose autocrat focus then fascist
 		if = {
 			limit = {
@@ -227,6 +240,18 @@ ut_new_dawn_autocrat_focus = {
 				}
 			}
 			add = 20
+		}
+		if = {
+			limit = {
+				any_diplomatically_relevant_country = {
+					has_modifier = ut_new_dawn_core_autocrat_mod
+					has_diplomatic_pact = {
+						who = root
+						type = ut_fund_ideology
+					}
+				}
+			}
+			add = 50
 		}
 		if = {
 			limit = {
@@ -419,6 +444,18 @@ ut_new_dawn_democrat_focus = {
 			}
 			add = 10
 		}
+		if = {
+			limit = {
+				any_diplomatically_relevant_country = {
+					has_modifier = ut_new_dawn_core_democratic_mod
+					has_diplomatic_pact = {
+						who = root
+						type = ut_fund_ideology
+					}
+				}
+			}
+			add = 50
+		}
 	}
 }
 
@@ -595,6 +632,18 @@ ut_new_dawn_communist_focus = {
 				NOT = { has_technology_researched = anarchism }
 			}
 			add = -10
+		}
+		if = {
+			limit = {
+				any_diplomatically_relevant_country = {
+					has_modifier = ut_new_dawn_core_communist_mod
+					has_diplomatic_pact = {
+						who = root
+						type = ut_fund_ideology
+					}
+				}
+			}
+			add = 50
 		}
 	}
 }
