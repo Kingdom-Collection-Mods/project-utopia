@@ -1127,10 +1127,7 @@ ut_new_dawn_common_pressure_progress_monthly = {
 			}
 			else_if = {
 				limit = {
-					any_political_movement = {
-						is_insurrectionary = yes
-						political_movement_support < 0.10
-					}
+					political_movement_support < 0.10
 				}
 				ROOT = {
 					change_variable = {

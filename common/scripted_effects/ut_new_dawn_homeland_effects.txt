@@ -118,33 +118,31 @@ ut_spread_new_dawn_effect = {
 					has_modifier = ut_new_dawn_core_democratic_mod
 				}
 				scope:ut_united_heritage_opposing_country = {
-					je:je_ut_new_dawn = {
-						random_list = {
-							80 = {
-								add_journal_entry = {
-									type = je_ut_new_dawn_fascist
-								}
-								enact_law = law_type:law_ethnostate
+					random_list = {
+						80 = {
+							add_journal_entry = {
+								type = je_ut_new_dawn_fascist
 							}
-							10 = {
-								add_journal_entry = {
-									type = je_ut_new_dawn_autocratic
-								}
-								enact_law = law_type:law_autocracy
+							enact_law = law_type:law_ethnostate
+						}
+						10 = {
+							add_journal_entry = {
+								type = je_ut_new_dawn_autocratic
 							}
-							10 = {
-								add_journal_entry = {
-									type = je_ut_new_dawn_communist
+							enact_law = law_type:law_autocracy
+						}
+						10 = {
+							add_journal_entry = {
+								type = je_ut_new_dawn_communist
+							}
+							enact_law = law_type:law_council_republic
+							enact_law = law_type:law_labour_suffrage
+							random_list = {
+								50 = {
+									enact_law = law_type:law_command_economy
 								}
-								enact_law = law_type:law_council_republic
-								enact_law = law_type:law_labour_suffrage
-								random_list = {
-									50 = {
-										enact_law = law_type:law_command_economy
-									}
-									50 = {
-										enact_law = law_type:law_cooperative_ownership
-									}
+								50 = {
+									enact_law = law_type:law_cooperative_ownership
 								}
 							}
 						}
