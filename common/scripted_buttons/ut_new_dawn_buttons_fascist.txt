@@ -494,10 +494,12 @@ je_ut_new_dawn_unite_heritage = {
 		NOT = {
 			has_variable = je_ut_new_dawn_unite_heritage_done
 		}
+		NOT = {
+			has_variable = je_ut_new_dawn_expansionism_done
+		}
 	}
 
 	possible = {
-		always = no #disabled
 		custom_tooltip = {
 			text = new_dawn_ideology_required_points_tt
 			je:je_ut_new_dawn_fascist = { 
@@ -512,16 +514,16 @@ je_ut_new_dawn_unite_heritage = {
 			}
 		}
 
-		custom_tooltip = {
-			text = je_ut_new_dawn_unite_heritage_trigger_tt
-			
-		}
+		# custom_tooltip = {
+		# 	text = je_ut_new_dawn_unite_heritage_trigger_tt
+		# }
 		NOT = {
 			any_state = {
 				is_homeland_of_country_cultures = root
 				NOT = { owner ?= root }
 			}
 		}
+		has_law_or_variant = law_type:law_ethnostate
 	}
 
 	effect = {
@@ -551,10 +553,12 @@ je_ut_new_dawn_expansionism = {
 		NOT = {
 			has_variable = je_ut_new_dawn_expansionism_done
 		}
+		NOT = {
+			has_variable = je_ut_new_dawn_unite_heritage_done
+		}
 	}
 
 	possible = {
-		always = no #disabled
 		custom_tooltip = {
 			text = new_dawn_ideology_required_points_tt
 			je:je_ut_new_dawn_fascist = { 
@@ -570,7 +574,7 @@ je_ut_new_dawn_expansionism = {
 		}
 		custom_tooltip = {
 			text = je_ut_new_dawn_expansionism_goal_tt
-			var:je_ut_new_dawn_expansionism_goal < root.num_states
+			var:je_ut_new_dawn_expansionism_goal <= root.num_states
 		}
 
 		
@@ -578,7 +582,7 @@ je_ut_new_dawn_expansionism = {
 			owner ?= root 
 			
 			NOT = { is_homeland_of_country_cultures = root }
-			count >= 4 
+			count >= 10
 		}
 	}
 
