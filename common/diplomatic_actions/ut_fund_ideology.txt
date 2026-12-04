@@ -23,6 +23,108 @@ ut_fund_ideology = {
 		}
 		highest_overlapping_interest_tier = { target = scope:target_country value >= 1 }
 	}
+		
+	accept_effect = {
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_autocratic_mod
+			}
+			scope:target_country = {
+				if = {
+					limit = {
+						NOT = {
+							has_modifier = ut_new_dawn_focus_recently_changed
+						}
+					}
+					
+					hidden_effect = {
+						remove_modifier = je_ut_new_dawn_autocrat_focus
+						remove_modifier = je_ut_new_dawn_democrat_focus
+						remove_modifier = je_ut_new_dawn_communist_focus
+						remove_modifier = je_ut_new_dawn_fascist_focus
+					}
+					add_modifier = {
+						name = je_ut_new_dawn_autocrat_focus
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_democratic_mod
+			}
+			scope:target_country = {
+				if = {
+					limit = {
+						NOT = {
+							has_modifier = ut_new_dawn_focus_recently_changed
+						}
+					}
+					
+					hidden_effect = {
+						remove_modifier = je_ut_new_dawn_autocrat_focus
+						remove_modifier = je_ut_new_dawn_democrat_focus
+						remove_modifier = je_ut_new_dawn_communist_focus
+						remove_modifier = je_ut_new_dawn_fascist_focus
+					}
+					add_modifier = {
+						name = je_ut_new_dawn_democrat_focus
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_fascist_mod
+			}
+			scope:target_country = {
+				if = {
+					limit = {
+						NOT = {
+							has_modifier = ut_new_dawn_focus_recently_changed
+						}
+					}
+					
+					hidden_effect = {
+						remove_modifier = je_ut_new_dawn_autocrat_focus
+						remove_modifier = je_ut_new_dawn_democrat_focus
+						remove_modifier = je_ut_new_dawn_communist_focus
+						remove_modifier = je_ut_new_dawn_fascist_focus
+					}
+					add_modifier = {
+						name = je_ut_new_dawn_fascist_focus
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_communist_mod
+			}
+			scope:target_country = {
+				if = {
+					limit = {
+						NOT = {
+							has_modifier = ut_new_dawn_focus_recently_changed
+						}
+					}
+					
+					hidden_effect = {
+						remove_modifier = je_ut_new_dawn_autocrat_focus
+						remove_modifier = je_ut_new_dawn_democrat_focus
+						remove_modifier = je_ut_new_dawn_communist_focus
+						remove_modifier = je_ut_new_dawn_fascist_focus
+					}
+					add_modifier = {
+						name = je_ut_new_dawn_communist_focus
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = utopia.error
+		}
+	}
 
 	pact = {
 		cost = 100
@@ -97,30 +199,15 @@ ut_fund_ideology = {
 				min = 0
 			}
 		}
-		
-		accept_effect = {
+
+		monthly_effect = {
+			custom_tooltip = ut_fund_ideology_effect_focus
+			custom_tooltip = ut_fund_ideology_effect_progress
 			if = {
 				limit = {
 					has_modifier = ut_new_dawn_core_autocratic_mod
 				}
 				scope:target_country = {
-					if = {
-						limit = {
-							NOT = {
-								has_modifier = ut_new_dawn_focus_recently_changed
-							}
-						}
-						
-						hidden_effect = {
-							remove_modifier = je_ut_new_dawn_autocrat_focus
-							remove_modifier = je_ut_new_dawn_democrat_focus
-							remove_modifier = je_ut_new_dawn_communist_focus
-							remove_modifier = je_ut_new_dawn_fascist_focus
-						}
-						add_modifier = {
-							name = je_ut_new_dawn_autocrat_focus
-						}
-					}
 					je:je_ut_new_dawn = {
 						add_progress = {
 							name = ut_new_dawn_autocrat_bar
@@ -134,23 +221,6 @@ ut_fund_ideology = {
 					has_modifier = ut_new_dawn_core_democratic_mod
 				}
 				scope:target_country = {
-					if = {
-						limit = {
-							NOT = {
-								has_modifier = ut_new_dawn_focus_recently_changed
-							}
-						}
-						
-						hidden_effect = {
-							remove_modifier = je_ut_new_dawn_autocrat_focus
-							remove_modifier = je_ut_new_dawn_democrat_focus
-							remove_modifier = je_ut_new_dawn_communist_focus
-							remove_modifier = je_ut_new_dawn_fascist_focus
-						}
-						add_modifier = {
-							name = je_ut_new_dawn_democrat_focus
-						}
-					}
 					je:je_ut_new_dawn = {
 						add_progress = {
 							name = ut_new_dawn_democrat_bar
@@ -164,23 +234,6 @@ ut_fund_ideology = {
 					has_modifier = ut_new_dawn_core_fascist_mod
 				}
 				scope:target_country = {
-					if = {
-						limit = {
-							NOT = {
-								has_modifier = ut_new_dawn_focus_recently_changed
-							}
-						}
-						
-						hidden_effect = {
-							remove_modifier = je_ut_new_dawn_autocrat_focus
-							remove_modifier = je_ut_new_dawn_democrat_focus
-							remove_modifier = je_ut_new_dawn_communist_focus
-							remove_modifier = je_ut_new_dawn_fascist_focus
-						}
-						add_modifier = {
-							name = je_ut_new_dawn_fascist_focus
-						}
-					}
 					je:je_ut_new_dawn = {
 						add_progress = {
 							name = ut_new_dawn_fascist_bar
@@ -194,23 +247,6 @@ ut_fund_ideology = {
 					has_modifier = ut_new_dawn_core_communist_mod
 				}
 				scope:target_country = {
-					if = {
-						limit = {
-							NOT = {
-								has_modifier = ut_new_dawn_focus_recently_changed
-							}
-						}
-						
-						hidden_effect = {
-							remove_modifier = je_ut_new_dawn_autocrat_focus
-							remove_modifier = je_ut_new_dawn_democrat_focus
-							remove_modifier = je_ut_new_dawn_communist_focus
-							remove_modifier = je_ut_new_dawn_fascist_focus
-						}
-						add_modifier = {
-							name = je_ut_new_dawn_communist_focus
-						}
-					}
 					je:je_ut_new_dawn = {
 						add_progress = {
 							name = ut_new_dawn_communist_bar
@@ -222,11 +258,6 @@ ut_fund_ideology = {
 			else = {
 				custom_tooltip = utopia.error
 			}
-		}
-
-		monthly_effect = {
-			custom_tooltip = ut_fund_ideology_effect_progress
-			custom_tooltip = ut_fund_ideology_effect_focus
 		}
 
 		requirement_to_maintain = {
