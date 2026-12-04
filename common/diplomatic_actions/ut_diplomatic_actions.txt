@@ -604,6 +604,7 @@ ut_new_dawn_prepare_for_world_war = {
 			NOT = { this = root }
 			NOT = { is_country_type = decentralized }
 			is_subject = no
+			country_rank >= rank_value:minor_power
 		}
 	}
 
@@ -615,6 +616,7 @@ ut_new_dawn_prepare_for_world_war = {
 		is_diplomatic_play_target = no
 		has_strategic_adjacency = scope:target_country
 		scope:target_country = {
+			NOT = { has_modifier = ut_new_dawn_core_fascist_mod }
 			NOT = { is_subject_of = root }
 			is_at_war = no
 			is_revolutionary = no
@@ -637,6 +639,9 @@ ut_new_dawn_prepare_for_world_war = {
 			name = ut_new_dawn_world_war_progress
 			value = 0
 		}
+		add_contextless_journal_entry = je_ut_new_dawn_world_war_alignment
+		
+				
 		#todo remove only for debug play
 		if = {
 			limit = {
@@ -644,18 +649,32 @@ ut_new_dawn_prepare_for_world_war = {
 			}
 			add_technology_researched = multilateral_alliances
 		}
-		add_contextless_journal_entry = je_ut_new_dawn_world_war_alignment
 	}
 
+	#should happen all that often by ai, will be tested further
 	ai = {
 		evaluation_chance = {
-			value = 0
+			value = 0.01
 		}
+
 		will_propose = {
-			always = no
+			country_rank >= rank_value:major_power
+			scope:target_country = {
+				any_scope_state = {
+					is_homeland_of_country_cultures = root
+				}
+			}
 		}
+
 		propose_score = {
-			value = 0
+			value = 1
+
+			if = {
+				limit = {
+					country_rank >= rank_value:great_power
+				}
+				add = 10
+			}
 		}
 	}
 }

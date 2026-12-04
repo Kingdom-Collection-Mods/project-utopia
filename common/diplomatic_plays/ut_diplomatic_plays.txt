@@ -36,19 +36,11 @@ dp_ut_world_war = {
 	texture = "gfx/interface/icons/war_goals/annex_country.dds"
 
 	selectable_in_lens = {
-		aggressive_diplomatic_plays_permitted = yes
+		always = no
 	}
 
 	possible = {
-		NOT = { is_country_type = decentralized }
-		aggressive_diplomatic_plays_permitted = yes
-		NOT = { is_subject_of = scope:target_country }
-		scope:target_country = {
-			NOT = { is_country_type = decentralized }
-			NOT = { is_subject_of = root }
-			country_rank <= rank_value:insignificant_power
-		}
-		diplomatic_play_has_no_relations_blockers = yes
+		always = no #manually started by journal entry
 	}
 
 	ai_acceptance_max = 75

@@ -1,4 +1,4 @@
-﻿je_ut_new_dawn_world_war_alignment = {
+je_ut_new_dawn_world_war_alignment = {
 	icon = "gfx/interface/icons/new_dawn_icons/ut_nd_fascist.dds"
 	group = je_group_global_international_situations
 
@@ -112,17 +112,27 @@
 			global_var:ut_new_dawn_world_war_target = {
 				save_scope_as = ut_world_war_target
 			}
-
 			global_var:ut_new_dawn_world_war_initiator = {
+				save_scope_as = ut_world_war_initiator
+			}
+
+			scope:ut_world_war_initiator = {
 				create_diplomatic_play = {
 					type = dp_ut_world_war
 					target_country = scope:ut_world_war_target
+
+					add_war_goal = {
+						holder = scope:ut_world_war_target
+						type = regime_change
+						target_country = scope:ut_world_war_initiator
+						primary_demand = yes
+					}
 				}
 
 				random_diplomatic_play = {
 					limit = {
 						is_diplomatic_play_type = dp_ut_world_war
-						initiator = root
+						initiator = scope:ut_world_war_initiator
 						target = scope:ut_world_war_target
 					}
 					save_scope_as = ut_world_war_play
