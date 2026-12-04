@@ -148,8 +148,8 @@
 		trigger = {
 			custom_tooltip = {
 				text = je_ut_new_dawn_condition_tt
-				has_variable = je_ut_new_dawn_done #Can only ever complete upon finishing the Cement the Rightful ideology journal entry.
 				always = no
+				has_variable = je_ut_new_dawn_done #Can only ever complete upon finishing the Cement the Rightful ideology journal entry.
 			}
 		}
 		effect = {
