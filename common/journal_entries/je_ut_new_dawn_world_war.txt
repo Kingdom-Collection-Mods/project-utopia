@@ -56,7 +56,7 @@
 	map_color = {
 		if = {
 			limit = { owner ?= { this ?= global_var:ut_new_dawn_world_war_target } }
-			value = ut_democrat_blue
+			value = ut_autocrat_blue
 		}
 		else_if = {
 			limit = {
@@ -71,7 +71,7 @@
 		}
 		else_if = {
 			limit = { owner ?= { this ?= global_var:ut_new_dawn_world_war_initiator } }
-			value = ut_fascist_green
+			value = ut_fascist_dark_green
 		}
 		else_if = {
 			limit = {

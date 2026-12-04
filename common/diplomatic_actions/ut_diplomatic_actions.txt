@@ -451,6 +451,8 @@ ut_new_dawn_start_propaganda_campaign = {
 	
 	potential = {
 		scope:target_country = {
+			
+			ut_is_country_on_same_continent_as_root = yes
 			is_subject = no
 			NOT = { has_journal_entry = ut_je_propaganda_target }
 			NOT = { has_modifier = ut_propaganda_communist_mod }
@@ -625,6 +627,7 @@ ut_new_dawn_prepare_for_world_war = {
 		NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
 		NOT = { has_treaty_guarantee_independence_with = { TARGET = scope:target_country } }
 		scope:target_country = {
+			ut_is_country_on_same_continent_as_root = yes
 			NOT = { has_modifier = ut_new_dawn_core_fascist_mod }
 			NOT = { is_subject_of = root }
 			is_at_war = no
