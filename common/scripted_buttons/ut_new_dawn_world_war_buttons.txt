@@ -165,6 +165,15 @@ ut_new_dawn_world_war_join_target = {
 		}
 		if = {
 			limit = {
+				has_modifier = ut_new_dawn_core_communist_mod
+				global_var:ut_new_dawn_world_war_target = {
+					has_modifier = ut_new_dawn_core_communist_mod
+				}
+			}
+			add = 10
+		}
+		if = {
+			limit = {
 				any_rival_country = {
 					global_var:ut_new_dawn_world_war_initiator ?= this
 				}
