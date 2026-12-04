@@ -511,6 +511,8 @@ je_ut_new_dawn_unite_heritage = {
 			OR = {
 				has_modifier = je_ut_new_dawn_fascist_outlaw_communists_mod
 				has_modifier = je_ut_new_dawn_fascist_form_paramilitary_groups_mod
+				has_modifier = je_ut_new_dawn_fascist_conformity_mod
+				has_variable = je_ut_new_dawn_unite_heritage_done
 			}
 		}
 
@@ -568,6 +570,8 @@ je_ut_new_dawn_expansionism = {
 		custom_tooltip = {
 			text = new_dawn_ideology_any_previous_milestone_done_tt
 			OR = {
+				has_modifier = je_ut_new_dawn_fascist_outlaw_communists_mod
+				has_modifier = je_ut_new_dawn_fascist_form_paramilitary_groups_mod
 				has_modifier = je_ut_new_dawn_fascist_conformity_mod
 				has_variable = je_ut_new_dawn_unite_heritage_done
 			}

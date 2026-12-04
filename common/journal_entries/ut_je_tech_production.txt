@@ -695,6 +695,13 @@ ut_je_research_institute_founding = {
 		always = yes
 	}
 
+	immediate = {
+		set_variable = {
+			name = ut_research_institute_found_var
+			value = 0
+		}
+	}
+
 	on_monthly_pulse = {
 		effect = {
 			change_variable = {

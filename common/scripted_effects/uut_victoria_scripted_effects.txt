@@ -764,7 +764,7 @@ ut_new_dawn_common_start_phase_2 = {
 	add_journal_entry = {
 		type = je_ut_new_dawn_core_abilities
 	}
-	set_variable = { name = je_ut_new_dawn_core_progress value = 0 }
+	set_variable = { name = je_ut_new_dawn_core_progress value = 50 }
 
 	#base
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_sol_yoy value = 0 }
