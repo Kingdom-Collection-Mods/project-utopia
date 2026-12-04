@@ -1,0 +1,201 @@
+﻿ut_new_dawn_world_war_join_initiator = {
+	name = "ut_new_dawn_world_war_join_initiator"
+	desc = "ut_new_dawn_world_war_join_initiator_desc"
+
+	visible = { ut_new_dawn_world_war_can_choose = yes }
+	possible = {
+		NOT = { has_variable = ut_new_dawn_world_war_supports_initiator }
+		NOT = { global_var:ut_new_dawn_world_war_initiator ?= this }
+		NOT = { global_var:ut_new_dawn_world_war_target ?= this }
+	}
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_technology_researched = multilateral_alliances }
+			}
+			add_technology_researched = multilateral_alliances
+		}
+		remove_variable = ut_new_dawn_world_war_supports_target
+		remove_variable = ut_new_dawn_world_war_neutral
+		set_variable = ut_new_dawn_world_war_supports_initiator
+		save_scope_as = ut_world_war_choosing_country
+		global_var:ut_new_dawn_world_war_initiator = {
+			trigger_event = { id = ut_new_dawn_world_war.1 popup = yes }
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_treaty_alliance_with = { TARGET = global_var:ut_new_dawn_world_war_initiator }
+				}
+			}
+			create_treaty = {
+				first_country = root
+				second_country = global_var:ut_new_dawn_world_war_initiator
+
+				is_draft = no
+				binding_period = { years = 1 }
+
+				articles_to_create = {
+					{
+						article = alliance
+					}
+				}
+			}
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_treaty_alliance_with = { TARGET = global_var:ut_new_dawn_world_war_initiator }
+			}
+			add = 100
+		}
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_fascist_mod
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_autocratic_mod
+			}
+			add = 1
+		}
+		if = {
+			limit = { ut_new_dawn_world_war_has_chosen_side = yes }
+			multiply = 0
+		}
+	}
+}
+
+ut_new_dawn_world_war_join_target = {
+	name = "ut_new_dawn_world_war_join_target"
+	desc = "ut_new_dawn_world_war_join_target_desc"
+
+	visible = { ut_new_dawn_world_war_can_choose = yes }
+	possible = {
+		NOT = { has_variable = ut_new_dawn_world_war_supports_target }
+		NOT = { global_var:ut_new_dawn_world_war_initiator ?= this }
+		NOT = { global_var:ut_new_dawn_world_war_target ?= this }
+	}
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_technology_researched = multilateral_alliances }
+			}
+			add_technology_researched = multilateral_alliances
+		}
+		remove_variable = ut_new_dawn_world_war_supports_initiator
+		remove_variable = ut_new_dawn_world_war_neutral
+		set_variable = ut_new_dawn_world_war_supports_target
+		save_scope_as = ut_world_war_choosing_country
+		global_var:ut_new_dawn_world_war_initiator = {
+			trigger_event = { id = ut_new_dawn_world_war.3 popup = yes }
+		}
+		if = {
+			limit = {
+				NOT = { has_treaty_alliance_with = { TARGET = global_var:ut_new_dawn_world_war_target } }
+				NOT = { has_treaty_defensive_pact_with = { TARGET = global_var:ut_new_dawn_world_war_target } }
+			}
+			create_treaty = {
+				first_country = root
+				second_country = global_var:ut_new_dawn_world_war_target
+
+				is_draft = no
+				binding_period = { years = 2 }
+
+				articles_to_create = {
+					{
+						article = defensive_pact
+					}
+				}
+			}
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_democratic_mod
+				global_var:ut_new_dawn_world_war_target = {
+					ut_is_country_on_same_continent_as_root = yes
+				}
+			}
+			add = 100
+		}
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_democratic_mod
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_communist_mod
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				any_rival_country = {
+					global_var:ut_new_dawn_world_war_initiator ?= this
+				}
+			}
+			add = 20
+		}
+		if = {
+			limit = { ut_new_dawn_world_war_has_chosen_side = yes }
+			multiply = 0
+		}
+	}
+}
+
+ut_new_dawn_world_war_declare_neutrality = {
+	name = "ut_new_dawn_world_war_declare_neutrality"
+	desc = "ut_new_dawn_world_war_declare_neutrality_desc"
+
+	visible = { ut_new_dawn_world_war_can_choose = yes }
+	possible = {
+		NOT = { has_variable = ut_new_dawn_world_war_neutral }
+		NOT = { global_var:ut_new_dawn_world_war_initiator ?= this }
+		NOT = { global_var:ut_new_dawn_world_war_target ?= this }
+	}
+	effect = {
+		remove_variable = ut_new_dawn_world_war_supports_initiator
+		remove_variable = ut_new_dawn_world_war_supports_target
+		set_variable = ut_new_dawn_world_war_neutral
+		save_scope_as = ut_world_war_choosing_country
+		if = {
+			limit = {
+				country_rank >= rank_value:major_power
+			}
+			global_var:ut_new_dawn_world_war_initiator = {
+				trigger_event = { id = ut_new_dawn_world_war.4 popup = yes }
+			}
+		}
+		je:je_ut_new_dawn_world_war_alignment = {
+			remove_involved_country = ROOT
+		}
+	}
+	ai_chance = {
+		value = 1
+		if = {
+			limit = {
+				country_rank = rank_value:major_power
+			}
+			multiply = 2
+		}
+		if = {
+			limit = {
+				country_rank < rank_value:major_power
+			}
+			multiply = 10
+		}
+		if = {
+			limit = { ut_new_dawn_world_war_has_chosen_side = yes }
+			multiply = 0
+		}
+	}
+}

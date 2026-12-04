@@ -1,0 +1,77 @@
+﻿namespace = ut_new_dawn_world_war
+
+#support initiator
+ut_new_dawn_world_war.1 = {
+	type = country_event
+	placement = ROOT
+	duration = 3
+	icon = "gfx/interface/icons/new_dawn_icons/ut_nd_fascist.dds"
+	title = ut_new_dawn_world_war.1.t
+	desc = ut_new_dawn_world_war.1.d
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	option = {
+		name = ut_new_dawn_world_war.1.a
+		default_option = yes
+	}
+}
+
+#end of je
+ut_new_dawn_world_war.2 = {
+	type = country_event
+	placement = ROOT
+	duration = 3
+	icon = "gfx/interface/icons/new_dawn_icons/ut_nd_fascist.dds"
+	title = ut_new_dawn_world_war.2.t
+	desc = ut_new_dawn_world_war.2.d
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	option = {
+		name = ut_new_dawn_world_war.2.a
+		default_option = yes
+	}
+}
+
+#support target
+ut_new_dawn_world_war.3 = {
+	type = country_event
+	placement = ROOT
+	duration = 3
+	icon = "gfx/interface/icons/new_dawn_icons/ut_nd_fascist.dds"
+	title = ut_new_dawn_world_war.3.t
+	desc = ut_new_dawn_world_war.3.d
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	option = {
+		name = ut_new_dawn_world_war.3.a
+		default_option = yes
+	}
+}
+
+#declares neutrality
+ut_new_dawn_world_war.4 = {
+	type = country_event
+	placement = ROOT
+	duration = 3
+	icon = "gfx/interface/icons/new_dawn_icons/ut_nd_fascist.dds"
+	title = ut_new_dawn_world_war.4.t
+	desc = ut_new_dawn_world_war.4.d
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	option = {
+		name = ut_new_dawn_world_war.4.a
+		default_option = yes
+	}
+}

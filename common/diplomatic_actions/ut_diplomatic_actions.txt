@@ -584,6 +584,82 @@ ut_new_dawn_start_propaganda_campaign = {
 	}
 }
 
+ut_new_dawn_prepare_for_world_war = {
+	groups = {
+		general
+	}
+	requires_approval = no
+
+	selectable = {
+		is_player = yes
+		NOT = { is_country_type = decentralized }
+		has_modifier = ut_new_dawn_core_fascist_mod
+		NOT = { has_global_variable = ut_new_dawn_world_war_progress }
+	}
+
+	potential = {
+		NOT = { has_global_variable = ut_new_dawn_world_war_initiator }
+		is_subject = no
+		scope:target_country = {
+			NOT = { this = root }
+			NOT = { is_country_type = decentralized }
+			is_subject = no
+		}
+	}
+
+	possible = {
+		is_at_war = no
+		is_revolutionary = no
+		is_secessionist = no
+		is_diplomatic_play_initiator = no
+		is_diplomatic_play_target = no
+		has_strategic_adjacency = scope:target_country
+		scope:target_country = {
+			NOT = { is_subject_of = root }
+			is_at_war = no
+			is_revolutionary = no
+			is_secessionist = no
+			is_diplomatic_play_initiator = no
+			is_diplomatic_play_target = no
+		}
+	}
+
+	accept_effect = {
+		set_global_variable = {
+			name = ut_new_dawn_world_war_initiator
+			value = root
+		}
+		set_global_variable = {
+			name = ut_new_dawn_world_war_target
+			value = scope:target_country
+		}
+		set_global_variable = {
+			name = ut_new_dawn_world_war_progress
+			value = 0
+		}
+		#todo remove only for debug play
+		if = {
+			limit = {
+				NOT = { has_technology_researched = multilateral_alliances }
+			}
+			add_technology_researched = multilateral_alliances
+		}
+		add_contextless_journal_entry = je_ut_new_dawn_world_war_alignment
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0
+		}
+		will_propose = {
+			always = no
+		}
+		propose_score = {
+			value = 0
+		}
+	}
+}
+
 ut_share_nuclear_power_research = {
 	groups= {
 		general
