@@ -4791,6 +4791,8 @@ event_new_dawn.800 = {
 	trigger = {
 		is_player = no
 		is_at_war = no
+		is_revolutionary = no
+		is_secessionist = no
 		any_diplomatically_relevant_country = {
 			ut_unite_homeland_target_trigger = yes
 		}
