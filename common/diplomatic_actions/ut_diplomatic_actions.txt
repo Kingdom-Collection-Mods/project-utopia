@@ -1,4 +1,4 @@
-﻿ut_humiliate_power_bloc_goal = {
+ut_humiliate_power_bloc_goal = {
 	groups= {
 		general
 	}
@@ -591,11 +591,15 @@ ut_new_dawn_prepare_for_world_war = {
 	requires_approval = no
 
 	selectable = {
-		is_player = yes
+		has_technology_researched = multilateral_alliances
 		NOT = { is_country_type = decentralized }
 		has_modifier = ut_new_dawn_core_fascist_mod
 		NOT = { has_global_variable = ut_new_dawn_world_war_progress }
 		NOT = { has_global_variable = ut_new_dawn_prepare_for_world_war_cooldown }
+		OR = {
+			has_variable = je_ut_new_dawn_unite_heritage_done
+			has_variable = je_ut_new_dawn_expansionism_done
+		}
 	}
 
 	potential = {
@@ -715,14 +719,6 @@ ut_new_dawn_prepare_for_world_war = {
 		add_global_variable = {
 			name = ut_new_dawn_prepare_for_world_war_cooldown
 			years = 2
-		}
-				
-		#todo remove only for debug play
-		if = {
-			limit = {
-				NOT = { has_technology_researched = multilateral_alliances }
-			}
-			add_technology_researched = multilateral_alliances
 		}
 	}
 

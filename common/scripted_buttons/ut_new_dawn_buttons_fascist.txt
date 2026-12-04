@@ -580,8 +580,7 @@ je_ut_new_dawn_expansionism = {
 			text = je_ut_new_dawn_expansionism_goal_tt
 			var:je_ut_new_dawn_expansionism_goal <= root.num_states
 		}
-
-		
+		has_law_or_variant = law_type:law_slave_trade		
 		any_state = {
 			owner ?= root 
 			
@@ -613,6 +612,8 @@ je_ut_new_dawn_unlock_world_war = {
 	desc = "je_ut_new_dawn_unlock_world_war_desc"
 
 	visible = {
+		#currently not used, diplomatic action instantly unlocked by milestone completion
+		always = no 
 		NOT = {
 			has_variable = je_ut_new_dawn_unlock_world_war_done
 		}
