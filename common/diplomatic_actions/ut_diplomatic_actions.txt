@@ -602,13 +602,6 @@ ut_new_dawn_prepare_for_world_war = {
 			has_modifier = je_ut_new_dawn_unite_heritage_mod
 			has_modifier = je_ut_new_dawn_expansionism_mod
 		}
-		
-		custom_tooltip = {
-			text = new_dawn_ideology_required_points_tt
-			je:je_ut_new_dawn_fascist = { 
-				"scripted_bar_progress(je_ut_new_dawn_fascist_points_bar)" >= new_dawn_ideology_required_points
-			}
-		}
 	}
 
 	potential = {
@@ -619,6 +612,13 @@ ut_new_dawn_prepare_for_world_war = {
 			NOT = { is_country_type = decentralized }
 			is_subject = no
 			country_rank >= rank_value:minor_power
+		}
+		
+		custom_tooltip = {
+			text = new_dawn_ideology_required_points_tt
+			je:je_ut_new_dawn_fascist = { 
+				"scripted_bar_progress(je_ut_new_dawn_fascist_points_bar)" >= new_dawn_ideology_required_points
+			}
 		}
 	}
 
