@@ -1643,10 +1643,16 @@ je_ut_new_dawn_fascist = {
 				remove_modifier = je_ut_new_dawn_fascist_form_paramilitary_groups_mod
 			}
 
+			if = {
+				limit = { has_modifier = je_ut_new_dawn_fascist_volksgemeinschaft_mod }
+				remove_modifier = je_ut_new_dawn_fascist_volksgemeinschaft_mod
+			}
+
 			hidden_effect = {
 				remove_modifier = je_ut_new_dawn_fascist_outlaw_communists_ability_mod
 				remove_modifier = je_ut_new_dawn_fascist_conformity_ability_mod
 				remove_modifier = je_ut_new_dawn_fascist_form_paramilitary_groups_ability_mod
+				remove_modifier = je_ut_new_dawn_fascist_volksgemeinschaft_ability_mod
 
 				remove_modifier = ut_new_dawn_core_external_cooperative_focus_mod
 				remove_modifier = ut_new_dawn_core_external_offensive_focus_mod
