@@ -2,6 +2,7 @@
  je_group_utopia_global: "New Dawn: Global"
  je_ut_new_dawn_world_war_alignment: "The Gathering Storm"
  je_ut_new_dawn_world_war_alignment_reason: "[GetGlobalVariable('ut_new_dawn_world_war_initiator').GetCountry.GetName] is preparing a diplomatic play against [GetGlobalVariable('ut_new_dawn_world_war_target').GetCountry.GetName]. Independent countries can choose a side before it begins. When preparations are complete, the diplomatic play starts automatically."
+ je_ut_new_dawn_world_war_alignment_goal: "Prepare 6 months for invasion"
  ut_new_dawn_prepare_for_world_war: "Prepare for Invasion"
  ut_new_dawn_prepare_for_world_war_desc: "Begin a year of preparations for an annex country diplomatic play against the target country while other countries choose their alignment."
  ut_new_dawn_prepare_for_world_war_action_notification_name: "$ut_new_dawn_prepare_for_world_war$ Started"

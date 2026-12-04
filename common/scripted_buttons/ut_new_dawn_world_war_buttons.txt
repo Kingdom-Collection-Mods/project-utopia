@@ -15,11 +15,11 @@
 			}
 			add_technology_researched = multilateral_alliances
 		}
-		remove_from_global_variable_list = {
+		remove_list_global_variable = {
 			name = ut_new_dawn_world_war_target_supporters
 			target = root
 		}
-		remove_from_global_variable_list = {
+		remove_list_global_variable = {
 			name = ut_new_dawn_world_war_neutral_countries
 			target = root
 		}
@@ -93,11 +93,11 @@ ut_new_dawn_world_war_join_target = {
 			}
 			add_technology_researched = multilateral_alliances
 		}
-		remove_from_global_variable_list = {
+		remove_list_global_variable = {
 			name = ut_new_dawn_world_war_initiator_supporters
 			target = root
 		}
-		remove_from_global_variable_list = {
+		remove_list_global_variable = {
 			name = ut_new_dawn_world_war_neutral_countries
 			target = root
 		}
@@ -185,11 +185,11 @@ ut_new_dawn_world_war_declare_neutrality = {
 		NOT = { global_var:ut_new_dawn_world_war_target ?= this }
 	}
 	effect = {
-		remove_from_global_variable_list = {
+		remove_list_global_variable = {
 			name = ut_new_dawn_world_war_initiator_supporters
 			target = root
 		}
-		remove_from_global_variable_list = {
+		remove_list_global_variable = {
 			name = ut_new_dawn_world_war_target_supporters
 			target = root
 		}
