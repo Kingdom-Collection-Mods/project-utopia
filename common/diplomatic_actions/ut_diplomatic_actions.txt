@@ -696,7 +696,6 @@ ut_new_dawn_prepare_for_world_war = {
 					}
 				}
 				every_diplomatically_relevant_country = {
-					variable = ut_new_dawn_world_war_target_supporters
 					limit = {
 						ut_new_dawn_world_war_can_choose = yes
 						OR = {
