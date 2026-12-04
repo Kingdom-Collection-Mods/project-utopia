@@ -61,7 +61,14 @@
 			value = ut_democrat_blue
 		}
 		else_if = {
-			limit = { owner ?= { has_variable = ut_new_dawn_world_war_supports_target } }
+			limit = {
+				owner ?= {
+					is_target_in_global_variable_list = {
+						name = ut_new_dawn_world_war_target_supporters
+						target = this
+					}
+				}
+			}
 			value = ut_democrat_blue
 		}
 		else_if = {
@@ -69,12 +76,29 @@
 			value = ut_fascist_green
 		}
 		else_if = {
-			limit = { owner ?= { has_variable = ut_new_dawn_world_war_supports_initiator } }
+			limit = {
+				owner ?= {
+					is_target_in_global_variable_list = {
+						name = ut_new_dawn_world_war_initiator_supporters
+						target = this
+					}
+				}
+			}
 			value = ut_fascist_green
 		}
 		else_if = {
-			limit = { owner ?= { has_variable = ut_new_dawn_world_war_neutral } }
-			value = rgb{ 190 190 190 }
+			limit = {
+				owner ?= {
+					is_target_in_global_variable_list = {
+						name = ut_new_dawn_world_war_neutral_countries
+						target = this
+					}
+				}
+			}
+			value = rgb{ 150 150 150 }
+		}
+		else = {
+			value = rgb{ 220 220 220 }
 		}
 	}
 
@@ -104,33 +128,62 @@
 						target = scope:ut_world_war_target
 					}
 					save_scope_as = ut_world_war_play
-					if = {
-						limit = { exists = scope:ut_world_war_play }
-						every_country = {
-							limit = {
-								ut_new_dawn_world_war_can_choose = yes
-								has_variable = ut_new_dawn_world_war_supports_initiator
-							}
-							scope:ut_world_war_play = {
-								add_initiator_backers = { prev }
-							}
-						}
-						every_country = {
-							limit = {
-								ut_new_dawn_world_war_can_choose = yes
-								has_variable = ut_new_dawn_world_war_supports_target
-							}
-							scope:ut_world_war_play = {
-								add_target_backers = { prev }
-							}
-						}
+				}
+			}
+			if = {
+				limit = { exists = scope:ut_world_war_play }
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_initiator_supporters
+					limit = {
+						ut_new_dawn_world_war_can_choose = yes
 					}
-					else = {
-						trigger_event = { id = ut_new_dawn_world_war.2 popup = yes }
+					scope:ut_world_war_play = {
+						add_initiator_backers = { prev }
+					}
+				}
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_target_supporters
+					limit = {
+						ut_new_dawn_world_war_can_choose = yes
+					}
+					scope:ut_world_war_play = {
+						add_target_backers = { prev }
 					}
 				}
 			}
-			remove_global_variable = ut_new_dawn_world_war_progress
+			else = {
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_initiator_supporters
+					if = {
+						limit = { ut_new_dawn_world_war_can_choose = yes }
+						custom_tooltip = ut_new_dawn_world_war_initiator_list_entry
+					}
+					else = {
+						custom_tooltip = ut_new_dawn_world_war_cannot_join_list_entry
+					}
+				}
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_target_supporters
+					if = {
+						limit = { ut_new_dawn_world_war_can_choose = yes }
+						custom_tooltip = ut_new_dawn_world_war_target_list_entry
+					}
+					else = {
+						custom_tooltip = ut_new_dawn_world_war_cannot_join_list_entry
+					}
+				}
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_neutral_countries
+					if = {
+						limit = { ut_new_dawn_world_war_can_choose = yes }
+						custom_tooltip = ut_new_dawn_world_war_neutral_list_entry
+					}
+					else = {
+						custom_tooltip = ut_new_dawn_world_war_cannot_join_list_entry
+					}
+				}
+			}
+			ut_new_dawn_world_war_cleanup_effect = yes
 		}
 	}
 
@@ -170,17 +223,7 @@
 				global_var:ut_new_dawn_world_war_initiator = {
 					trigger_event = { id = ut_new_dawn_world_war.2 popup = yes }
 				}
-				every_country = {
-					remove_variable = ut_new_dawn_world_war_supports_initiator
-					remove_variable = ut_new_dawn_world_war_supports_target
-					remove_variable = ut_new_dawn_world_war_neutral
-					remove_variable = ut_new_dawn_world_war_side
-					remove_variable = ut_new_dawn_world_war_invited
-				}
-				remove_global_variable = ut_new_dawn_world_war_initiator
-				remove_global_variable = ut_new_dawn_world_war_target
-				remove_global_variable = ut_new_dawn_world_war_progress
-				remove_global_variable = ut_new_dawn_world_war_preparation_ended
+				ut_new_dawn_world_war_cleanup_effect = yes
 			}
 		}
 	}

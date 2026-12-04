@@ -4,7 +4,7 @@
 
 	visible = { ut_new_dawn_world_war_can_choose = yes }
 	possible = {
-		NOT = { has_variable = ut_new_dawn_world_war_supports_initiator }
+		NOT = { has_variable = ut_new_dawn_world_war_has_chosen_side }
 		NOT = { global_var:ut_new_dawn_world_war_initiator ?= this }
 		NOT = { global_var:ut_new_dawn_world_war_target ?= this }
 	}
@@ -15,9 +15,19 @@
 			}
 			add_technology_researched = multilateral_alliances
 		}
-		remove_variable = ut_new_dawn_world_war_supports_target
-		remove_variable = ut_new_dawn_world_war_neutral
-		set_variable = ut_new_dawn_world_war_supports_initiator
+		remove_from_global_variable_list = {
+			name = ut_new_dawn_world_war_target_supporters
+			target = root
+		}
+		remove_from_global_variable_list = {
+			name = ut_new_dawn_world_war_neutral_countries
+			target = root
+		}
+		add_to_global_variable_list = {
+			name = ut_new_dawn_world_war_initiator_supporters
+			target = root
+		}
+		set_variable = ut_new_dawn_world_war_has_chosen_side
 		save_scope_as = ut_world_war_choosing_country
 		global_var:ut_new_dawn_world_war_initiator = {
 			trigger_event = { id = ut_new_dawn_world_war.1 popup = yes }
@@ -63,10 +73,6 @@
 			}
 			add = 1
 		}
-		if = {
-			limit = { ut_new_dawn_world_war_has_chosen_side = yes }
-			multiply = 0
-		}
 	}
 }
 
@@ -76,7 +82,7 @@ ut_new_dawn_world_war_join_target = {
 
 	visible = { ut_new_dawn_world_war_can_choose = yes }
 	possible = {
-		NOT = { has_variable = ut_new_dawn_world_war_supports_target }
+		NOT = { has_variable = ut_new_dawn_world_war_has_chosen_side }
 		NOT = { global_var:ut_new_dawn_world_war_initiator ?= this }
 		NOT = { global_var:ut_new_dawn_world_war_target ?= this }
 	}
@@ -87,9 +93,19 @@ ut_new_dawn_world_war_join_target = {
 			}
 			add_technology_researched = multilateral_alliances
 		}
-		remove_variable = ut_new_dawn_world_war_supports_initiator
-		remove_variable = ut_new_dawn_world_war_neutral
-		set_variable = ut_new_dawn_world_war_supports_target
+		remove_from_global_variable_list = {
+			name = ut_new_dawn_world_war_initiator_supporters
+			target = root
+		}
+		remove_from_global_variable_list = {
+			name = ut_new_dawn_world_war_neutral_countries
+			target = root
+		}
+		add_to_global_variable_list = {
+			name = ut_new_dawn_world_war_target_supporters
+			target = root
+		}
+		set_variable = ut_new_dawn_world_war_has_chosen_side
 		save_scope_as = ut_world_war_choosing_country
 		global_var:ut_new_dawn_world_war_initiator = {
 			trigger_event = { id = ut_new_dawn_world_war.3 popup = yes }
@@ -127,6 +143,16 @@ ut_new_dawn_world_war_join_target = {
 		}
 		if = {
 			limit = {
+				OR = {
+					has_treaty_alliance_with = { TARGET = global_var:ut_new_dawn_world_war_target }
+					has_treaty_defensive_pact_with = { TARGET = global_var:ut_new_dawn_world_war_target }
+					has_treaty_guarantee_independence_with = { TARGET = global_var:ut_new_dawn_world_war_initiator }
+				}
+			}
+			add = 100
+		}
+		if = {
+			limit = {
 				has_modifier = ut_new_dawn_core_democratic_mod
 			}
 			add = 5
@@ -145,10 +171,6 @@ ut_new_dawn_world_war_join_target = {
 			}
 			add = 20
 		}
-		if = {
-			limit = { ut_new_dawn_world_war_has_chosen_side = yes }
-			multiply = 0
-		}
 	}
 }
 
@@ -158,14 +180,24 @@ ut_new_dawn_world_war_declare_neutrality = {
 
 	visible = { ut_new_dawn_world_war_can_choose = yes }
 	possible = {
-		NOT = { has_variable = ut_new_dawn_world_war_neutral }
+		NOT = { has_variable = ut_new_dawn_world_war_has_chosen_side }
 		NOT = { global_var:ut_new_dawn_world_war_initiator ?= this }
 		NOT = { global_var:ut_new_dawn_world_war_target ?= this }
 	}
 	effect = {
-		remove_variable = ut_new_dawn_world_war_supports_initiator
-		remove_variable = ut_new_dawn_world_war_supports_target
-		set_variable = ut_new_dawn_world_war_neutral
+		remove_from_global_variable_list = {
+			name = ut_new_dawn_world_war_initiator_supporters
+			target = root
+		}
+		remove_from_global_variable_list = {
+			name = ut_new_dawn_world_war_target_supporters
+			target = root
+		}
+		add_to_global_variable_list = {
+			name = ut_new_dawn_world_war_neutral_countries
+			target = root
+		}
+		set_variable = ut_new_dawn_world_war_has_chosen_side
 		save_scope_as = ut_world_war_choosing_country
 		if = {
 			limit = {
@@ -192,10 +224,6 @@ ut_new_dawn_world_war_declare_neutrality = {
 				country_rank < rank_value:major_power
 			}
 			multiply = 10
-		}
-		if = {
-			limit = { ut_new_dawn_world_war_has_chosen_side = yes }
-			multiply = 0
 		}
 	}
 }

@@ -6,13 +6,7 @@
 	NOT = { has_global_variable = ut_new_dawn_world_war_preparation_ended }
 	NOT = { is_country_type = decentralized }
 	NOT = { is_subject = yes }
+	NOT = { has_war_with = global_var:ut_new_dawn_world_war_initiator }
+	NOT = { has_war_with = global_var:ut_new_dawn_world_war_target }
 	ut_new_dawn_has_core_trigger = yes
-}
-
-ut_new_dawn_world_war_has_chosen_side = {
-	OR = {
-		has_variable = ut_new_dawn_world_war_supports_initiator
-		has_variable = ut_new_dawn_world_war_supports_target
-		has_variable = ut_new_dawn_world_war_neutral
-	}
 }
