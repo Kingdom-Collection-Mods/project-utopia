@@ -877,6 +877,48 @@ ut_unite_homeland_target_trigger = {
 	ut_is_country_on_same_continent_as_root = yes
 }
 
+ut_unite_against_foreign_core_target_trigger = {
+	is_at_war = no
+	NOT = { this = root }
+	is_revolutionary = no
+	is_subject = no
+	country_rank <= rank_value:minor_power
+	NOT = { ut_new_dawn_has_core_trigger = yes }
+	ut_is_country_on_same_continent_as_root = yes
+	#todo check if intervene possibility to broad
+	custom_tooltip = {
+		text = ut_unite_against_foreign_core_diplomatic_play_tt
+		OR = {
+			AND = {
+				is_diplomatic_play_target = yes
+				any_diplomatic_play = {
+					target_is = prev
+					initiator = {
+						is_revolutionary = no
+						is_secessionist = no
+						ut_new_dawn_has_core_trigger = yes
+					}
+				}
+			}
+			AND = {
+				#so revolts (that count as attacking their core) can be annexed and war with counter ideology starts
+				is_diplomatic_play_initiator = yes
+				any_diplomatic_play = {
+					initiator = prev
+					target = {
+						is_revolutionary = no
+						is_secessionist = no
+						ut_new_dawn_has_core_trigger = yes
+					}
+				}
+			}
+		}
+	}
+	any_primary_culture = {
+		is_primary_culture_of = ROOT
+	}
+}
+
 ut_spread_new_dawn_target_trigger = {
 	NOT = { this = root }
 	is_revolutionary = no
