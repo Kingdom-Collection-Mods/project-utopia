@@ -443,6 +443,7 @@ je_ut_new_dawn_fascist_conformity_mod = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
 	country_authority_mult = 0.1
 	country_law_enactment_speed_mult = 0.1
+	country_liberty_desire_of_subjects_add = -0.05
 	country_new_dawn_pressure_progress = -0.1
 }
 
@@ -451,6 +452,7 @@ je_ut_new_dawn_fascist_conformity_ability_mod = {
 	country_law_enactment_speed_mult = 0.2
 	country_law_enactment_stall_mult = -0.3
 	political_movement_radicalism_add = 0.1
+	country_liberty_desire_of_subjects_add = -0.05
 	country_new_dawn_pressure_progress = 0.2
 }
 
@@ -473,6 +475,19 @@ je_ut_new_dawn_fascist_volksgemeinschaft_ability_mod = {
 	state_building_conscription_center_max_level_add = 20
 	state_standard_of_living_add = -1
 	country_new_dawn_pressure_progress = 0.2
+	country_liberty_desire_of_subjects_add = 0.05 #todo maybe rework into reichskomisariat
+}
+
+je_ut_new_dawn_unite_heritage_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_new_dawn_pressure_progress = -0.1
+	country_liberty_desire_of_subjects_add = -0.05 #todo maybe rework into reichskomisariat
+}
+
+je_ut_new_dawn_expansionism_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_new_dawn_pressure_progress = -0.1
+	country_liberty_desire_of_subjects_add = -0.05 #todo maybe rework into reichskomisariat
 }
 
 je_ut_new_dawn_fascist_petty_bourgeoisie_in_power_mod = {

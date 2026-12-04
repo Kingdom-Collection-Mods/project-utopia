@@ -599,8 +599,15 @@ ut_new_dawn_prepare_for_world_war = {
 		NOT = { has_global_variable = ut_new_dawn_world_war_progress }
 		NOT = { has_global_variable = ut_new_dawn_prepare_for_world_war_cooldown }
 		OR = {
-			has_variable = je_ut_new_dawn_unite_heritage_done
-			has_variable = je_ut_new_dawn_expansionism_done
+			has_modifier = je_ut_new_dawn_unite_heritage_mod
+			has_modifier = je_ut_new_dawn_expansionism_mod
+		}
+		
+		custom_tooltip = {
+			text = new_dawn_ideology_required_points_tt
+			je:je_ut_new_dawn_fascist = { 
+				"scripted_bar_progress(je_ut_new_dawn_fascist_points_bar)" >= new_dawn_ideology_required_points
+			}
 		}
 	}
 
@@ -627,7 +634,6 @@ ut_new_dawn_prepare_for_world_war = {
 		NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
 		NOT = { has_treaty_guarantee_independence_with = { TARGET = scope:target_country } }
 		scope:target_country = {
-			ut_is_country_on_same_continent_as_root = yes
 			NOT = { has_modifier = ut_new_dawn_core_fascist_mod }
 			NOT = { is_subject_of = root }
 			is_at_war = no
@@ -639,6 +645,12 @@ ut_new_dawn_prepare_for_world_war = {
 	}
 
 	accept_effect = {
+		custom_tooltip = {
+			text = new_dawn_ideology_required_points_spend_tt
+			je:je_ut_new_dawn_fascist = {
+				add_progress = { value = -50 name = je_ut_new_dawn_fascist_points_bar }
+			}
+		}
 		#for pre patch 13, show outdated warning and create world war diplomatic play (deprecated)
 		if = {
 			limit = {

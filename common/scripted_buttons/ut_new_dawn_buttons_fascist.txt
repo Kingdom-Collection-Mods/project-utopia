@@ -403,7 +403,7 @@ je_ut_new_dawn_volksgemeinschaft = {
 			text = new_dawn_ideology_any_previous_milestone_done_tt
 			OR = {
 				has_modifier = je_ut_new_dawn_fascist_conformity_mod
-				has_variable = je_ut_new_dawn_unite_heritage_done
+				has_modifier = je_ut_new_dawn_unite_heritage_mod
 			}
 		}
 		
@@ -491,15 +491,11 @@ je_ut_new_dawn_unite_heritage = {
 	desc = "je_ut_new_dawn_unite_heritage_desc"
 
 	visible = {
-		NOT = {
-			has_variable = je_ut_new_dawn_unite_heritage_done
-		}
-		NOT = {
-			has_variable = je_ut_new_dawn_expansionism_done
-		}
+		always = yes
 	}
 
 	possible = {
+		NOT = { has_modifier = je_ut_new_dawn_unite_heritage_mod }
 		custom_tooltip = {
 			text = new_dawn_ideology_required_points_tt
 			je:je_ut_new_dawn_fascist = { 
@@ -512,7 +508,6 @@ je_ut_new_dawn_unite_heritage = {
 				has_modifier = je_ut_new_dawn_fascist_outlaw_communists_mod
 				has_modifier = je_ut_new_dawn_fascist_form_paramilitary_groups_mod
 				has_modifier = je_ut_new_dawn_fascist_conformity_mod
-				has_variable = je_ut_new_dawn_unite_heritage_done
 			}
 		}
 
@@ -535,9 +530,7 @@ je_ut_new_dawn_unite_heritage = {
 				add_progress = { value = -50 name = je_ut_new_dawn_fascist_points_bar }
 			}
 		}
-		set_variable = {
-			name = je_ut_new_dawn_unite_heritage_done
-		}
+		add_modifier = je_ut_new_dawn_unite_heritage_mod
 		custom_tooltip = je_ut_new_dawn_unlock_unlock_world_war
 	}
 	
@@ -552,15 +545,11 @@ je_ut_new_dawn_expansionism = {
 	desc = "je_ut_new_dawn_expansionism_desc"
 
 	visible = {
-		NOT = {
-			has_variable = je_ut_new_dawn_expansionism_done
-		}
-		NOT = {
-			has_variable = je_ut_new_dawn_unite_heritage_done
-		}
+		always = yes
 	}
 
 	possible = {
+		NOT = { has_modifier = je_ut_new_dawn_expansionism_mod }
 		custom_tooltip = {
 			text = new_dawn_ideology_required_points_tt
 			je:je_ut_new_dawn_fascist = { 
@@ -573,7 +562,7 @@ je_ut_new_dawn_expansionism = {
 				has_modifier = je_ut_new_dawn_fascist_outlaw_communists_mod
 				has_modifier = je_ut_new_dawn_fascist_form_paramilitary_groups_mod
 				has_modifier = je_ut_new_dawn_fascist_conformity_mod
-				has_variable = je_ut_new_dawn_unite_heritage_done
+				has_modifier = je_ut_new_dawn_unite_heritage_mod
 			}
 		}
 		custom_tooltip = {
@@ -596,9 +585,7 @@ je_ut_new_dawn_expansionism = {
 				add_progress = { value = -50 name = je_ut_new_dawn_fascist_points_bar }
 			}
 		}
-		set_variable = {
-			name = je_ut_new_dawn_expansionism_done
-		}
+		add_modifier = je_ut_new_dawn_expansionism_mod
 		custom_tooltip = je_ut_new_dawn_unlock_unlock_world_war
 	}
 	
@@ -618,8 +605,8 @@ je_ut_new_dawn_unlock_world_war = {
 			has_variable = je_ut_new_dawn_unlock_world_war_done
 		}
 		OR = {
-			has_variable = je_ut_new_dawn_unite_heritage_done
-			has_variable = je_ut_new_dawn_expansionism_done
+			has_modifier = je_ut_new_dawn_unite_heritage_mod
+			has_modifier = je_ut_new_dawn_expansionism_mod
 		}
 	}
 
