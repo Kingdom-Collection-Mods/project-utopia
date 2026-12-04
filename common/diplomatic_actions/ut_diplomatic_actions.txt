@@ -615,6 +615,10 @@ ut_new_dawn_prepare_for_world_war = {
 		is_diplomatic_play_initiator = no
 		is_diplomatic_play_target = no
 		has_strategic_adjacency = scope:target_country
+		NOT = { has_truce_with = scope:target_country }
+		NOT = { has_treaty_alliance_with = scope:target_country }
+		NOT = { has_treaty_defensive_pact_with = scope:target_country }
+		NOT = { has_treaty_guarantee_independence_with = scope:target_country }
 		scope:target_country = {
 			NOT = { has_modifier = ut_new_dawn_core_fascist_mod }
 			NOT = { is_subject_of = root }
