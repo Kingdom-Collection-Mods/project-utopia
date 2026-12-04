@@ -21,12 +21,9 @@
 
 	on_monthly_pulse = {
 		effect = {
-			if = {
-				limit = { global_var:ut_new_dawn_world_war_initiator ?= this }
-				change_global_variable = {
-					name = ut_new_dawn_world_war_progress
-					add = 1
-				}
+			change_global_variable = {
+				name = ut_new_dawn_world_war_progress
+				add = 1
 			}
 		}
 	}
@@ -47,6 +44,7 @@
 				limit = {
 					ut_new_dawn_world_war_can_choose = yes
 					NOT = { is_involved_in_journal_entry = je_ut_new_dawn_world_war_alignment }
+					NOT = { has_variable = ut_new_dawn_world_war_has_chosen_side }
 				}
 				scope:journal_entry = {
 					add_involved_country = PREV
