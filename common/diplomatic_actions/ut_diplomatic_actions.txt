@@ -646,9 +646,9 @@ ut_new_dawn_prepare_for_world_war = {
 
 	accept_effect = {
 		custom_tooltip = {
-			text = new_dawn_ideology_required_points_spend_tt
+			text = ut_add_new_dawn_core_progress_neg_20
 			je:je_ut_new_dawn_fascist = {
-				add_progress = { value = -50 name = je_ut_new_dawn_fascist_points_bar }
+				add_progress = { value = -20 name = je_ut_new_dawn_fascist_points_bar }
 			}
 		}
 		#for pre patch 13, show outdated warning and create world war diplomatic play (deprecated)
