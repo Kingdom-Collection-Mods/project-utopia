@@ -20,6 +20,12 @@ ut_fund_opposition = {
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			is_revolutionary = no
+		}
+		highest_overlapping_interest_tier = { target = scope:target_country value >= 1 }
+	}
+
+	possible = {
+		scope:target_country = {
 			has_journal_entry = je_ut_new_dawn
 			ut_new_dawn_has_core_trigger = yes
 			OR = {
@@ -32,7 +38,6 @@ ut_fund_opposition = {
 				}
 			}
 		}
-		highest_overlapping_interest_tier = { target = scope:target_country value >= 1 }
 	}
 
 	accept_effect = {
