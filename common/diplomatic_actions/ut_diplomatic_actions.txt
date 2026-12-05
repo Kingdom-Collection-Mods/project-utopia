@@ -691,6 +691,26 @@ ut_new_dawn_prepare_for_world_war = {
 							has_modifier = ut_new_dawn_core_fascist_mod
 						}
 					}
+					if = {
+						limit = {
+							NOT = {
+								has_treaty_alliance_with = { TARGET = root }
+							}
+						}
+						create_treaty = {
+							first_country = root
+							second_country = scope:target_country
+
+							is_draft = no
+							binding_period = { years = 1 }
+
+							articles_to_create = {
+								{
+									article = alliance
+								}
+							}
+						}
+					}
 					scope:ut_world_war_play = {
 						add_initiator_backers = { prev }
 					}
@@ -705,6 +725,25 @@ ut_new_dawn_prepare_for_world_war = {
 						OR = {
 							has_modifier = ut_new_dawn_core_communist_mod
 							has_modifier = ut_new_dawn_core_democratic_mod
+						}
+					}
+					if = {
+						limit = {
+							NOT = { has_treaty_alliance_with = { TARGET = scope:target_country } }
+							NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
+						}
+						create_treaty = {
+							first_country = root
+							second_country = scope:target_country
+
+							is_draft = no
+							binding_period = { years = 2 }
+
+							articles_to_create = {
+								{
+									article = defensive_pact
+								}
+							}
 						}
 					}
 					scope:ut_world_war_play = {

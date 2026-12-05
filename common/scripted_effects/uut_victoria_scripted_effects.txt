@@ -1047,7 +1047,7 @@ ut_new_dawn_common_pressure_progress_monthly = {
 					#attacker_warleader ?= { this = ROOT.owner }
 					has_war_support = {
 						target = root.owner
-						value >= 10
+						value >= 100
 					}
 				}
 			}
