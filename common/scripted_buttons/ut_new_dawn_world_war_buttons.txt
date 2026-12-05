@@ -146,7 +146,7 @@ ut_new_dawn_world_war_join_target = {
 				OR = {
 					has_treaty_alliance_with = { TARGET = global_var:ut_new_dawn_world_war_target }
 					has_treaty_defensive_pact_with = { TARGET = global_var:ut_new_dawn_world_war_target }
-					has_treaty_guarantee_independence_with = { TARGET = global_var:ut_new_dawn_world_war_initiator }
+					has_treaty_guarantee_independence_with = { TARGET = global_var:ut_new_dawn_world_war_target }
 				}
 			}
 			add = 100
