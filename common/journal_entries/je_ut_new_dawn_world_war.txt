@@ -1,0 +1,242 @@
+﻿je_ut_new_dawn_world_war_alignment = {
+	icon = "gfx/interface/icons/new_dawn_icons/ut_nd_fascist.dds"
+	group = je_group_global_international_situations
+
+	activation_description = { always = yes }
+
+	should_be_involved = {
+		OR = {
+			global_var:ut_new_dawn_world_war_target ?= this
+			global_var:ut_new_dawn_world_war_initiator ?= this
+			ut_new_dawn_world_war_can_choose = yes
+		}
+	}
+	should_show_when_not_involved = {
+		ut_new_dawn_has_core_trigger = yes
+	}
+
+	scripted_button = ut_new_dawn_world_war_join_initiator
+	scripted_button = ut_new_dawn_world_war_join_target
+	scripted_button = ut_new_dawn_world_war_declare_neutrality
+
+	on_monthly_pulse = {
+		effect = {
+			change_global_variable = {
+				name = ut_new_dawn_world_war_progress
+				add = 1
+			}
+		}
+	}
+
+	current_value = {
+		value = global_var:ut_new_dawn_world_war_progress
+	}
+
+	goal_add_value = {
+		value = 6
+	}
+
+	progressbar = yes
+
+	on_weekly_pulse = {
+		effect = {
+			every_country = {
+				limit = {
+					ut_new_dawn_world_war_can_choose = yes
+					NOT = { is_involved_in_journal_entry = je_ut_new_dawn_world_war_alignment }
+					NOT = { has_variable = ut_new_dawn_world_war_has_chosen_side }
+				}
+				scope:journal_entry = {
+					add_involved_country = PREV
+				}
+			}
+		}
+	}
+
+	map_color = {
+		if = {
+			limit = { owner ?= { this ?= global_var:ut_new_dawn_world_war_target } }
+			value = ut_autocrat_blue
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					is_target_in_global_variable_list = {
+						name = ut_new_dawn_world_war_target_supporters
+						target = this
+					}
+				}
+			}
+			value = ut_democrat_blue
+		}
+		else_if = {
+			limit = { owner ?= { this ?= global_var:ut_new_dawn_world_war_initiator } }
+			value = ut_fascist_dark_green
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					is_target_in_global_variable_list = {
+						name = ut_new_dawn_world_war_initiator_supporters
+						target = this
+					}
+				}
+			}
+			value = ut_fascist_green
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					is_target_in_global_variable_list = {
+						name = ut_new_dawn_world_war_neutral_countries
+						target = this
+					}
+				}
+			}
+			value = rgb{ 150 150 150 }
+		}
+		else = {
+			value = rgb{ 220 220 220 }
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			scope:journal_entry = { is_goal_complete = yes }
+		}
+		effect = {
+			global_var:ut_new_dawn_world_war_target = {
+				save_scope_as = ut_world_war_target
+			}
+			global_var:ut_new_dawn_world_war_initiator = {
+				save_scope_as = ut_world_war_initiator
+			}
+
+			scope:ut_world_war_initiator = {
+				create_diplomatic_play = {
+					type = dp_ut_world_war
+					target_country = scope:ut_world_war_target
+
+					add_war_goal = {
+						holder = scope:ut_world_war_target
+						type = regime_change
+						target_country = scope:ut_world_war_initiator
+						primary_demand = yes
+					}
+				}
+
+				random_diplomatic_play = {
+					limit = {
+						is_diplomatic_play_type = dp_ut_world_war
+						initiator = scope:ut_world_war_initiator
+						target = scope:ut_world_war_target
+					}
+					save_scope_as = ut_world_war_play
+				}
+			}
+			if = {
+				limit = { exists = scope:ut_world_war_play }
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_initiator_supporters
+					limit = {
+						ut_new_dawn_world_war_can_choose = yes
+					}
+					scope:ut_world_war_play = {
+						add_initiator_backers = { prev }
+					}
+				}
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_target_supporters
+					limit = {
+						ut_new_dawn_world_war_can_choose = yes
+					}
+					scope:ut_world_war_play = {
+						add_target_backers = { prev }
+					}
+				}
+			}
+			else = {
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_initiator_supporters
+					if = {
+						limit = { ut_new_dawn_world_war_can_choose = yes }
+						custom_tooltip = ut_new_dawn_world_war_initiator_list_entry
+					}
+					else = {
+						custom_tooltip = ut_new_dawn_world_war_cannot_join_list_entry
+					}
+				}
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_target_supporters
+					if = {
+						limit = { ut_new_dawn_world_war_can_choose = yes }
+						custom_tooltip = ut_new_dawn_world_war_target_list_entry
+					}
+					else = {
+						custom_tooltip = ut_new_dawn_world_war_cannot_join_list_entry
+					}
+				}
+				every_in_global_list = {
+					variable = ut_new_dawn_world_war_neutral_countries
+					if = {
+						limit = { ut_new_dawn_world_war_can_choose = yes }
+						custom_tooltip = ut_new_dawn_world_war_neutral_list_entry
+					}
+					else = {
+						custom_tooltip = ut_new_dawn_world_war_cannot_join_list_entry
+					}
+				}
+			}
+			ut_new_dawn_world_war_cleanup_effect = yes
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = { exists = global_var:ut_new_dawn_world_war_initiator }
+				NOT = { exists = global_var:ut_new_dawn_world_war_target }
+				global_var:ut_new_dawn_world_war_initiator ?= {
+					OR = {
+						NOT = { has_modifier = ut_new_dawn_core_fascist_mod }
+						is_subject = yes
+						is_at_war = yes
+						is_revolutionary = yes
+						is_secessionist = yes
+						is_diplomatic_play_initiator = yes
+						is_diplomatic_play_target = yes
+					}
+				}
+				global_var:ut_new_dawn_world_war_target ?= {
+					OR = {
+						is_subject = yes
+						is_at_war = yes
+						is_revolutionary = yes
+						is_secessionist = yes
+						is_diplomatic_play_initiator = yes
+						is_diplomatic_play_target = yes
+					}
+				}
+			}
+		}
+		effect = {
+			hidden_effect = {
+				global_var:ut_new_dawn_world_war_initiator = {
+					trigger_event = { id = ut_new_dawn_world_war.2 popup = yes }
+				}
+				ut_new_dawn_world_war_cleanup_effect = yes
+			}
+		}
+	}
+
+	weight = 100
+	should_be_pinned_by_default_involved = yes
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

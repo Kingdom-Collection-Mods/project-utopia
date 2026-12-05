@@ -85,6 +85,7 @@ ut_influence_new_dawn_major_power = {
 		is_revolutionary = no
 		country_rank >= rank_value:great_power
 		ut_new_dawn_has_core_trigger = yes
+		has_technology_researched = union_trade
 	}
 	
 	potential = {
@@ -445,16 +446,20 @@ ut_new_dawn_start_propaganda_campaign = {
 			has_modifier = ut_new_dawn_core_democratic_mod
 			has_modifier = ut_new_dawn_core_autocratic_mod
 		}
+		has_technology_researched = union_trade
 	}
 	
 	potential = {
 		scope:target_country = {
+			
+			ut_is_country_on_same_continent_as_root = yes
 			is_subject = no
 			NOT = { has_journal_entry = ut_je_propaganda_target }
 			NOT = { has_modifier = ut_propaganda_communist_mod }
 			NOT = { has_modifier = ut_propaganda_fascist_mod }
 			NOT = { has_modifier = ut_propaganda_democratic_mod }
 			NOT = { has_modifier = ut_propaganda_autocratic_mod }
+			NOT = { has_modifier = ut_propaganda_campaign_successfully_defended_mod }
 			hidden_trigger = {
 				NOT = { has_variable = je_ut_new_dawn_done }
 			}
@@ -497,7 +502,7 @@ ut_new_dawn_start_propaganda_campaign = {
 	}
 	
 	accept_effect = {
-		custom_tooltip = ut_add_new_dawn_progress_neg_10
+		custom_tooltip = ut_add_new_dawn_core_progress_neg_10
 		ut_add_new_dawn_core_progress = {
 			VALUE = -10
 		}
@@ -577,6 +582,223 @@ ut_new_dawn_start_propaganda_campaign = {
 				multiply = 0
 			}
 			#will do if can, but low chance
+		}
+	}
+}
+
+ut_new_dawn_prepare_for_world_war = {
+	groups = {
+		general
+	}
+	requires_approval = no
+
+	selectable = {
+		has_technology_researched = multilateral_alliances
+		NOT = { is_country_type = decentralized }
+		has_modifier = ut_new_dawn_core_fascist_mod
+		NOT = { has_global_variable = ut_new_dawn_world_war_progress }
+		NOT = { has_global_variable = ut_new_dawn_prepare_for_world_war_cooldown }
+		OR = {
+			has_modifier = je_ut_new_dawn_unite_heritage_mod
+			has_modifier = je_ut_new_dawn_expansionism_mod
+		}
+	}
+
+	potential = {
+		NOT = { has_global_variable = ut_new_dawn_world_war_initiator }
+		is_subject = no
+		scope:target_country = {
+			NOT = { this = root }
+			NOT = { is_country_type = decentralized }
+			is_subject = no
+			country_rank >= rank_value:minor_power
+		}
+		
+		custom_tooltip = {
+			text = ut_has_new_dawn_progress_75
+			je:je_ut_new_dawn_fascist = { 
+				"scripted_bar_progress(je_ut_new_dawn_fascist_points_bar)" >= 75
+			}
+		}
+	}
+
+	possible = {
+		is_at_war = no
+		is_revolutionary = no
+		is_secessionist = no
+		is_diplomatic_play_initiator = no
+		is_diplomatic_play_target = no
+		has_strategic_adjacency = scope:target_country
+		NOT = { has_truce_with = scope:target_country }
+		NOT = { has_treaty_alliance_with = { TARGET = scope:target_country } }
+		NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
+		NOT = { has_treaty_guarantee_independence_with = { TARGET = scope:target_country } }
+		scope:target_country = {
+			NOT = { has_modifier = ut_new_dawn_core_fascist_mod }
+			NOT = { is_subject_of = root }
+			is_at_war = no
+			is_revolutionary = no
+			is_secessionist = no
+			is_diplomatic_play_initiator = no
+			is_diplomatic_play_target = no
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = ut_add_new_dawn_core_progress_neg_20
+			je:je_ut_new_dawn_fascist = {
+				add_progress = { value = -20 name = je_ut_new_dawn_fascist_points_bar }
+			}
+		}
+		#for pre patch 13, show outdated warning and create world war diplomatic play (deprecated)
+		if = {
+			limit = {
+				NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var }
+			}
+			custom_tooltip = ut_new_dawn_prepare_for_world_war_outdated_warning_tt
+			create_diplomatic_play = {
+				type = dp_ut_world_war
+				target_country = scope:target_country 
+
+				add_war_goal = {
+					holder = scope:target_country
+					type = regime_change
+					target_country = root
+					primary_demand = yes
+				}
+			}
+
+			random_diplomatic_play = {
+				limit = {
+					is_diplomatic_play_type = dp_ut_world_war
+					initiator = root
+					target = scope:target_country
+				}
+				save_scope_as = ut_world_war_play
+			}
+			if = {
+				limit = { exists = scope:ut_world_war_play }
+				every_diplomatically_relevant_country = {
+					limit = {
+						ut_new_dawn_world_war_can_choose = yes
+						OR = {
+							has_strategic_adjacency = root
+							has_strategic_adjacency = scope:target_country
+						}
+						OR = {
+							has_modifier = ut_new_dawn_core_autocratic_mod
+							has_modifier = ut_new_dawn_core_fascist_mod
+						}
+					}
+					if = {
+						limit = {
+							NOT = {
+								has_treaty_alliance_with = { TARGET = root }
+							}
+						}
+						create_treaty = {
+							first_country = root
+							second_country = scope:target_country
+
+							is_draft = no
+							binding_period = { years = 1 }
+
+							articles_to_create = {
+								{
+									article = alliance
+								}
+							}
+						}
+					}
+					scope:ut_world_war_play = {
+						add_initiator_backers = { prev }
+					}
+				}
+				every_diplomatically_relevant_country = {
+					limit = {
+						ut_new_dawn_world_war_can_choose = yes
+						OR = {
+							has_strategic_adjacency = root
+							has_strategic_adjacency = scope:target_country
+						}
+						OR = {
+							has_modifier = ut_new_dawn_core_communist_mod
+							has_modifier = ut_new_dawn_core_democratic_mod
+						}
+					}
+					if = {
+						limit = {
+							NOT = { has_treaty_alliance_with = { TARGET = scope:target_country } }
+							NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
+						}
+						create_treaty = {
+							first_country = root
+							second_country = scope:target_country
+
+							is_draft = no
+							binding_period = { years = 2 }
+
+							articles_to_create = {
+								{
+									article = defensive_pact
+								}
+							}
+						}
+					}
+					scope:ut_world_war_play = {
+						add_target_backers = { prev }
+					}
+				}
+			}
+		}
+		#up to date effect
+		else = {
+			set_global_variable = {
+				name = ut_new_dawn_world_war_initiator
+				value = root
+			}
+			set_global_variable = {
+				name = ut_new_dawn_world_war_target
+				value = scope:target_country
+			}
+			set_global_variable = {
+				name = ut_new_dawn_world_war_progress
+				value = 0
+			}
+			add_contextless_journal_entry = je_ut_new_dawn_world_war_alignment
+		}
+		
+		add_global_variable = {
+			name = ut_new_dawn_prepare_for_world_war_cooldown
+			years = 2
+		}
+	}
+
+	#should happen all that often by ai, will be tested further
+	ai = {
+		evaluation_chance = {
+			value = 0.01
+		}
+
+		will_propose = {
+			country_rank >= rank_value:major_power
+			scope:target_country = {
+				any_scope_state = {
+					is_homeland_of_country_cultures = root
+				}
+			}
+		}
+
+		propose_score = {
+			value = 1
+
+			if = {
+				limit = {
+					country_rank >= rank_value:great_power
+				}
+				add = 2
+			}
 		}
 	}
 }
@@ -966,8 +1188,8 @@ ut_force_become_subject = {
 			}
 		}
 
-		custom_tooltip = ut_add_new_dawn_progress_neg_25
-		ut_add_new_dawn_progress_communist = {
+		custom_tooltip = ut_add_new_dawn_core_progress_neg_25
+		ut_add_new_dawn_core_progress_communist = {
 			VALUE = -25
 		}
 	}
@@ -1038,25 +1260,7 @@ ut_force_regime_change = {
 				VALUE = 75
 			}
 		}
-		custom_tooltip = {
-			text = "FORCE_REGIME_CHANGE_GOV_PRINCIPLES_DIST_POWER_PROGRESSIVENESS_DIFFERENCE"
-			OR = {
-				50 <= {
-					add = {
-						add = active_law:lawgroup_governance_principles.type.progressiveness
-						subtract = scope:target_country.active_law:lawgroup_governance_principles.type.progressiveness
-						abs = yes
-					}
-				}
-				50 <= {
-					add = {
-						add = active_law:lawgroup_distribution_of_power.type.progressiveness
-						subtract = scope:target_country.active_law:lawgroup_distribution_of_power.type.progressiveness
-						abs = yes
-					}
-				}
-			}
-		}
+		regime_change_target_allowed_trigger = yes
 
 		power_bloc = {
 			current_cohesion_percentage >= 0.1
@@ -1067,6 +1271,11 @@ ut_force_regime_change = {
 		prestige >= {
 			value = scope:target_country.prestige
 			multiply = 3
+		}
+		NOT = {
+			scope:target_country ?= {
+				is_diplomatic_play_ally_of = ROOT
+			}
 		}
 	}
 
@@ -1101,8 +1310,8 @@ ut_force_regime_change = {
 			}
 		}
 
-		custom_tooltip = ut_add_new_dawn_progress_neg_25
-		ut_add_new_dawn_progress_fascist = {
+		custom_tooltip = ut_add_new_dawn_core_progress_neg_25
+		ut_add_new_dawn_core_progress_fascist = {
 			VALUE = -25
 		}
 	}

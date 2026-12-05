@@ -7,7 +7,7 @@ ut_fund_opposition = {
 	should_notify_third_parties = no
 
 	unlocking_technologies = {
-		union_trade
+		union_new_mandates
 	}
 
 	selectable = {
@@ -20,10 +20,24 @@ ut_fund_opposition = {
 		scope:target_country = {
 			NOT = { is_country_type = decentralized }
 			is_revolutionary = no
-			has_journal_entry = je_ut_new_dawn
-			ut_new_dawn_has_core_trigger = yes
 		}
 		highest_overlapping_interest_tier = { target = scope:target_country value >= 1 }
+	}
+
+	possible = {
+		scope:target_country = {
+			has_journal_entry = je_ut_new_dawn
+			ut_new_dawn_has_core_trigger = yes
+			OR = {
+				NOT = { has_law_or_variant = law_type:law_outlawed_dissent }
+				NOT = {
+					has_diplomatic_pact = {
+						who = root
+						type = embargo
+					}
+				}
+			}
+		}
 	}
 
 	accept_effect = {
