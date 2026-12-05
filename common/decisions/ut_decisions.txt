@@ -1027,7 +1027,7 @@ ut_unite_against_foreign_core = {
 					}
 					add_target_backers = { ROOT }
 				}
-				else = {
+				else_if = {
 					limit = {
 						initiator_is = prev
 					}

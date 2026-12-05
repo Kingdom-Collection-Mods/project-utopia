@@ -563,10 +563,10 @@ ut_new_dawn_fascist_progress = { #See Fascist progress to see how this works.
 	
 	if = {
 		limit = {
-			has_modifier = ut_new_dawn_core_democratic_mod
+			has_modifier = ut_new_dawn_core_fascist_mod
 			has_modifier = country_humiliated
 		}
-		change_variable = { name = ut_nd_democrat_progress_from_events add = -10 }
+		change_variable = { name = ut_nd_fascist_progress_from_events add = -10 }
 	}
 }
 
