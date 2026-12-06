@@ -694,11 +694,11 @@ ut_initiate_catalyzed_war = {
 					if = {
 						limit = {
 							NOT = {
-								has_treaty_alliance_with = { TARGET = root }
+								has_treaty_alliance_with = { TARGET = this }
 							}
 						}
 						create_treaty = {
-							first_country = root
+							first_country = this
 							second_country = scope:target_country
 
 							is_draft = no
