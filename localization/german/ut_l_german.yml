@@ -210,6 +210,9 @@
  ut_fascist_raid_suppressed_mod: "Bewegung durch Paramilitärs unterdrückt"
  ut_fascist_raid_provoked_mod: "Bewegung durch Paramilitärs provoziert"
 
+ concept_ut_catalyzed_war: "Heraufziehender Sturm"
+ concept_ut_catalyzed_war_desc: "Ein faschistisches Land kann einen katalysierten Krieg beginnen, indem es mit [GetDiplomaticActionType('ut_initiate_catalyzed_war').GetName] ein Land zum Ziel erklärt. Dies führt zu einer globalen [Concept('concept_journal','Situation')], in der Länder mit einer [concept_ut_new_dawn]-Ideologie entscheiden können, ob sie das Ziel oder dessen Unterstützer unterstützen. Demokratische und kommunistische Länder werden wahrscheinlich den Unterstützer unterstützen, während faschistische und autoritäre Länder sich für den Initiator entscheiden können. Kleinere Nationen werden wahrscheinlich ihre Neutralität erklären."
+
  je_group_utopia_global: "Neuer Aufbruch: Global"
  je_ut_catalyzed_war_alignment: "Der heraufziehende Sturm"
  je_ut_catalyzed_war_alignment_reason: "[GetGlobalVariable('ut_catalyzed_war_initiator').GetCountry.GetName] bereitet ein diplomatisches Spiel gegen [GetGlobalVariable('ut_catalyzed_war_target').GetCountry.GetName] vor. Unabhängige Länder können sich vor Beginn für eine Seite entscheiden. Sobald die Vorbereitungen abgeschlossen sind, beginnt das diplomatische Spiel automatisch."
@@ -2061,6 +2064,11 @@
  pmg_ut_power_grid_base: "Basis"
  ut_pm_power_grid_import: "Spannungsumwandlung"
 
+ pmg_ut_building_port_electricity_trade: "Energieterminal"
+ ut_pm_tradeable_electricity_no_trade: "Kein Handel"
+ ut_pm_tradeable_electricity_import: "Energie importieren"
+ ut_pm_tradeable_electricity_export: "Energie exportieren"
+
  pmg_ut_power_grid_operations: "Operationen"
  ut_pm_power_grid_operations_analog: "Analoge Operationen"
  ut_pm_power_grid_operations_digital: "Digitale Operationen"
@@ -2248,6 +2256,7 @@
  utopia_battleships: "Schlachtschiffe"
  soft_drinks: "Erfrischungsgetränke"
  high_voltage_electricity: "Hochspannungs-Elektrizität"
+ tradable_electricity: "Energieträger"
 
 #prestige goods
  prestige_good_generic_consumer_goods_simple: "Waschmaschinen"
