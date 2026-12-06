@@ -586,7 +586,7 @@ ut_new_dawn_start_propaganda_campaign = {
 	}
 }
 
-ut_new_dawn_prepare_for_world_war = {
+ut_initiate_catalyzed_war = {
 	groups = {
 		general
 	}
@@ -597,7 +597,7 @@ ut_new_dawn_prepare_for_world_war = {
 		NOT = { is_country_type = decentralized }
 		has_modifier = ut_new_dawn_core_fascist_mod
 		NOT = { has_global_variable = ut_catalyzed_war_progress }
-		NOT = { has_global_variable = ut_new_dawn_prepare_for_catalyzed_war_cooldown }
+		NOT = { has_global_variable = ut_initiate_catalyzed_war_cooldown }
 		OR = {
 			has_modifier = je_ut_new_dawn_unite_heritage_mod
 			has_modifier = je_ut_new_dawn_expansionism_mod
@@ -656,7 +656,7 @@ ut_new_dawn_prepare_for_world_war = {
 			limit = {
 				NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var }
 			}
-			custom_tooltip = ut_new_dawn_prepare_for_catalyzed_war_outdated_warning_tt
+			custom_tooltip = ut_initiate_catalyzed_war_outdated_warning_tt
 			create_diplomatic_play = {
 				type = dp_ut_world_war
 				target_country = scope:target_country 
@@ -770,7 +770,7 @@ ut_new_dawn_prepare_for_world_war = {
 		}
 		
 		add_global_variable = {
-			name = ut_new_dawn_prepare_for_catalyzed_war_cooldown
+			name = ut_initiate_catalyzed_war_cooldown
 			years = 2
 		}
 	}
