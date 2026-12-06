@@ -768,6 +768,7 @@ pm_oil_heavy_machinery_mine = {
 			
 			# output goods
 			goods_output_oil_add = 140
+			goods_output_tradable_electricity_add = 10
 		}
 
 		level_scaled = {
@@ -797,6 +798,7 @@ pm_oil_automated_heavy_machinery_mine = {
 			
 			# output goods
 			goods_output_oil_add = 190
+			goods_output_tradable_electricity_add = 20
 		}
 
 		level_scaled = {

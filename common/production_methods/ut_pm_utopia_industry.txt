@@ -1,4 +1,4 @@
-﻿###Heavy Industry
+###Heavy Industry
 ##Heavy Machinery
 pm_heavy_machinery_buildings = {
 	texture = "gfx/interface/icons/production_method_icons/airship_mooring_post.dds"
@@ -1414,15 +1414,12 @@ pm_heavy_machinery_oil_fired_plant = {
 
 ###
 
-
-
-
-
 pm_highway_cars_one = {
 	texture = "gfx/interface/icons/production_method_icons/ut_highways.dds"
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_tradable_electricity_add = 1
 			goods_input_automobiles_add = 5
 			goods_output_transportation_add = 30
 		}
@@ -1548,6 +1545,7 @@ ut_pm_research_institute_one = {
 			goods_input_computers_add = 20
 			goods_input_electronics_add = 20
 			goods_input_heavy_machinery_add = 20
+			goods_output_tradable_electricity_add = 5
 		}
 
 		level_scaled = {
@@ -1582,6 +1580,7 @@ ut_pm_research_institute_two = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_tradable_electricity_add = 5
 			goods_input_paper_add = 60
 			goods_input_computers_add = 60
 			goods_input_electronics_add = 60
@@ -1621,6 +1620,7 @@ ut_pm_research_institute_three = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_tradable_electricity_add = 20
 			goods_input_paper_add = 100
 			goods_input_computers_add = 200
 			goods_input_electronics_add = 200
