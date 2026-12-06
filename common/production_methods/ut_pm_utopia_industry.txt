@@ -2059,8 +2059,7 @@ ut_pm_tradeable_electricity_import = {
     texture = "gfx/interface/icons/production_method_icons/james_grid_import.dds"
 
 	unlocking_technologies = {
-		civilian_planes
-		computers
+		heavy_machinery_era_analog_two
 	}
     
     building_modifiers = {
@@ -2082,8 +2081,7 @@ ut_pm_tradeable_electricity_export = {
 	}
 
 	unlocking_technologies = {
-		civilian_planes
-		computers
+		heavy_machinery_era_digital
 	}
     
     building_modifiers = {
