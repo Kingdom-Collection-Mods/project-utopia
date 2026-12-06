@@ -52,29 +52,17 @@ bg_rare_earths_mining_debug = {
 	foreign_investment_ai_factor = 1.0
 }
 
+#deprecated todo rename since rework
 bg_arable_power = {
+	parent_group = bg_mining
 	category = development
-	
-	land_usage = rural
 
-	lens = development
+	default_building = building_renewable_power_plant
+}
 
-	always_possible = yes
+bg_hydro_power = {
+	parent_group = bg_mining
+	category = development
 
-	economy_of_scale = yes
-
-	cash_reserves_max = 25000
-
-	should_auto_expand = {
-		default_auto_expand_rule = yes
-	}
-
-	economy_of_scale_ai_factor = 1.5
-	foreign_investment_ai_factor = 0.5
-
-	infrastructure_usage_per_level = 2
-
-	urbanization = 5
-
-	self_investment_chance_modifier = yes
+	default_building = building_hydro_power_plant
 }
