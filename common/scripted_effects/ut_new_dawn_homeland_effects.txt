@@ -97,7 +97,7 @@ ut_spread_new_dawn_effect = {
 					every_diplomatically_relevant_country = {
 						limit = {
 							exists = this
-							NOT = { this = root }
+							NOT = { this = scope:ut_united_heritage_opposing_country }
 							ut_new_dawn_shared_accepted_cultures_trigger = yes
 							ut_is_country_on_same_continent_as_root = yes
 						}

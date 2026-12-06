@@ -86,6 +86,7 @@ ut_tech_preview_cheat_mining = {
 ut_apply_patch_13_post_game_start = {
 	is_shown = {
 		is_player = yes
+		has_global_variable = ut_utopia_enabled_on_game_started_patch_12_var
 		NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var }
 		NOT = { has_global_variable = ut_utopia_enabled_post_game_started_patch_13_var }
 	}
@@ -984,7 +985,7 @@ ut_unite_against_foreign_core = {
 			}
 			save_scope_as = ut_united_heritage_annexed_country
 			capital = {
-				save_scope_as = ut_united_heritage_annexed_country_capital
+				save_scope_as = ut_united_heritage_opposing_country_capital
 			}
 			ROOT = {
 				save_scope_as = ut_united_heritage_country

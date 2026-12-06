@@ -702,7 +702,7 @@ ut_initiate_catalyzed_war = {
 					if = {
 						limit = {
 							NOT = {
-								has_treaty_alliance_with = { TARGET = this }
+								has_treaty_alliance_with = { TARGET = root }
 							}
 						}
 						create_treaty = {
@@ -759,6 +759,7 @@ ut_initiate_catalyzed_war = {
 					}
 				}
 			}
+			ut_catalyzed_war_cleanup_effect = yes
 		}
 		#up to date effect
 		else = {
