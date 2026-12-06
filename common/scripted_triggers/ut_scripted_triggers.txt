@@ -1,4 +1,4 @@
-﻿ut_ideology_environmentalist_valid_trigger = {
+ut_ideology_environmentalist_valid_trigger = {
 	OR = {
 		is_interest_group_type = ig_devout
 		is_interest_group_type = ig_rural_folk
@@ -877,6 +877,47 @@ ut_unite_homeland_target_trigger = {
 	ut_is_country_on_same_continent_as_root = yes
 }
 
+ut_unite_against_foreign_core_opponent_trigger = {
+	is_revolutionary = no
+	is_secessionist = no
+	ut_new_dawn_has_core_trigger = yes
+	NOT = {
+		OR = {
+			AND = {
+				has_modifier = ut_new_dawn_core_fascist_mod
+				ROOT = { has_modifier = ut_new_dawn_core_fascist_mod }
+			}
+			AND = {
+				has_modifier = ut_new_dawn_core_democratic_mod
+				ROOT = { has_modifier = ut_new_dawn_core_democratic_mod }
+			}
+			AND = {
+				has_modifier = ut_new_dawn_core_autocratic_mod
+				ROOT = { has_modifier = ut_new_dawn_core_autocratic_mod }
+			}
+			AND = {
+				has_modifier = ut_new_dawn_core_communist_mod
+				ROOT = { has_modifier = ut_new_dawn_core_communist_mod }
+			}
+		}
+	}
+}
+
+ut_unite_against_foreign_core_diplomatic_play_trigger = {
+	OR = {
+		AND = {
+			target_is = prev
+			prev = { is_diplomatic_play_target = yes }
+			initiator = { ut_unite_against_foreign_core_opponent_trigger = yes }
+		}
+		AND = {
+			initiator = prev
+			prev = { is_diplomatic_play_initiator = yes }
+			target = { ut_unite_against_foreign_core_opponent_trigger = yes }
+		}
+	}
+}
+
 ut_unite_against_foreign_core_target_trigger = {
 	is_at_war = no
 	NOT = { this = root }
@@ -885,33 +926,10 @@ ut_unite_against_foreign_core_target_trigger = {
 	country_rank <= rank_value:minor_power
 	NOT = { ut_new_dawn_has_core_trigger = yes }
 	ut_is_country_on_same_continent_as_root = yes
-	#todo check if intervene possibility to broad
 	custom_tooltip = {
 		text = ut_unite_against_foreign_core_diplomatic_play_tt
-		OR = {
-			AND = {
-				is_diplomatic_play_target = yes
-				any_diplomatic_play = {
-					target_is = prev
-					initiator = {
-						is_revolutionary = no
-						is_secessionist = no
-						ut_new_dawn_has_core_trigger = yes
-					}
-				}
-			}
-			AND = {
-				#so revolts (that count as attacking their core) can be annexed and war with counter ideology starts
-				is_diplomatic_play_initiator = yes
-				any_diplomatic_play = {
-					initiator = prev
-					target = {
-						is_revolutionary = no
-						is_secessionist = no
-						ut_new_dawn_has_core_trigger = yes
-					}
-				}
-			}
+		any_diplomatic_play = {
+			ut_unite_against_foreign_core_diplomatic_play_trigger = yes
 		}
 	}
 	any_primary_culture = {
