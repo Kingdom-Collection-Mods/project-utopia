@@ -909,11 +909,18 @@ ut_je_ut_research_nuclear_power = {
 				any_scope_building = {
 					is_building_type = building_ut_research_institute
 				}
-				save_scope_as = nuclear_power_site
 			}
 
 		}
 		effect = {
+			random_scope_state = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_ut_research_institute
+					}
+				}
+				save_scope_as = nuclear_power_site
+			}
 			remove_modifier = ut_research_nuclear_power_mod
 			remove_variable = ut_research_nuclear_power_var
 			trigger_event = { id = utopia_journal_prod.41 } # nuclear found

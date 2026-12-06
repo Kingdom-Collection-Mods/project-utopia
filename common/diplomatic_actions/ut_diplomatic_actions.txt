@@ -769,7 +769,7 @@ ut_initiate_catalyzed_war = {
 			add_contextless_journal_entry = je_ut_catalyzed_war_alignment
 		}
 		
-		add_global_variable = {
+		set_global_variable = {
 			name = ut_initiate_catalyzed_war_cooldown
 			years = 2
 		}

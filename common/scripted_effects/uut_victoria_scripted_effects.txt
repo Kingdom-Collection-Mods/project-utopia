@@ -764,7 +764,6 @@ ut_new_dawn_common_start_phase_2 = {
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_sol_yoy value = 0 }
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_legitimacy value = 0 }
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_expected_sol value = 0 }
-	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_expected_sol_gap value = 0 }
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_core_progress value = 0 }
 
 	#events/temporary
@@ -788,7 +787,6 @@ ut_new_dawn_common_pressure_progress_monthly = {
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_sol_yoy value = 0 }
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_legitimacy value = 0 }
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_expected_sol value = 0 }
-	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_expected_sol_gap value = 0 }
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_core_progress value = 0 }
 
 	#events/temporary
