@@ -6,9 +6,15 @@
 # .\generate_renewable_resources.ps1 -GamePath 'F:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game'
 # ```
 
-# It reads vanilla state and strategic region definitions. It writes `common\scripted_effects\ut_scripted_effects_renewable_resources.txt`; use `-OutputPath` to write elsewhere. The renewable power plant receives half of each state's arable land, rounded down. Zero amounts are omitted.
+# It reads vanilla state and strategic region definitions. It writes `common\scripted_effects\ut_scripted_effects_renewable_resources.txt`; use `-OutputPath` to write elsewhere.
+#
+# Renewable potential uses progressive arable land tiers:
+# - 0-10: 1 renewable potential per arable land
+# - 11-100: 1 renewable potential per 2 arable land
+# - Above 100: 1 renewable potential per 4 arable land
+# The combined total is rounded down; zero amounts are omitted. For example, 100 arable land yields 55 potential.
 
-# The generated file contains a renewable resources effect targeting `building_renewable_power_plant` and an empty hydro effect template for manual configuration. Add hydro potential entries to `ut_utopia_spawn_hydro_resources_effect` as needed. The generator does not activate the effects. Each effect adds potential, so it should only be called once per game.
+# The generated file contains a renewable resources effect targeting `building_renewable_power_plant`. The generator does not activate the effect. It adds potential, so it should only be called once per game.
 
 param(
     [string]$GamePath = 'F:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game',
@@ -104,7 +110,11 @@ foreach ($state in (Read-Blocks (Join-Path $GamePath 'map_data\state_regions')))
     if (-not $stateRegions.ContainsKey($state.Name)) { throw "No strategic region for $($state.Name)" }
     $land = [int]$arable[0].Groups[1].Value
     $amounts = @{
-        renewable = [int][math]::Floor($land / 2)
+        renewable = [int][math]::Floor(
+            [math]::Min($land, 10) +
+            [math]::Min([math]::Max($land - 10, 0), 90) / 2 +
+            [math]::Max($land - 100, 0) / 4
+        )
     }
     $states[$state.Name] = $amounts
 }
