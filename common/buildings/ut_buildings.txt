@@ -1,9 +1,9 @@
-﻿
+
 building_bauxite_mine = {
 	building_group = bg_bauxite_mining
 	icon = "gfx/interface/icons/building_icons/bauxite_mine.dds"
 	city_type = none #mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_medium
 	terrain_manipulator = mining
 	
@@ -25,7 +25,7 @@ building_bauxite_mine_debug = {
 	building_group = bg_bauxite_mining_debug
 	icon = "gfx/interface/icons/building_icons/bauxite_mine.dds"
 	city_type = none #mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_high
 	terrain_manipulator = mining
 	
@@ -54,7 +54,7 @@ building_rare_earths_mine = {
     building_group = bg_rare_earths_mining
 	icon = "gfx/interface/icons/building_icons/rare_earths_mine.dds"
 	city_type = none #mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_high # construction_cost_medium
 	terrain_manipulator = mining
 	
@@ -76,7 +76,7 @@ building_rare_earths_mine_debug = {
     building_group = bg_rare_earths_mining_debug
 	icon = "gfx/interface/icons/building_icons/rare_earths_mine.dds"
 	city_type = none #mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_very_high
 	terrain_manipulator = mining
 	
@@ -104,7 +104,7 @@ building_aluminum_factory = {
 	building_group = bg_modern_industry
 	icon = "gfx/interface/icons/building_icons/aluminum.dds"
 	city_type = none #mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_very_high
 
 	possible = {
@@ -138,7 +138,7 @@ building_plastic_factory = {
 	building_group = bg_modern_industry
 	icon = "gfx/interface/icons/building_icons/plastics.dds"
 	city_type = none #city
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	
 	ai_nationalization_desire = 0.25 # AI will generally not privatize steel mills due to importance for construction
 
@@ -173,7 +173,7 @@ building_electronic_factory = {
 	building_group = bg_modern_industry
 	icon = "gfx/interface/icons/building_icons/electronic_factory.dds"
 	city_type = none #city
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	
 	ai_nationalization_desire = 0.25 # AI will generally not privatize steel mills due to importance for construction
 
@@ -209,7 +209,7 @@ building_heavy_machinery_factory = {
 	building_group = bg_modern_industry
 	icon = "gfx/interface/icons/building_icons/heavy_machinery.dds"
 	city_type = none #city
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	
 	ai_nationalization_desire = 0.25 # AI will generally not privatize steel mills due to importance for construction
 
@@ -244,7 +244,7 @@ building_computer_factory = {
 	building_group = bg_modern_industry
 	icon = "gfx/interface/icons/building_icons/computers.dds"
 	city_type = none #city
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	
 	ai_nationalization_desire = 0.25 # AI will generally not privatize steel mills due to importance for construction
 
@@ -280,7 +280,7 @@ building_commercial_factory = {
 	building_group = bg_heavy_industry
 	icon = "gfx/interface/icons/building_icons/consumer_goods.dds"
 	city_type = none #city
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	
 	ai_nationalization_desire = 0.25 # AI will generally not privatize steel mills due to importance for construction
 
@@ -315,7 +315,7 @@ building_software_company = {
 	building_group = bg_modern_industry
 	icon = "gfx/interface/icons/building_icons/software.dds"
 	city_type = none #city
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	
 	ai_nationalization_desire = 0.25 # AI will generally not privatize steel mills due to importance for construction
 
@@ -396,7 +396,7 @@ building_synthetic_oil = {
 	building_group = bg_modern_industry
 	icon = "gfx/interface/icons/building_icons/oil_refinery.dds"
 	city_type = none #mine
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	required_construction = construction_cost_very_high
 
 	possible = {
@@ -438,7 +438,7 @@ building_ut_research_institute = {
 
 	city_type = city
 
-	levels_per_mesh = 5
+	levels_per_mesh = 1
 	
 	expandable = no
 
@@ -482,7 +482,7 @@ building_ut_nuclear_power_plant_construction_site = {
 
 	city_type = city
 
-	levels_per_mesh = 5
+	levels_per_mesh = 1
 	
 	expandable = no
 
@@ -537,7 +537,7 @@ building_ut_nuclear_power_plant = {
 
 	city_type = city
 
-	levels_per_mesh = 5
+	levels_per_mesh = 1
 	
 	expandable = no
 
@@ -572,7 +572,7 @@ building_ut_nuclear_power_plant = {
 building_renewable_power_plant = {
 	building_group = bg_arable_power
 	icon = "gfx/interface/icons/building_icons/energy_park.dds"
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	
 	city_type = farm
 
@@ -683,7 +683,7 @@ building_hydro_power_plant = {
 building_offshore_wind_farm = {
 	building_group = bg_power
 	icon = "gfx/interface/icons/building_icons/offshore_wind_park.dds"
-	levels_per_mesh = 5
+	levels_per_mesh = 50
 	
 	has_max_level = yes
 
