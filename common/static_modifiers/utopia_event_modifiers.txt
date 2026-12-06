@@ -219,7 +219,7 @@ je_ut_new_dawn_fascist_mod = {
 	state_pop_support_movement_fascist_mult = 0.1
 	country_radicals_from_conquest_mult = 0.25
 	country_diplomatic_play_maneuvers_add = 50
-	country_new_dawn_pressure_progress = 1
+	country_new_dawn_pressure_progress = 2
 }
 
 ut_new_dawn_core_fascist_mod = {
@@ -413,7 +413,7 @@ je_ut_new_dawn_fascist_outlaw_communists_mod = {
 	state_pop_support_movement_anarchist_mult = -0.05
 	state_pop_support_movement_socialist_mult = -0.05
 	country_authority_mult = 0.05
-	country_new_dawn_pressure_progress = -0.1
+	country_new_dawn_pressure_progress = -0.2
 }
 
 je_ut_new_dawn_fascist_outlaw_communists_ability_mod = {
@@ -429,7 +429,7 @@ je_ut_new_dawn_fascist_form_paramilitary_groups_mod = {
 	country_institution_cost_institution_police_mult = 0.25
 	country_disallow_law_no_police_bool = yes
 	country_authority_mult = 0.05
-	country_new_dawn_pressure_progress = -0.1
+	country_new_dawn_pressure_progress = -0.2
 }
 
 je_ut_new_dawn_fascist_form_paramilitary_groups_ability_mod = {
@@ -444,7 +444,7 @@ je_ut_new_dawn_fascist_conformity_mod = {
 	country_authority_mult = 0.1
 	country_law_enactment_speed_mult = 0.1
 	country_liberty_desire_of_subjects_add = -0.05
-	country_new_dawn_pressure_progress = -0.1
+	country_new_dawn_pressure_progress = -0.2
 }
 
 je_ut_new_dawn_fascist_conformity_ability_mod = {
@@ -461,7 +461,7 @@ je_ut_new_dawn_fascist_volksgemeinschaft_mod = {
 	country_authority_mult = 0.2
 	state_non_homeland_mortality_mult = 0.01
 	country_acceptance_not_homeland_add = -10
-	country_new_dawn_pressure_progress = -0.1
+	country_new_dawn_pressure_progress = -0.2
 	state_conscription_rate_add = 0.05
 }
 
@@ -480,20 +480,20 @@ je_ut_new_dawn_fascist_volksgemeinschaft_ability_mod = {
 
 je_ut_new_dawn_unite_heritage_mod = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
-	country_new_dawn_pressure_progress = -0.1
+	country_new_dawn_pressure_progress = -0.2
 	country_liberty_desire_of_subjects_add = -0.05 #todo maybe rework into reichskomisariat
 }
 
 je_ut_new_dawn_expansionism_mod = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
-	country_new_dawn_pressure_progress = -0.1
+	country_new_dawn_pressure_progress = -0.2
 	country_liberty_desire_of_subjects_add = -0.05 #todo maybe rework into reichskomisariat
 }
 
 je_ut_new_dawn_fascist_petty_bourgeoisie_in_power_mod = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
 	building_minimum_wage_mult = 0.1
-	state_pop_support_movement_pro_slavery_mult = 0.2
+	country_new_dawn_pressure_progress = -0.5
 }
 je_ut_new_dawn_fascist_big_bourgeoisie_in_power_mod = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
