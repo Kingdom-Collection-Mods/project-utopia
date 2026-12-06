@@ -651,6 +651,14 @@ ut_initiate_catalyzed_war = {
 				add_progress = { value = -20 name = je_ut_new_dawn_fascist_points_bar }
 			}
 		}
+		set_global_variable = {
+			name = ut_catalyzed_war_initiator
+			value = root
+		}
+		set_global_variable = {
+			name = ut_catalyzed_war_target
+			value = scope:target_country
+		}
 		#for pre patch 13, show outdated warning and create world war diplomatic play (deprecated)
 		if = {
 			limit = {
@@ -699,7 +707,7 @@ ut_initiate_catalyzed_war = {
 						}
 						create_treaty = {
 							first_country = this
-							second_country = scope:target_country
+							second_country = root
 
 							is_draft = no
 							binding_period = { years = 1 }
@@ -733,7 +741,7 @@ ut_initiate_catalyzed_war = {
 							NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
 						}
 						create_treaty = {
-							first_country = root
+							first_country = this
 							second_country = scope:target_country
 
 							is_draft = no
@@ -754,14 +762,6 @@ ut_initiate_catalyzed_war = {
 		}
 		#up to date effect
 		else = {
-			set_global_variable = {
-				name = ut_catalyzed_war_initiator
-				value = root
-			}
-			set_global_variable = {
-				name = ut_catalyzed_war_target
-				value = scope:target_country
-			}
 			set_global_variable = {
 				name = ut_catalyzed_war_progress
 				value = 0
