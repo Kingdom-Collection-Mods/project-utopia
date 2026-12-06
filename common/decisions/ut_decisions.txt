@@ -63,7 +63,6 @@ ut_tech_preview_cheat_mining = {
 		is_player = yes
 		NOT = { has_game_rule = ut_tech_preview_cheats_disabled }
 		NOT = { has_global_variable = ut_tech_preview_cheat_mining_disabled }
-		NOT = { has_global_variable = ut_tech_preview_mining_cheat_enabled }
 	}
 
 	possible = {

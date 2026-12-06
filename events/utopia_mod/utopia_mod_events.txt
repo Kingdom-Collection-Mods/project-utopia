@@ -26,11 +26,25 @@ utopia_mod.1 = {
 	}
 	option = {
 		name = utopia.enable
+		trigger = {
+			NOT = { has_global_variable = ut_tech_preview_mining_cheat_enabled }
+		}
 		custom_tooltip = ut_mining_cheat_enable_tt
 		set_global_variable = ut_tech_preview_mining_cheat_enabled
 	}
 	option = {
+		name = ut_mining_cheat_disable
+		trigger = {
+			has_global_variable = ut_tech_preview_mining_cheat_enabled
+		}
+		custom_tooltip = ut_mining_cheat_disable_tt
+		remove_global_variable = ut_tech_preview_mining_cheat_enabled
+	}
+	option = {
 		name = ut_tech_preview_cheat_disable
+		trigger = {
+			NOT = { has_global_variable = ut_tech_preview_mining_cheat_enabled }
+		}
 		custom_tooltip = ut_tech_preview_cheat_disable_tt
 		set_global_variable = ut_tech_preview_cheat_mining_disabled
 	}
