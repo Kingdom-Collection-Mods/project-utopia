@@ -14,6 +14,29 @@ ut_utopia_enabled_on_game_started_action = {
 	}
 }
 
+on_yearly_pulse = {
+	on_actions = {
+		ut_apply_patch_13_post_game_start_action
+	}
+}
+
+ut_apply_patch_13_post_game_start_action = {
+	effect = {
+		if = {
+			limit = {
+				has_global_variable = ut_utopia_enabled_on_game_started_patch_12_var
+				NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var }
+				NOT = { has_global_variable = ut_utopia_enabled_post_game_started_patch_13_var }
+			}
+			ut_apply_patch_13_post_game_start_effect = yes
+			every_country = {
+				limit = { is_player = yes }
+				trigger_event = { id = utopia_mod.9 popup = yes }
+			}
+		}
+	}
+}
+
 on_yearly_pulse_state = {
 	on_actions = {
 		ut_nuclear_accident_action

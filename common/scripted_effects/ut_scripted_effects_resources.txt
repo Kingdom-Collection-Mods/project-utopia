@@ -2277,3 +2277,9 @@ ut_utopia_spawn_rare_earths_effect = {
             }
         }
 }
+
+ut_apply_patch_13_post_game_start_effect = {
+	ut_utopia_spawn_renewable_resources_effect = yes
+	ut_utopia_spawn_hydro_resources_effect = yes
+	set_global_variable = ut_utopia_enabled_post_game_started_patch_13_var
+}

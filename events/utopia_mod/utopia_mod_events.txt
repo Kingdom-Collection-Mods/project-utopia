@@ -51,6 +51,29 @@ utopia_mod.1 = {
 	}
 }
 
+utopia_mod.9 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = {
+		video = "unspecific_trains"
+	}
+
+	duration = 3
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	title = utopia_mod.9.t
+	desc = utopia_mod.9.d
+	flavor = utopia_mod.9.f
+	
+
+	option = {
+		name = utopia.continue
+		default_option = yes
+	}
+}
+
 utopia_mod.2 = {
 	type = country_event
 
