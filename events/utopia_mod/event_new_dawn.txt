@@ -5062,6 +5062,11 @@ event_new_dawn.998 = {
 		}
 		remove_modifier = ut_new_dawn_focus_recently_changed
 	}
+	option = {
+		name = ut_tech_preview_cheat_disable
+		custom_tooltip = ut_tech_preview_cheat_disable_tt
+		set_global_variable = ut_tech_preview_cheat_new_dawn_disabled
+	}
 }
 
 #Phase 2 Cheat
@@ -5221,5 +5226,10 @@ event_new_dawn.999 = {
 			id = event_new_dawn.998
 			popup = yes
 		}
+	}
+	option = {
+		name = ut_tech_preview_cheat_disable
+		custom_tooltip = ut_tech_preview_cheat_disable_tt
+		set_global_variable = ut_tech_preview_cheat_new_dawn_disabled
 	}
 }

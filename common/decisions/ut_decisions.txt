@@ -2,11 +2,13 @@
 	is_shown = {
 		is_player = yes
 		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_global_variable = ut_tech_preview_cheat_research_disabled }
 	}
 
 	possible = {
 		is_player = yes
 		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_global_variable = ut_tech_preview_cheat_research_disabled }
 		NOT = { has_modifier = ut_tech_preview_cheat_research_modifier }
 	}
 	
@@ -26,11 +28,13 @@ ut_tech_preview_cheat_new_dawn = {
 	is_shown = {
 		is_player = yes
 		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_global_variable = ut_tech_preview_cheat_new_dawn_disabled }
 	}
 
 	possible = {
 		is_player = yes
 		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_global_variable = ut_tech_preview_cheat_new_dawn_disabled }
 	}
 	
 	when_taken = {
@@ -59,6 +63,7 @@ ut_tech_preview_cheat_new_dawn = {
 ut_tech_preview_cheat_mining = {
 	is_shown = {
 		is_player = yes
+		NOT = { has_global_variable = ut_tech_preview_cheat_mining_disabled }
 		NOT = { has_global_variable = ut_utopia_enabled_on_game_started_var }
 		OR = {
 			NOT = { has_global_variable = ut_tech_preview_mining_cheat_enabled }
@@ -70,6 +75,7 @@ ut_tech_preview_cheat_mining = {
 
 	possible = {
 		is_player = yes
+		NOT = { has_global_variable = ut_tech_preview_cheat_mining_disabled }
 		NOT = { has_variable = ut_tech_preview_cheat_mining_selecting }
 	}
 	
