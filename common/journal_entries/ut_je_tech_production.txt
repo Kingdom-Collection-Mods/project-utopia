@@ -314,10 +314,6 @@ ut_agrarian_planes_je = {
 				id = utopia_journal_prod.6
 				popup = yes
 			}
-			set_variable = {
-				name = agrarian_planes_je_done
-			}
-
 		}
 	}
 
@@ -741,8 +737,6 @@ ut_je_research_institute_founding = {
 		effect = {
 			remove_modifier = ut_research_institute_found_mod
 			trigger_event = { id = utopia_journal_prod.40 } # site found
-			set_variable = ut_research_institute_found
-
 		}
 	}
 
