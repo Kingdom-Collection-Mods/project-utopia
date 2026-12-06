@@ -284,3 +284,12 @@ pmg_base_building_ut_power_grid_base = {
 		pm_base_building_ut_power_grid_base
 	}
 }
+
+pmg_ut_building_port_electricity_trade = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_refining.dds"
+	production_methods = {
+		ut_pm_tradeable_electricity_no_trade
+		ut_pm_tradeable_electricity_import
+		ut_pm_tradeable_electricity_export
+	}
+}

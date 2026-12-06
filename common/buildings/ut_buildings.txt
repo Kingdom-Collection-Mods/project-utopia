@@ -854,3 +854,10 @@ building_ut_power_grid_base = {
 		}
     }
 }
+
+
+INJECT:building_port = {
+	production_method_groups = {
+		pmg_ut_building_port_electricity_trade
+	}
+}
