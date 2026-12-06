@@ -1,4 +1,4 @@
-
+﻿
 building_bauxite_mine = {
 	building_group = bg_bauxite_mining
 	icon = "gfx/interface/icons/building_icons/bauxite_mine.dds"
@@ -585,7 +585,7 @@ building_renewable_power_plant = {
 		pmg_renewable_power_plant_solar
 	}
 
-	required_construction = construction_cost_modern_heavy_industry
+	required_construction = construction_cost_modern_industry
 
 	ai_value = {
 		value = 1000
