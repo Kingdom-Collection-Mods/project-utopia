@@ -1,12 +1,12 @@
-﻿ut_new_dawn_world_war_cleanup_effect = {
+﻿ut_catalyzed_war_cleanup_effect = {
 	every_country = {
-		remove_variable = ut_new_dawn_world_war_has_chosen_side
+		remove_variable = ut_catalyzed_war_has_chosen_side
 	}
-	clear_global_variable_list = ut_new_dawn_world_war_initiator_supporters
-	clear_global_variable_list = ut_new_dawn_world_war_target_supporters
-	clear_global_variable_list = ut_new_dawn_world_war_neutral_countries
-	remove_global_variable = ut_new_dawn_world_war_initiator
-	remove_global_variable = ut_new_dawn_world_war_target
-	remove_global_variable = ut_new_dawn_world_war_progress
-	remove_global_variable = ut_new_dawn_world_war_preparation_ended
+	clear_global_variable_list = ut_catalyzed_war_initiator_supporters
+	clear_global_variable_list = ut_catalyzed_war_target_supporters
+	clear_global_variable_list = ut_catalyzed_war_neutral_countries
+	remove_global_variable = ut_catalyzed_war_initiator
+	remove_global_variable = ut_catalyzed_war_target
+	remove_global_variable = ut_catalyzed_war_progress
+	remove_global_variable = ut_catalyzed_war_preparation_ended
 }

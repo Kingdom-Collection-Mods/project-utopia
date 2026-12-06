@@ -596,8 +596,8 @@ ut_new_dawn_prepare_for_world_war = {
 		has_technology_researched = multilateral_alliances
 		NOT = { is_country_type = decentralized }
 		has_modifier = ut_new_dawn_core_fascist_mod
-		NOT = { has_global_variable = ut_new_dawn_world_war_progress }
-		NOT = { has_global_variable = ut_new_dawn_prepare_for_world_war_cooldown }
+		NOT = { has_global_variable = ut_catalyzed_war_progress }
+		NOT = { has_global_variable = ut_new_dawn_prepare_for_catalyzed_war_cooldown }
 		OR = {
 			has_modifier = je_ut_new_dawn_unite_heritage_mod
 			has_modifier = je_ut_new_dawn_expansionism_mod
@@ -605,7 +605,7 @@ ut_new_dawn_prepare_for_world_war = {
 	}
 
 	potential = {
-		NOT = { has_global_variable = ut_new_dawn_world_war_initiator }
+		NOT = { has_global_variable = ut_catalyzed_war_initiator }
 		is_subject = no
 		scope:target_country = {
 			NOT = { this = root }
@@ -656,7 +656,7 @@ ut_new_dawn_prepare_for_world_war = {
 			limit = {
 				NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var }
 			}
-			custom_tooltip = ut_new_dawn_prepare_for_world_war_outdated_warning_tt
+			custom_tooltip = ut_new_dawn_prepare_for_catalyzed_war_outdated_warning_tt
 			create_diplomatic_play = {
 				type = dp_ut_world_war
 				target_country = scope:target_country 
@@ -675,13 +675,13 @@ ut_new_dawn_prepare_for_world_war = {
 					initiator = root
 					target = scope:target_country
 				}
-				save_scope_as = ut_world_war_play
+				save_scope_as = ut_catalyzed_war_play
 			}
 			if = {
-				limit = { exists = scope:ut_world_war_play }
+				limit = { exists = scope:ut_catalyzed_war_play }
 				every_diplomatically_relevant_country = {
 					limit = {
-						ut_new_dawn_world_war_can_choose = yes
+						ut_catalyzed_war_can_choose = yes
 						OR = {
 							has_strategic_adjacency = root
 							has_strategic_adjacency = scope:target_country
@@ -711,13 +711,13 @@ ut_new_dawn_prepare_for_world_war = {
 							}
 						}
 					}
-					scope:ut_world_war_play = {
+					scope:ut_catalyzed_war_play = {
 						add_initiator_backers = { prev }
 					}
 				}
 				every_diplomatically_relevant_country = {
 					limit = {
-						ut_new_dawn_world_war_can_choose = yes
+						ut_catalyzed_war_can_choose = yes
 						OR = {
 							has_strategic_adjacency = root
 							has_strategic_adjacency = scope:target_country
@@ -746,7 +746,7 @@ ut_new_dawn_prepare_for_world_war = {
 							}
 						}
 					}
-					scope:ut_world_war_play = {
+					scope:ut_catalyzed_war_play = {
 						add_target_backers = { prev }
 					}
 				}
@@ -755,22 +755,22 @@ ut_new_dawn_prepare_for_world_war = {
 		#up to date effect
 		else = {
 			set_global_variable = {
-				name = ut_new_dawn_world_war_initiator
+				name = ut_catalyzed_war_initiator
 				value = root
 			}
 			set_global_variable = {
-				name = ut_new_dawn_world_war_target
+				name = ut_catalyzed_war_target
 				value = scope:target_country
 			}
 			set_global_variable = {
-				name = ut_new_dawn_world_war_progress
+				name = ut_catalyzed_war_progress
 				value = 0
 			}
-			add_contextless_journal_entry = je_ut_new_dawn_world_war_alignment
+			add_contextless_journal_entry = je_ut_catalyzed_war_alignment
 		}
 		
 		add_global_variable = {
-			name = ut_new_dawn_prepare_for_world_war_cooldown
+			name = ut_new_dawn_prepare_for_catalyzed_war_cooldown
 			years = 2
 		}
 	}
