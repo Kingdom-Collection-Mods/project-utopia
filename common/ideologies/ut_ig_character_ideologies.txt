@@ -2251,11 +2251,13 @@ ut_ideology_conservative_leader = {
 		# More likely if issues are relevant
 		if = {
 			limit = {
-				NOT = { has_law_or_variant = law_type:law_affirmative_equality }
-				NOT = { has_law_or_variant = law_type:law_environment_protection_institute_three }
-				NOT = { has_law_or_variant = law_type:law_lgbt_rights_3 }
-				NOT = { has_law_or_variant = law_type:law_multicultural_globalism }
-				NOT = { has_law_or_variant = law_type:law_right_to_associate }
+				owner ?= {
+					NOT = { has_law_or_variant = law_type:law_affirmative_equality }
+					NOT = { has_law_or_variant = law_type:law_environment_protection_institute_three }
+					NOT = { has_law_or_variant = law_type:law_lgbt_rights_3 }
+					NOT = { has_law_or_variant = law_type:law_multicultural_globalism }
+					NOT = { has_law_or_variant = law_type:law_right_to_associate }
+				}
 			}
 			add = 50
 		}
