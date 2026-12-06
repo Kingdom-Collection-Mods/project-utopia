@@ -1228,6 +1228,82 @@ ut_force_become_subject = {
 	}
 }
 
+ut_force_subject_join_war = {
+	groups = {
+		overlord
+	}
+
+	texture = "gfx/interface/icons/diplomatic_action_icons/enforce_military_access.dds"
+
+	requires_approval = no
+	show_effect_in_tooltip = yes
+	can_use_obligations = no
+
+	selectable = {
+		has_modifier = ut_new_dawn_core_fascist_mod
+	}
+
+	potential = {
+		scope:target_country = {
+			is_subject_of = root
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ut_has_new_dawn_progress_50
+			ut_has_new_dawn_progress_fascist = {
+				VALUE = 50
+			}
+		}
+		is_at_war = yes
+		NOR = {
+			is_diplomatic_play_enemy_of = scope:target_country
+			has_war_with = scope:target_country
+		}
+		any_scope_war = {
+			NOT = { is_war_participant = scope:target_country }
+		}
+	}
+
+	accept_effect = {
+		every_scope_war = {
+			limit = {
+				NOT = { is_war_participant = scope:target_country }
+			}
+			join_war = {
+				target = scope:target_country
+				side = root
+			}
+		}
+		custom_tooltip = {
+			text = ut_add_new_dawn_core_progress_neg_20
+			ut_add_new_dawn_core_progress_fascist = {
+				VALUE = -20
+			}
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.01
+		}
+		will_propose = {
+			any_scope_war = {
+				NOT = { is_war_participant = scope:target_country }
+				any_war_participant = {
+					NOT = { this = root }
+					is_adjacent_to_country = scope:target_country
+					NOT = { is_adjacent_to_country = root }
+				}
+			}
+		}
+		propose_score = {
+			value = 1
+		}
+	}
+}
+
 #copied force regime change
 #Fascist force Extraction + Corporate State
 ut_force_regime_change = {

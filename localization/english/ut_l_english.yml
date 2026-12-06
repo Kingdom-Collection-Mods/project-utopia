@@ -1513,6 +1513,7 @@
  ut_has_new_dawn_progress_100: "Has #b 100#! [concept_ut_nd_progress_points]"
  ut_has_new_dawn_progress_75: "Has #b 75#! [concept_ut_nd_progress_points]"
  ut_has_new_dawn_progress_50: "Has #b 50#! [concept_ut_nd_progress_points]"
+ ut_has_new_dawn_progress_20: "Has #b 20#! [concept_ut_nd_progress_points]"
  ut_add_new_dawn_core_progress_50: "Gains #b 50#! [concept_ut_nd_progress_points]"
  ut_add_new_dawn_core_progress_10: "Gains #b 10#! [concept_ut_nd_progress_points]"
  ut_add_new_dawn_core_progress_5: "Gains #b 5#! [concept_ut_nd_progress_points]"
@@ -1566,6 +1567,12 @@
  ut_force_become_subject_desc: "Force the target power bloc member to become your subject and join the Council Republic. They must be [GetLawType('law_council_republic').GetName] or [concept_ut_nd_communist_core] themselves."
  ut_force_become_subject_action_notification_name: "$ut_force_become_subject$"
  ut_force_become_subject_action_notification_desc: "[INITIATOR_COUNTRY.GetName] has forced [TARGET_COUNTRY.GetName] to become a subject."
+
+ ut_force_subject_join_war: "Order Subject to War"
+ ut_force_subject_join_war_action_name: "$ut_force_subject_join_war$"
+ ut_force_subject_join_war_desc: "Force your subject to join all your ongoing wars for 20 [concept_ut_nd_progress_points]."
+ ut_force_subject_join_war_action_notification_name: "$ut_force_subject_join_war$"
+ ut_force_subject_join_war_action_notification_desc: "[INITIATOR_COUNTRY.GetName] has forced [TARGET_COUNTRY.GetName] to join its wars."
 
  ut_force_regime_change: "Order Fascist Change"
  ut_force_regime_change_action_name: "$ut_force_regime_change$"
