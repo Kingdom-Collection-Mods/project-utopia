@@ -1512,7 +1512,6 @@
  ut_has_new_dawn_progress_100: "Hat #b 100#! [concept_ut_nd_progress_points]"
  ut_has_new_dawn_progress_75: "Hat #b 75#! [concept_ut_nd_progress_points]"
  ut_has_new_dawn_progress_50: "Mindestens #b 50#! [concept_ut_nd_progress_points]"
- ut_has_new_dawn_progress_20: "Mindestens #b 20#! [concept_ut_nd_progress_points]"
  ut_add_new_dawn_core_progress_50: "Füge #b 50#! [concept_ut_nd_progress_points] hinzu"
  ut_add_new_dawn_core_progress_10: "Füge #b 10#! [concept_ut_nd_progress_points] hinzu"
  ut_add_new_dawn_core_progress_5: "Füge #b 5#! [concept_ut_nd_progress_points] hinzu"
@@ -1567,12 +1566,6 @@
  ut_force_become_subject_desc: "Zwinge das Ziel-Machtblock-Mitglied, dein Subjekt zu werden und der Räterepublik beizutreten. Sie müssen selbst Kommunisten sein und [GetLawType('law_council_republic').GetName] einführen."
  ut_force_become_subject_action_notification_name: "$ut_force_become_subject$"
  ut_force_become_subject_action_notification_desc: "[INITIATOR_COUNTRY.GetName] hat [TARGET_COUNTRY.GetName] gezwungen, ein Subjekt zu werden."
-
- ut_force_subject_join_war: "Subjekt zum Kriegseintritt zwingen"
- ut_force_subject_join_war_action_name: "$ut_force_subject_join_war$"
- ut_force_subject_join_war_desc: "Zwingt dein Subjekt für 20 [concept_ut_nd_progress_points], allen deinen laufenden Kriegen beizutreten."
- ut_force_subject_join_war_action_notification_name: "$ut_force_subject_join_war$"
- ut_force_subject_join_war_action_notification_desc: "[INITIATOR_COUNTRY.GetName] hat [TARGET_COUNTRY.GetName] gezwungen, seinen Kriegen beizutreten."
 
  ut_force_regime_change: "Faschistischen Wandel erzwingen"
  ut_force_regime_change_action_name: "$ut_force_regime_change$"
