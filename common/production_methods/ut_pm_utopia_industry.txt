@@ -1,4 +1,4 @@
-###Heavy Industry
+﻿###Heavy Industry
 ##Heavy Machinery
 pm_heavy_machinery_buildings = {
 	texture = "gfx/interface/icons/production_method_icons/airship_mooring_post.dds"
@@ -2052,11 +2052,11 @@ ut_pm_power_grid_import = {
 }
 
 ut_pm_tradeable_electricity_no_trade = {
-    texture = "gfx/interface/icons/production_method_icons/james_grid_power.dds"
+    texture = "gfx/interface/icons/production_method_icons/james_grid_no_trade.dds"
 }
 
 ut_pm_tradeable_electricity_import = {
-    texture = "gfx/interface/icons/production_method_icons/james_grid_power.dds"
+    texture = "gfx/interface/icons/production_method_icons/james_grid_import.dds"
 
 	unlocking_technologies = {
 		civilian_planes
@@ -2075,7 +2075,7 @@ ut_pm_tradeable_electricity_import = {
 }
 
 ut_pm_tradeable_electricity_export = {
-    texture = "gfx/interface/icons/production_method_icons/james_grid_power.dds"
+    texture = "gfx/interface/icons/production_method_icons/james_grid_export.dds"
 
 	unlocking_production_methods = {
 		pm_ut_industrial_port

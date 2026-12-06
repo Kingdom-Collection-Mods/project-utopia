@@ -243,17 +243,7 @@ ut_research_nuclear_power = {
 		value = 0
 		if = {
 			limit = { produced_bureaucracy > 2500 }
-			add = 5
-		}
-		if = {
-			limit = {
-				produced_bureaucracy > 5000
-				any_country = {
-					is_ai = no
-					has_variable = skyscraper_var
-				}
-			}
-			add = 50
+			add = 10
 		}
 		if = {
 			limit = {
