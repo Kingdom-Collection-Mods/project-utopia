@@ -8,9 +8,8 @@
 
 # It reads vanilla state and strategic region definitions. It writes `common\scripted_effects\ut_scripted_effects_renewable_resources.txt`; use `-OutputPath` to write elsewhere.
 #
-# Renewable potential uses progressive arable land tiers:
-# - 0-10: 1 renewable potential per arable land
-# - 11-100: 1 renewable potential per 2 arable land
+# Renewable potential is a base 5 plus progressive arable land tiers:
+# - 0-100: 1 renewable potential per 2 arable land
 # - Above 100: 1 renewable potential per 4 arable land
 # The combined total is rounded down; zero amounts are omitted. For example, 100 arable land yields 55 potential.
 
@@ -111,8 +110,8 @@ foreach ($state in (Read-Blocks (Join-Path $GamePath 'map_data\state_regions')))
     $land = [int]$arable[0].Groups[1].Value
     $amounts = @{
         renewable = [int][math]::Floor(
-            [math]::Min($land, 10) +
-            [math]::Min([math]::Max($land - 10, 0), 90) / 2 +
+            5 +
+            [math]::Min($land, 100) / 2 +
             [math]::Max($land - 100, 0) / 4
         )
     }
