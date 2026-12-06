@@ -55,14 +55,16 @@ bg_rare_earths_mining_debug = {
 #deprecated todo rename since rework
 bg_arable_power = {
 	parent_group = bg_mining
-	category = development
+	category = rural
+	lens = development
 
 	default_building = building_renewable_power_plant
 }
 
 bg_hydro_power = {
 	parent_group = bg_mining
-	category = development
+	category = rural
+	lens = development
 
 	default_building = building_hydro_power_plant
 }
