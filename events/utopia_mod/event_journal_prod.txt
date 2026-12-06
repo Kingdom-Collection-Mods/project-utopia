@@ -657,9 +657,6 @@ utopia_journal_prod.41 = {
 	option = {
 		name = utopia.progress_a
         default_option = yes
-        show_as_tooltip = {
-        	remove_modifier = ut_research_nuclear_power_mod
-        }
 		add_technology_researched = nuclear_power
 	}
 }
