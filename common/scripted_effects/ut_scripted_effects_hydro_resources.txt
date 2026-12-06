@@ -575,12 +575,6 @@
 			amount = 5
 		}
 	}
-	s:STATE_SOUTH_ATLANTIC_ISLANDS = {
-		change_resource_potential = {
-			type = building_hydro_power_plant
-			amount = 1
-		}
-	}
 	s:STATE_SOUTH_ISLAND = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
