@@ -5,6 +5,12 @@
 			amount = 1
 		}
 	}
+	s:STATE_ALASKA = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
 	s:STATE_ADANA = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -12,6 +18,12 @@
 		}
 	}
 	s:STATE_ALBERTA = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
+	s:STATE_ASSAM = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 3
@@ -47,6 +59,12 @@
 			amount = 3
 		}
 	}
+	s:STATE_AUSTRIA = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
 	s:STATE_AREQUIPA = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -69,6 +87,18 @@
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 3
+		}
+	}
+	s:STATE_BAS_CONGO = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 5
+		}
+	}
+	s:STATE_BRITISH_COLUMBIA = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 5
 		}
 	}
 	s:STATE_BUENOS_AIRES = {
@@ -131,6 +161,12 @@
 			amount = 2
 		}
 	}
+	s:STATE_EASTERN_HIMALAYAS = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 5
+		}
+	}
 	s:STATE_EASTERN_NORWAY = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -138,6 +174,12 @@
 		}
 	}
 	s:STATE_ECUADOR = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
+	s:STATE_EAST_SWITZERLAND = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 3
@@ -162,6 +204,12 @@
 		}
 	}
 	s:STATE_GOTALAND = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
+	s:STATE_GOIAS = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 2
@@ -197,6 +245,24 @@
 			amount = 2
 		}
 	}
+	s:STATE_HIMALAYAS = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
+	s:STATE_HOKKAIDO = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
+	s:STATE_HOKUSHINETSU = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
 	s:STATE_HUNAN = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -213,6 +279,12 @@
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 3
+		}
+	}
+	s:STATE_IDAHO = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
 		}
 	}
 	s:STATE_JIANGXI = {
@@ -245,6 +317,18 @@
 			amount = 3
 		}
 	}
+	s:STATE_KASHMIR = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
+	s:STATE_KIRGHIZIA = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
 	s:STATE_KOLA = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -263,6 +347,12 @@
 			amount = 2
 		}
 	}
+	s:STATE_KACHIN = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
 	s:STATE_LA_PAMPA = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -270,6 +360,12 @@
 		}
 	}
 	s:STATE_LA_PAZ = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
+	s:STATE_LAOS = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 3
@@ -297,6 +393,18 @@
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 3
+		}
+	}
+	s:STATE_MEKONG = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
+	s:STATE_MINAS_GERAIS = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
 		}
 	}
 	s:STATE_MOSUL = {
@@ -329,6 +437,12 @@
 			amount = 3
 		}
 	}
+	s:STATE_NORTH_ISLAND = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
 	s:STATE_NORTHWEST_TERRITORIES = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -347,6 +461,12 @@
 			amount = 3
 		}
 	}
+	s:STATE_OREGON = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
 	s:STATE_OSTROBOTHNIA = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -363,6 +483,18 @@
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 1
+		}
+	}
+	s:STATE_PARA = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
+	s:STATE_PARANA = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
 		}
 	}
 	s:STATE_PASTAZA = {
@@ -419,6 +551,12 @@
 			amount = 2
 		}
 	}
+	s:STATE_SHAN_STATES = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
 	s:STATE_SCANIA = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -443,7 +581,19 @@
 			amount = 1
 		}
 	}
+	s:STATE_SOUTH_ISLAND = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
 	s:STATE_SOUTHERN_ANHUI = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
+	s:STATE_STYRIA = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 2
@@ -467,6 +617,24 @@
 			amount = 3
 		}
 	}
+	s:STATE_TAJIKISTAN = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
+	s:STATE_TASMANIA = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 2
+		}
+	}
+	s:STATE_TOHOKU = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
 	s:STATE_TRANSJORDAN = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
@@ -479,16 +647,34 @@
 			amount = 2
 		}
 	}
+	s:STATE_TYROL = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
 	s:STATE_UUSIMAA = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 1
 		}
 	}
+	s:STATE_WASHINGTON = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
 	s:STATE_WEST_KARELIA = {
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 2
+		}
+	}
+	s:STATE_WEST_SWITZERLAND = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
 		}
 	}
 	s:STATE_WESTERN_HUBEI = {
@@ -507,6 +693,18 @@
 		change_resource_potential = {
 			type = building_hydro_power_plant
 			amount = 5
+		}
+	}
+	s:STATE_ZAMBIA = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
+		}
+	}
+	s:STATE_ZAMBEZI = {
+		change_resource_potential = {
+			type = building_hydro_power_plant
+			amount = 3
 		}
 	}
 	s:STATE_ZHEJIANG = {
