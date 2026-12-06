@@ -1,4 +1,4 @@
-
+﻿
 building_bauxite_mine = {
 	building_group = bg_bauxite_mining
 	icon = "gfx/interface/icons/building_icons/bauxite_mine.dds"
@@ -583,7 +583,6 @@ building_renewable_power_plant = {
 	production_method_groups = {
 		pmg_renewable_power_plant_wind
 		pmg_renewable_power_plant_solar
-		pmg_renewable_power_plant_hydro
 	}
 
 	required_construction = construction_cost_modern_heavy_industry
@@ -633,6 +632,53 @@ building_renewable_power_plant = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
 
+building_hydro_power_plant = {
+	building_group = bg_hydro_power
+	icon = "gfx/interface/icons/building_icons/energy_park.dds"
+	levels_per_mesh = 5
+	
+	city_type = farm
+
+	unlocking_technologies = {
+		heavy_machinery_era_digital
+	}
+
+	production_method_groups = {
+		pmg_renewable_power_plant_hydro
+	}
+
+	required_construction = construction_cost_modern_monument
+
+	ai_value = {
+		value = 2000
+	}
+
+	possible = {
+		owner = {
+			NOT = { has_law = law_type:law_industry_banned }
+		}
+		OR = {
+			has_building = building_ut_power_grid
+			hidden_trigger = {
+				owner = {
+					is_ai = yes
+				}
+			}
+		}
+	}
+
+	can_build_government = {
+		always = yes
+	}
+
+	can_build_private = {
+		always = no
+	}
+
+	ownership_type = self
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
 
 building_offshore_wind_farm = {
 	building_group = bg_power

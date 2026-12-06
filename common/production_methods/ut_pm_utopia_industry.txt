@@ -2017,19 +2017,18 @@ ut_pm_no_hydro_power_plant = {
 ut_pm_hydro_power_plant = {
 	texture = "gfx/interface/icons/production_method_icons/ut_hydroelectric_plant.dds"
 
-	unlocking_geographic_regions = {
-		geographic_region_any_hydro_potential
-	}
-
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 5
-			goods_output_high_voltage_electricity_add = 50 # 2400
-        }
+			goods_input_engines_add = 100
+			goods_input_heavy_machinery_add = 10
+			goods_output_high_voltage_electricity_add = 2000
+		}
 
-        level_scaled = {
-			#no extra employment
-        }
+		level_scaled = {
+			building_employment_laborers_add = 1000
+			building_employment_machinists_add = 6000
+			building_employment_engineers_add = 3000
+		}
 	}
 }
 

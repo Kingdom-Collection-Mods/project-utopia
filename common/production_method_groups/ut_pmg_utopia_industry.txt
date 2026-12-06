@@ -241,7 +241,6 @@ pmg_renewable_power_plant_solar = {
 pmg_renewable_power_plant_hydro = {
 	texture = "gfx/interface/icons/generic_icons/mixed_icon_refining.dds"
 	production_methods = {
-		ut_pm_no_hydro_power_plant
 		ut_pm_hydro_power_plant
 	}
 }
