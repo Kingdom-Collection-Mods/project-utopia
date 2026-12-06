@@ -1988,6 +1988,7 @@
  building_synthetic_oil: "Oil Refineries"
  building_ut_research_institute: "Research Institute"
  building_renewable_power_plant: "Renewable Energy Park"
+ building_hydro_power_plant: "Hydro Power Plant"
  building_offshore_wind_farm: "Offshore Wind Farm"
  building_ut_nuclear_power_plant_construction_site: "Nuclear Power Plant Construction Site"
  building_ut_nuclear_power_plant: "Nuclear Power Plant"
@@ -2410,6 +2411,9 @@
 
  building_renewable_power_plant_throughput_add: "$building_renewable_power_plant$ [concept_throughput]"
  building_renewable_power_plant_throughput_add_desc: "A bonus or penalty to both input and output of the $building_renewable_power_plant$."
+
+ building_hydro_power_plant_throughput_add: "$building_hydro_power_plant$ [concept_throughput]"
+ building_hydro_power_plant_throughput_add_desc: "A bonus or penalty to both input and output of the $building_hydro_power_plant$."
 
  building_offshore_wind_farm_throughput_add: "$building_offshore_wind_farm$ [concept_throughput]"
  building_offshore_wind_farm_throughput_add_desc: "A bonus or penalty to both input and output of the $building_offshore_wind_farm$."
