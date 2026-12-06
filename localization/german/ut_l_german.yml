@@ -2562,6 +2562,8 @@
  ut_tech_preview_cheat_mining_desc: "Mod möglicherweise beim Spielstart nicht aktiviert - kann Bergbaugebäude ohne Platzierungsvoraussetzungen freischalten."
  ut_apply_patch_13_post_game_start: "Project Utopia: Patch 13 anwenden"
  ut_apply_patch_13_post_game_start_desc: "Wendet Patch 13 nach Spielstart auf diesen Spielstand an, einschließlich Ressourcen für erneuerbare Energie und Wasserkraft. Dies ist nur einmal möglich."
+ ut_apply_project_utopia_post_game_start: "Project Utopia: Ressourcen nach Spielstart hinzufügen"
+ ut_apply_project_utopia_post_game_start_desc: "Fügt Bauxit-, Seltenerd-, erneuerbare Energie- und Wasserkraftvorkommen zu diesem Spielstand hinzu, nachdem das Spiel begonnen hat. Dies ist nur einmal möglich."
  utopia_mod.9.t: "Project Utopia: Patch 13 angewendet"
  utopia_mod.9.d: "Die Post-Game-Start-Updates von Patch 13 wurden automatisch auf diesen Spielstand angewendet. Siehe Workshop-Änderungsnotizen für das vollständige Changelog. Eine Bewertung wird immer geschätzt."
  utopia_mod.9.f: "Ressourcen für erneuerbare Energie und Wasserkraft wurden aktualisiert.\nAlle Inhalte außer den folgenden sind verfügbar:\n - $je_ut_catalyzed_war_alignment$ für [GetDiplomaticActionType('ut_new_dawn_prepare_for_world_war').GetName]\n\n#italic Dieser Inhalt ist nur in einem neuen Spielstand mit der neuesten Project Utopia-Version verfügbar#!"
