@@ -34,3 +34,14 @@ ut_ai_tech_buffs = {
 	ut_ai_tech_buffs_no = {
 	}	
 }
+
+ut_tech_preview_cheats = {
+	default = ut_tech_preview_cheats_enabled
+
+	ut_tech_preview_cheats_enabled = {
+	}
+
+	ut_tech_preview_cheats_disabled = {
+		flag = ut_tech_preview_cheats_disabled
+	}
+}

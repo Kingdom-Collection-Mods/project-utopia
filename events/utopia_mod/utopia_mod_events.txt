@@ -25,10 +25,6 @@ utopia_mod.1 = {
 		default_option = yes
 	}
 	option = {
-		trigger = {
-			NOT = { has_global_variable = ut_utopia_enabled_on_game_started_var }
-			NOT = { has_global_variable = ut_tech_preview_mining_cheat_enabled }
-		}
 		name = utopia.enable
 		custom_tooltip = ut_mining_cheat_enable_tt
 		set_global_variable = ut_tech_preview_mining_cheat_enabled
@@ -38,7 +34,6 @@ utopia_mod.1 = {
 		custom_tooltip = ut_tech_preview_cheat_disable_tt
 		set_global_variable = ut_tech_preview_cheat_mining_disabled
 	}
-	
 	after = {
 		remove_variable = ut_tech_preview_cheat_mining_selecting
 	}

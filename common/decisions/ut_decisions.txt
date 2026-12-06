@@ -1,13 +1,12 @@
 ﻿ut_tech_preview_cheat_research = {
 	is_shown = {
 		is_player = yes
-		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_game_rule = ut_tech_preview_cheats_disabled }
 		NOT = { has_global_variable = ut_tech_preview_cheat_research_disabled }
 	}
 
 	possible = {
 		is_player = yes
-		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
 		NOT = { has_global_variable = ut_tech_preview_cheat_research_disabled }
 		NOT = { has_modifier = ut_tech_preview_cheat_research_modifier }
 	}
@@ -27,13 +26,12 @@
 ut_tech_preview_cheat_new_dawn = {
 	is_shown = {
 		is_player = yes
-		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_game_rule = ut_tech_preview_cheats_disabled }
 		NOT = { has_global_variable = ut_tech_preview_cheat_new_dawn_disabled }
 	}
 
 	possible = {
 		is_player = yes
-		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
 		NOT = { has_global_variable = ut_tech_preview_cheat_new_dawn_disabled }
 	}
 	
@@ -63,19 +61,12 @@ ut_tech_preview_cheat_new_dawn = {
 ut_tech_preview_cheat_mining = {
 	is_shown = {
 		is_player = yes
+		NOT = { has_game_rule = ut_tech_preview_cheats_disabled }
 		NOT = { has_global_variable = ut_tech_preview_cheat_mining_disabled }
-		NOT = { has_global_variable = ut_utopia_enabled_on_game_started_var }
-		OR = {
-			NOT = { has_global_variable = ut_tech_preview_mining_cheat_enabled }
-			NOT = { has_global_variable = ut_utopia_mining_enabled_post_game_start_var }
-		}
-		NOT = { has_building = building_bauxite_mine }
-		NOT = { has_building = building_rare_earths_mine }
 	}
 
 	possible = {
 		is_player = yes
-		NOT = { has_global_variable = ut_tech_preview_cheat_mining_disabled }
 		NOT = { has_variable = ut_tech_preview_cheat_mining_selecting }
 	}
 	
