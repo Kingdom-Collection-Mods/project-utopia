@@ -197,7 +197,6 @@ ut_research_nuclear_power = {
 			any_scope_building = {
 				is_building_type = building_rare_earths_mine
 				level >= 1
-				has_active_production_method = pm_rare_earths_one_mine
 			}
 		}
 	}
