@@ -2192,12 +2192,12 @@ ut_utopia_spawn_rare_earths_effect = {
 			amount = 6
 		}
 	}
-	s:STATE_CHUKOTKA = {
-		change_resource_potential = {
-			type = building_rare_earths_mine
-			amount = 4
-		}
-	}
+	# s:STATE_CHUKOTKA = {
+	# 	change_resource_potential = {
+	# 		type = building_rare_earths_mine
+	# 		amount = 4
+	# 	}
+	# }
 	s:STATE_KAMCHATKA = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
