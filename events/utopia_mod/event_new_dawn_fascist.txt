@@ -1,4 +1,4 @@
-namespace = event_new_dawn_fascist
+﻿namespace = event_new_dawn_fascist
 
 #Journal Entries core direct trigger events 1-99
 #New Dawn start
@@ -238,11 +238,6 @@ event_new_dawn_fascist.3 = {
 				NOT = { scope:ut_fascist_scape_goat_target_potential_2 ?= this }
 				NOT = { scope:ut_fascist_scape_goat_target_potential_3 ?= this }
 			}
-			if = {
-				limit = {
-					exists = scope:ut_fascist_scape_goat_target_potential_1
-				}			
-			}
 			save_scope_as = ut_fascist_scape_goat_target_potential_1
 		}
 		
@@ -267,11 +262,6 @@ event_new_dawn_fascist.3 = {
 				NOT = { scope:ut_fascist_scape_goat_target_potential_2_prev ?= this }
 				NOT = { scope:ut_fascist_scape_goat_target_potential_3_prev ?= this }
 			}
-			if = {
-				limit = {
-					exists = scope:ut_fascist_scape_goat_target_potential_2
-				}		
-			}
 			save_scope_as = ut_fascist_scape_goat_target_potential_2
 		}
 		random_scope_culture = {
@@ -291,11 +281,6 @@ event_new_dawn_fascist.3 = {
 				NOT = { scope:ut_fascist_scape_goat_target_potential_1 ?= this }
 				NOT = { scope:ut_fascist_scape_goat_target_potential_2 ?= this }
 				NOT = { scope:ut_fascist_scape_goat_target_potential_3 ?= this }
-			}
-			if = {
-				limit = {
-					exists = scope:ut_fascist_scape_goat_target_potential_3
-				}		
 			}
 			save_scope_as = ut_fascist_scape_goat_target_potential_3
 		}
@@ -322,15 +307,30 @@ event_new_dawn_fascist.3 = {
 			}
 		}
 		add_radicals = {
-			value = small_radicals
+			value = 1
 			culture = scope:ut_fascist_scape_goat_target_potential_1
+		}
+		every_scope_pop = {
+			limit = {
+				culture = scope:ut_fascist_scape_goat_target_potential_1
+			}
+			change_poptype = pop_type:slaves
 		}
 	}
 	option = {
 		name = event_new_dawn_fascist.3.b
+		trigger = {
+			exists = scope:ut_fascist_scape_goat_target_potential_2
+		}
 		add_radicals = {
-			value = small_radicals
+			value = 1
 			culture = scope:ut_fascist_scape_goat_target_potential_2
+		}
+		every_scope_pop = {
+			limit = {
+				culture = scope:ut_fascist_scape_goat_target_potential_2
+			}
+			change_poptype = pop_type:slaves
 		}
 		set_variable = {
 			name = ut_fascist_scape_goat_target
@@ -339,9 +339,18 @@ event_new_dawn_fascist.3 = {
 	}
 	option = {
 		name = event_new_dawn_fascist.3.c
+		trigger = {
+			exists = scope:ut_fascist_scape_goat_target_potential_3
+		}
 		add_radicals = {
-			value = small_radicals
+			value = 1
 			culture = scope:ut_fascist_scape_goat_target_potential_3
+		}
+		every_scope_pop = {
+			limit = {
+				culture = scope:ut_fascist_scape_goat_target_potential_3
+			}
+			change_poptype = pop_type:slaves
 		}
 		set_variable = {
 			name = ut_fascist_scape_goat_target
@@ -362,6 +371,25 @@ event_new_dawn_fascist.3 = {
 		set_variable = {
 			name = ut_fascist_scape_goat_target_potential_1_var
 			value = scope:ut_fascist_scape_goat_target_potential_1
+		}
+	}
+	option = {
+		trigger = {
+			NOT = { exists = scope:ut_fascist_scape_goat_target_potential_1 }
+		}
+		name = event_new_dawn_fascist.3.dismiss
+		custom_tooltip = event_new_dawn_fascist_3_no_target_tt
+		enact_law = law_type:law_slavery_banned
+	}
+	option = {
+		trigger = {
+			NOT = { exists = scope:ut_fascist_scape_goat_target_potential_1 }
+		}
+		name = event_new_dawn_fascist.3.dismiss
+		custom_tooltip = event_new_dawn_fascist_3_no_target_tt
+		custom_tooltip = ut_add_new_dawn_core_progress_neg_25
+		ut_add_new_dawn_core_progress = { 
+			VALUE = -25
 		}
 	}
 }

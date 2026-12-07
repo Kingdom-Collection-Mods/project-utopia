@@ -218,8 +218,9 @@ l_english:
  event_new_dawn_fascist.3.a: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetName]"
  event_new_dawn_fascist.3.b: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetName]"
  event_new_dawn_fascist.3.c: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetLanguageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetName]"
+ event_new_dawn_fascist.3.dismiss: "Dismiss"
  event_new_dawn_fascist.3.reroll: "Reroll"
- event_new_dawn_fascist.3.no_target: "There is no suitable target"
+ event_new_dawn_fascist_3_no_target_tt: "There is no suitable target"
 
  concept_ut_catalyzed_war: "Gathering Storm"
  concept_ut_catalyzed_war_desc: "A Fascist country can start a Catalyzed War by targeting a country with [GetDiplomaticActionType('ut_initiate_catalyzed_war').GetName]. This leads to a global [Concept('concept_journal','Situation')] where countries with a [concept_ut_new_dawn] ideology can choose to support the target or backer. Democratic and Communist countries are likely to support the backer, while Fascist and Authoritarian countries may choose to support the initiator. Minor nations will likely declare neutrality."
