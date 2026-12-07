@@ -606,6 +606,7 @@ ut_initiate_catalyzed_war = {
 
 	potential = {
 		NOT = { has_global_variable = ut_catalyzed_war_initiator }
+		NOT = { has_modifier = je_ut_new_dawn_fascist_won_catalyzed_war_mod }
 		is_subject = no
 		scope:target_country = {
 			NOT = { this = root }
