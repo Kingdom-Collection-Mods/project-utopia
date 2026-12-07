@@ -53,21 +53,43 @@ dp_ut_catalyzed_war = {
 		# For initiators
 		every_scope_play_involved = {
 			limit = {
-				has_variable = recently_won_war
 				has_modifier = ut_new_dawn_core_fascist_mod
 			}
+			# On win
 			if = {
-				limit = { infamy > 150 }
-				change_infamy = -1000
-				change_infamy = 150
+				limit = {
+					has_variable = recently_won_war
+				}
+				if = {
+					limit = { infamy > 150 }
+					change_infamy = -1000
+					change_infamy = 150
+				}
+				if = {
+					limit = { NOT = { has_variable = ut_won_catalyzed_war_var }}
+					set_variable = ut_won_catalyzed_war_var
+				}
+				add_modifier = {
+					modifier = je_ut_new_dawn_fascist_won_catalyzed_war_mod
+					months = 12
+				}
 			}
-			if = {
-				limit = { NOT = { has_variable = ut_won_catalyzed_war_var }}
-				set_variable = ut_won_catalyzed_war_var
-			}
-			add_modifier = {
-				modifier = je_ut_new_dawn_fascist_won_catalyzed_war_mod
-				months = 12
+			# On loss
+			else_if = {
+				limit = {
+					has_variable = recently_lost_war
+					NOT = { has_modifier = country_humiliated }
+				}
+				add_modifier = {
+					modifier = country_humiliated
+					months = 12
+				}
+				custom_tooltip = {
+					text = ut_add_new_dawn_pressure_add_10
+					ut_add_new_dawn_pressure_points = {
+						VALUE = 10
+					}
+				}
 			}
 		}
 	}
