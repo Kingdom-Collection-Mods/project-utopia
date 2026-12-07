@@ -1,4 +1,4 @@
-﻿l_english:
+l_english:
 # Generics
  utopia.yes: "Yes"
  utopia.no: "No"
@@ -204,11 +204,6 @@
  event_new_dawn_fascist.1.a: "Let the struggle continue"
  event_new_dawn_fascist.1.b: "The Industrialists rise"
  event_new_dawn_fascist.1.c: "The Bourgeoisie rise"
- event_new_dawn_fascist.2.a: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetName]"
- event_new_dawn_fascist.2.b: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetName]"
- event_new_dawn_fascist.2.c: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetLanguageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetName]"
- event_new_dawn_fascist.2.reroll: "Reroll"
- event_new_dawn_fascist.2.no_target: "There is no suitable target"
 
  event_new_dawn_fascist.2.t: "A well organized Raid"
  event_new_dawn_fascist.2.d: "Our paramilitary groups have identified the [SCOPE.sPoliticalMovement('ut_fascist_raid_movement').GetName] as a target. We can intimidate its supporters into silence or provoke them into a more radical response."
@@ -216,6 +211,15 @@
  event_new_dawn_fascist.2.b: "Provoke a confrontation"
  ut_fascist_raid_suppressed_mod: "Movement Suppressed"
  ut_fascist_raid_provoked_mod: "Movement Provoked"
+
+ event_new_dawn_fascist.3.t: "A Scapegoat for the Nation"
+ event_new_dawn_fascist.3.d: "Our movement needs an enemy to blame for the nation's troubles. We can direct public anger toward one of these minority cultures."
+ event_new_dawn_fascist.3.f: "The movement promises unity, but its leaders find it easier to unite the people against a common enemy. They point to the cultures they deem outsiders and ask the nation to choose whom to blame."
+ event_new_dawn_fascist.3.a: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetName]"
+ event_new_dawn_fascist.3.b: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetName]"
+ event_new_dawn_fascist.3.c: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetLanguageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetName]"
+ event_new_dawn_fascist.3.reroll: "Reroll"
+ event_new_dawn_fascist.3.no_target: "There is no suitable target"
 
  concept_ut_catalyzed_war: "Gathering Storm"
  concept_ut_catalyzed_war_desc: "A Fascist country can start a Catalyzed War by targeting a country with [GetDiplomaticActionType('ut_initiate_catalyzed_war').GetName]. This leads to a global [Concept('concept_journal','Situation')] where countries with a [concept_ut_new_dawn] ideology can choose to support the target or backer. Democratic and Communist countries are likely to support the backer, while Fascist and Authoritarian countries may choose to support the initiator. Minor nations will likely declare neutrality."
