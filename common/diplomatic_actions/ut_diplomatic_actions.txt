@@ -1413,7 +1413,7 @@ ut_establish_commissariat = {
 			}
 		}
 		scope:target_country = {
-			liberty_desire > 75
+			liberty_desire < 75
 			NOT = { is_diplomatic_play_enemy_of = root }
 		}
 	}

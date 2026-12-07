@@ -90,7 +90,7 @@ ut_new_dawn_communist_progress = { #Effects like these are run three times, one 
 	# From Interest Groups
 	every_interest_group = {
 		limit = {
-			leader = {
+			leader ?= {
 				ut_ideology_new_dawn_communist_trigger = yes
 			}
 		}
@@ -206,7 +206,7 @@ ut_new_dawn_democrat_progress = { #See Communist progress to see how this works.
 	# From Interest Groups
 	every_interest_group = {
 		limit = {
-			leader = {
+			leader ?= {
 				ut_ideology_new_dawn_democrat_trigger = yes
 			}
 		}
@@ -333,7 +333,7 @@ ut_new_dawn_autocrat_progress = { #See Communist progress to see how this works.
 	# From Interest Groups
 	every_interest_group = {
 		limit = {
-			leader = {
+			leader ?= {
 				ut_ideology_new_dawn_autocrat_trigger = yes
 			}
 		}
@@ -475,7 +475,7 @@ ut_new_dawn_fascist_progress = { #See Fascist progress to see how this works.
 	# From Interest Groups
 	every_interest_group = {
 		limit = {
-			leader = {
+			leader ?= {
 				ut_ideology_new_dawn_fascist_trigger = yes
 			}
 		}
