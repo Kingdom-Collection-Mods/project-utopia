@@ -262,8 +262,30 @@ ut_catalyzed_war_add_secondary_target = {
 		}
 	}
 	effect = {
-		set_variable = ut_catalyzed_war_selecting_secondary_target
-		trigger_event = { id = ut_new_dawn_catalyzed_war.5 popup = yes }
+		if = {
+			limit = { is_ai = yes }
+			ordered_in_global_list = {
+				variable = ut_catalyzed_war_target_supporters
+				limit = { ut_catalyzed_war_secondary_target_eligible = yes }
+				order_by = prestige
+				position = 0
+				check_range_bounds = no
+				save_scope_as = ut_catalyzed_war_ai_secondary_target
+				root = {
+					ut_catalyzed_war_select_secondary_target = { TARGET = scope:ut_catalyzed_war_ai_secondary_target }
+				}
+			}
+		}
+		else = {
+			set_variable = ut_catalyzed_war_selecting_secondary_target
+			trigger_event = { id = ut_new_dawn_catalyzed_war.5 popup = yes }
+		}
 	}
-	ai_chance = { value = 0 }
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			add = 20
+		}
+	}
 }
