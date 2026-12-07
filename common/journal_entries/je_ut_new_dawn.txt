@@ -1392,6 +1392,8 @@ je_ut_new_dawn_fascist = {
 	# Collectivism
 	scripted_button = je_ut_new_dawn_unite_heritage
 	scripted_button = je_ut_new_dawn_expansionism
+	scripted_button = je_ut_new_dawn_expansionism_ability_add
+	scripted_button = je_ut_new_dawn_expansionism_ability_remove
 	scripted_button = je_ut_new_dawn_unlock_catalyzed_war
 
 
@@ -1669,6 +1671,7 @@ je_ut_new_dawn_fascist = {
 				remove_modifier = je_ut_new_dawn_fascist_conformity_ability_mod
 				remove_modifier = je_ut_new_dawn_fascist_form_paramilitary_groups_ability_mod
 				remove_modifier = je_ut_new_dawn_fascist_volksgemeinschaft_ability_mod
+				remove_modifier = je_ut_new_dawn_expansionism_ability_mod
 
 				remove_modifier = ut_new_dawn_core_external_cooperative_focus_mod
 				remove_modifier = ut_new_dawn_core_external_offensive_focus_mod
