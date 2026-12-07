@@ -1377,3 +1377,59 @@ ut_force_regime_change = {
 		}
 	}
 }
+
+ut_establish_commissariat = {
+	groups = {
+		overlord
+	}
+	requires_approval = no
+	show_in_lens = no
+	show_effect_in_tooltip = yes
+
+	texture = "gfx/interface/icons/diplomatic_action_icons/da_decrease_autonomy.dds"
+	
+	selectable = {
+		has_modifier = ut_new_dawn_core_fascist_mod
+		country_rank >= rank_value:great_power
+	}
+
+	potential = {
+		scope:target_country = {
+			country_rank <= rank_value:major_power
+			is_subject_of = root
+			OR = {
+				is_subject_type = subject_type_protectorate
+				is_subject_type = subject_type_puppet
+			}
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ut_has_new_dawn_progress_75
+			ut_has_new_dawn_progress_fascist = {
+				VALUE = 75
+			}
+		}
+		scope:target_country = {
+			liberty_desire > 75
+			NOT = { is_diplomatic_play_enemy_of = root }
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = ut_add_new_dawn_core_progress_neg_10
+		ut_add_new_dawn_core_progress = {
+			VALUE = -10
+		}
+		scope:target_country = {
+			change_subject_type = subject_type_ut_commissariat
+		}
+	}
+
+	ai = {
+		will_propose = {
+			always = yes
+		}
+	}
+}
