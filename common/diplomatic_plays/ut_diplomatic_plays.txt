@@ -70,7 +70,7 @@ dp_ut_catalyzed_war = {
 					set_variable = ut_won_catalyzed_war_var
 				}
 				add_modifier = {
-					modifier = je_ut_new_dawn_fascist_won_catalyzed_war_mod
+					name = je_ut_new_dawn_fascist_won_catalyzed_war_mod
 					months = 12
 				}
 			}
@@ -81,7 +81,7 @@ dp_ut_catalyzed_war = {
 					NOT = { has_modifier = country_humiliated }
 				}
 				add_modifier = {
-					modifier = country_humiliated
+					name = country_humiliated
 					months = 12
 				}
 				custom_tooltip = {
