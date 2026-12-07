@@ -955,3 +955,15 @@ ut_spread_new_dawn_target_trigger = {
 	NOT = { ut_new_dawn_has_core_trigger = yes }
 	ut_is_country_on_same_continent_as_root = yes
 }
+
+ut_catalyzed_war_can_choose = {
+	NOT = { this ?= global_var:ut_catalyzed_war_initiator }
+	NOT = { this ?= global_var:ut_catalyzed_war_target }
+	exists = global_var:ut_catalyzed_war_initiator
+	exists = global_var:ut_catalyzed_war_target
+	NOT = { is_country_type = decentralized }
+	NOT = { is_subject = yes }
+	NOT = { has_war_with = global_var:ut_catalyzed_war_initiator }
+	NOT = { has_war_with = global_var:ut_catalyzed_war_target }
+	ut_new_dawn_has_core_trigger = yes
+}
