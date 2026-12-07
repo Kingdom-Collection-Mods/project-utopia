@@ -666,7 +666,7 @@ ut_initiate_catalyzed_war = {
 			}
 			custom_tooltip = ut_initiate_catalyzed_war_outdated_warning_tt
 			create_diplomatic_play = {
-				type = dp_ut_world_war
+				type = dp_ut_catalyzed_war
 				target_country = scope:target_country 
 
 				add_war_goal = {
@@ -679,7 +679,7 @@ ut_initiate_catalyzed_war = {
 
 			random_diplomatic_play = {
 				limit = {
-					is_diplomatic_play_type = dp_ut_world_war
+					is_diplomatic_play_type = dp_ut_catalyzed_war
 					initiator = root
 					target = scope:target_country
 				}

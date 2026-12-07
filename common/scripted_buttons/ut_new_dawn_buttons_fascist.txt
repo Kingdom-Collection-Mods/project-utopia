@@ -531,7 +531,7 @@ je_ut_new_dawn_unite_heritage = {
 			}
 		}
 		add_modifier = je_ut_new_dawn_unite_heritage_mod
-		custom_tooltip = je_ut_new_dawn_unlock_unlock_world_war
+		custom_tooltip = je_ut_new_dawn_unlock_unlock_catalyzed_war
 	}
 	
 	ai_chance = {
@@ -586,7 +586,7 @@ je_ut_new_dawn_expansionism = {
 			}
 		}
 		add_modifier = je_ut_new_dawn_expansionism_mod
-		custom_tooltip = je_ut_new_dawn_unlock_unlock_world_war
+		custom_tooltip = je_ut_new_dawn_unlock_unlock_catalyzed_war
 	}
 	
 	ai_chance = {
@@ -594,8 +594,8 @@ je_ut_new_dawn_expansionism = {
 	}
 }
 
-je_ut_new_dawn_unlock_world_war = {
-	name = "je_ut_new_dawn_unlock_world_war"
+je_ut_new_dawn_unlock_catalyzed_war = {
+	name = "je_ut_new_dawn_unlock_catalyzed_war"
 	desc = "je_ut_new_dawn_unlock_catalyzed_war_desc"
 
 	visible = {
@@ -624,7 +624,7 @@ je_ut_new_dawn_unlock_world_war = {
 	}
 
 	effect = {
-		custom_tooltip = je_ut_new_dawn_unlock_world_war
+		custom_tooltip = je_ut_new_dawn_unlock_catalyzed_war
 		set_variable = {
 			name = je_ut_new_dawn_unlock_catalyzed_war_done
 		}
@@ -633,12 +633,12 @@ je_ut_new_dawn_unlock_world_war = {
 			limit = {
 				has_modifier = je_ut_new_dawn_fascist_petty_bourgeoisie_in_power_mod
 			}
-			custom_tooltip = je_ut_new_dawn_unlock_world_war
-			custom_tooltip = je_ut_new_dawn_unlock_world_war
+			custom_tooltip = je_ut_new_dawn_unlock_catalyzed_war
+			custom_tooltip = je_ut_new_dawn_unlock_catalyzed_war
 		}
 		else = {
-			custom_tooltip = je_ut_new_dawn_unlock_world_war
-			custom_tooltip = je_ut_new_dawn_unlock_world_war
+			custom_tooltip = je_ut_new_dawn_unlock_catalyzed_war
+			custom_tooltip = je_ut_new_dawn_unlock_catalyzed_war
 		}
 	}
 

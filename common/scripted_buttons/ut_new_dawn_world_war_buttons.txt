@@ -33,7 +33,7 @@
 		set_variable = ut_catalyzed_war_has_chosen_side
 		save_scope_as = ut_catalyzed_war_choosing_country
 		global_var:ut_catalyzed_war_initiator = {
-			trigger_event = { id = ut_new_dawn_world_war.1 popup = yes }
+			trigger_event = { id = ut_new_dawn_catalyzed_war.1 popup = yes }
 		}
 		if = {
 			limit = {
@@ -114,7 +114,7 @@ ut_catalyzed_war_join_target = {
 		set_variable = ut_catalyzed_war_has_chosen_side
 		save_scope_as = ut_catalyzed_war_choosing_country
 		global_var:ut_catalyzed_war_initiator = {
-			trigger_event = { id = ut_new_dawn_world_war.3 popup = yes }
+			trigger_event = { id = ut_new_dawn_catalyzed_war.3 popup = yes }
 		}
 		if = {
 			limit = {
@@ -219,7 +219,7 @@ ut_catalyzed_war_declare_neutrality = {
 				country_rank >= rank_value:major_power
 			}
 			global_var:ut_catalyzed_war_initiator = {
-				trigger_event = { id = ut_new_dawn_world_war.4 popup = yes }
+				trigger_event = { id = ut_new_dawn_catalyzed_war.4 popup = yes }
 			}
 		}
 		je:je_ut_catalyzed_war_alignment = {

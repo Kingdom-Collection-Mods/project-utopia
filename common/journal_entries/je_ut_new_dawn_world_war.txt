@@ -118,7 +118,7 @@
 
 			scope:ut_catalyzed_war_initiator = {
 				create_diplomatic_play = {
-					type = dp_ut_world_war
+					type = dp_ut_catalyzed_war
 					target_country = scope:ut_catalyzed_war_target
 
 					add_war_goal = {
@@ -131,7 +131,7 @@
 
 				random_diplomatic_play = {
 					limit = {
-						is_diplomatic_play_type = dp_ut_world_war
+						is_diplomatic_play_type = dp_ut_catalyzed_war
 						initiator = scope:ut_catalyzed_war_initiator
 						target = scope:ut_catalyzed_war_target
 					}
@@ -236,7 +236,7 @@
 		effect = {
 			hidden_effect = {
 				global_var:ut_catalyzed_war_initiator = {
-					trigger_event = { id = ut_new_dawn_world_war.2 popup = yes }
+					trigger_event = { id = ut_new_dawn_catalyzed_war.2 popup = yes }
 				}
 				ut_catalyzed_war_cleanup_effect = yes
 			}
