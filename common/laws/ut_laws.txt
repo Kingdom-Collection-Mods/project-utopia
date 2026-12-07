@@ -1786,6 +1786,11 @@ ut_law_forced_laborers = {
 	}
 
 	on_activate = {
+		trigger_event = {
+			id = event_new_dawn_fascist.3
+			popup = yes
+		}
+
 		set_variable = {
 			name = slavery_recently_enacted
 			value = yes

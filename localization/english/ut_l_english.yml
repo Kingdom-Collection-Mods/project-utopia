@@ -1,4 +1,4 @@
-l_english:
+﻿l_english:
 # Generics
  utopia.yes: "Yes"
  utopia.no: "No"
@@ -103,9 +103,9 @@ l_english:
  concept_ut_research_institute_desc: "When unlocked, an initiative to found a [GetBuildingType('building_ut_research_institute').GetName] can be started via [concept_decision]. The Institute then needs to be constructed. The institute is a major source of $country_weekly_innovation_max_add$. Large research projects can be unlocked. \n\nEra 6 (1936-1961): [GetTechnology('nuclear_power').GetName] \nEra 7 (1962-1986): [GetTechnology('high_tech_computers').GetName]."
  ut_research_institute_found: "Found Research Institute"
  ut_research_institute_found_desc: "A national [concept_ut_research_institute] is to be established to consolidate scientific excellence, promote fundamental research, and structurally accelerate technological progress. The construction of this institution marks a milestone on the path to a knowledge-based society."
- ut_law_forced_laborers: "Forced Laborers"
- ut_law_forced_laborers_desc: "A law permitting forced labor. Todo add more historical context."
- ut_law_forced_laborers_enact: "Enact Forced Laborers"
+ ut_law_forced_laborers: "Organized Forced Labor"
+ ut_law_forced_laborers_desc: "The state reinstitutionalizes slavery under the guise of organized forced labor. Minorities and opposition are forced into industrialist exploitation and deprived of their dignity. Currently in Preview.\n\n#italic Historical Context:\nForced labor was an integral part of German Nazi state's and an apparatus of repression. Millions of persecuted minorities, civilians from occupied territories, prisoners of war, and concentration camp inmates were subjected to systematic exploitation under brutal and often lethal conditions.\nForced labor was also intertwined with the Holocaust, the systematic genocide of 6 million Jews. At concentration camps such as Auschwitz, exploitation and genocidal persecution existed alongside one another, with prisoners subjected to starvation, violence, forced labor, and mass murder. While economic interests contributed to the exploitation of prisoners, the Holocaust was fundamentally driven by the Nazi regime's ideology of racial persecution and annihilation.#!"
+ ut_law_forced_laborers_enact: "Enact $ut_law_forced_laborers$"
  ut_law_forced_laborers_enact_desc: "Enact the Forced Laborers law, permitting the forced labor."
  ut_je_research_institute_founding: "Founding a Research Institute"
  ut_je_research_institute_founding_reason: "Our nation prepares to institutionalize innovation by establishing a dedicated research institute. In an age where ideas fuel power, the foundation of such an institute marks a monumental step forward. Here, minds will be sharpened, knowledge systematized, and breakthroughs born not of accident, but design."
@@ -213,8 +213,8 @@ l_english:
  ut_fascist_raid_provoked_mod: "Movement Provoked"
 
  event_new_dawn_fascist.3.t: "A Scapegoat for the Nation"
- event_new_dawn_fascist.3.d: "Our movement needs an enemy to blame for the nation's troubles. We can direct public anger toward one of these minority cultures."
- event_new_dawn_fascist.3.f: "The movement promises unity, but its leaders find it easier to unite the people against a common enemy. They point to the cultures they deem outsiders and ask the nation to choose whom to blame."
+ event_new_dawn_fascist.3.d: "The movement promises unity, but its leaders find it easier to unite the people against a common enemy. They point to the cultures they deem outsiders and ask the nation to choose whom to blame."
+ event_new_dawn_fascist.3.f: "With the introduction of state-organized forced labor, the government, party and supporters want to systematically deprive a minority of their rights and personal freedom.\nThis institutionalized persecution represents a serious escalation of state discrimination.\n\n#italic This content is in preview.#!"
  event_new_dawn_fascist.3.a: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_1').GetName]"
  event_new_dawn_fascist.3.b: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetHeritageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_2').GetName]"
  event_new_dawn_fascist.3.c: "Target [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetLanguageTrait.GetName] with focus on [SCOPE.sCulture('ut_fascist_scape_goat_target_potential_3').GetName]"
