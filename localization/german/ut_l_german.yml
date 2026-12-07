@@ -696,6 +696,8 @@
  je_ut_new_dawn_fascist_petty_bourgeoisie_in_power_mod: "Bürgertum an der Macht"
  je_ut_new_dawn_fascist_big_bourgeoisie_in_power_mod: "Industrielle an der Macht"
  je_ut_new_dawn_fascist_petty_vs_big_bourgeoisie_mod: "Kampf um die Macht"
+ je_ut_new_dawn_fascist_won_catalyzed_war_mod: "Faschistischer Sieg im heraufziehenden Sturm"
+
  concept_ut_new_dawn_fascist_petty_vs_big_bourgeoisie: "Kampf um die Macht"
  concept_ut_new_dawn_fascist_petty_vs_big_bourgeoisie_desc: "Während [concept_ut_nd_fascist_petty_bourgeoisie] und [concept_ut_nd_fascist_industrialists] um Einfluss ringen, schwächen interne Machtkämpfe die Schlagkraft der Bewegung. Beide Gruppen werden ihre eigenen Ziele vorantreiben.\n\nModifikatoren:\n[GetStaticModifier('je_ut_new_dawn_fascist_petty_vs_big_bourgeoisie_mod').GetDesc]"
  concept_ut_nd_fascist_petty_bourgeoisie: "Kleinbürgertum"

@@ -695,6 +695,7 @@
  je_ut_new_dawn_fascist_petty_bourgeoisie_in_power_mod: "Bourgeoisie in Power"
  je_ut_new_dawn_fascist_big_bourgeoisie_in_power_mod: "Industrialists in Power"
  je_ut_new_dawn_fascist_petty_vs_big_bourgeoisie_mod: "Fight over Power"
+ je_ut_new_dawn_fascist_won_catalyzed_war_mod: "Fascist Victory in the Gathering Storm"
 
  concept_ut_new_dawn_fascist_petty_vs_big_bourgeoisie: "Fight over Power"
  concept_ut_new_dawn_fascist_petty_vs_big_bourgeoisie_desc: "While [concept_ut_nd_fascist_petty_bourgeoisie] and [concept_ut_nd_fascist_industrialists] vie for influence, infighting will weaken the movements powers. Both groups will push for their agendas.\n\nModifiers during power struggle:\n[GetStaticModifier('je_ut_new_dawn_fascist_petty_vs_big_bourgeoisie_mod').GetDesc]"
