@@ -398,6 +398,22 @@ goods_input_high_voltage_electricity_add={
 	}
 }
 
+goods_output_tradable_electricity_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+goods_input_tradable_electricity_add={
+	decimals=1
+	color=bad
+	game_data={
+		ai_value=0
+	}
+}
+
 building_commercial_factory_throughput_add={
 	decimals=0
 	color=good
@@ -683,6 +699,16 @@ country_new_dawn_progress_points_progress={
 	script_only = yes
 	decimals=1
 	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+#phase 2
+country_new_dawn_pressure_progress={
+	script_only = yes
+	decimals=1
+	color=bad
 	game_data={
 		ai_value=0
 	}

@@ -1,0 +1,127 @@
+﻿#based on subject_type_protectorate
+subject_type_ut_collaborationist_government = {
+	allow_change_country_flag = yes
+	use_overlord_map_color = yes
+	use_overlord_ruler = no
+	annex_on_country_formation = no
+	can_start_own_diplomatic_plays = yes
+	join_overlord_wars = no
+	can_have_subjects = yes
+	overlord_must_be_higher_rank = no
+	overlord_must_be_same_country_type = no
+	use_for_release_country = no
+	gives_prestige_to_overlord = no
+	can_offer_to_become_in_sway_offers = yes
+
+	diplomatic_action = ut_collaborationist_government
+	re_establish_war_goal = ut_make_collaborationist_government
+
+    autonomy_level = 1 # less than protectorate
+    category = same_as_puppet
+
+	lower_autonomy_subject_type_alternatives = {
+		subject_type_ut_commissariat
+	}
+
+	same_autonomy_subject_type_alternatives = {
+		subject_type_tributary
+		subject_type_dominion
+		subject_type_protectorate
+	}
+
+	valid_overlord_country_types = {
+		recognized
+		colonial
+		company
+	}
+
+	valid_subject_country_types = {
+		recognized
+		unrecognized
+	}
+
+	valid_overlord_ranks = {
+		great_power
+		major_power
+	}
+
+	valid_subject_ranks = {
+		great_power
+		major_power
+		minor_power
+		insignificant_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	# Multiplies both subject_value and become_subject_value in AI strategies
+	# Higher value means AI is more interested in having this type of subject but less interested in *being* this type of subject
+	# Cannot return a value lower than MIN_SUBJECT_TYPE_VALUE
+	ai_value = {
+		value = 1.5
+	}
+}
+
+#based on subject_type_puppet
+subject_type_ut_commissariat  = {
+	allow_change_country_flag = yes
+	use_overlord_map_color = yes
+	use_overlord_ruler = yes
+	annex_on_country_formation = yes
+	can_start_own_diplomatic_plays = no
+	join_overlord_wars = yes
+	forced_into_overlord_revolution = yes
+	can_have_subjects = no
+	overlord_must_be_higher_rank = yes
+	overlord_must_be_same_country_type = no
+	use_for_release_country = yes
+	gives_prestige_to_overlord = yes
+
+	diplomatic_action = ut_commissariat
+	re_establish_war_goal = ut_make_commissariat
+
+    autonomy_level = 1
+    category = same_as_puppet
+
+	higher_autonomy_subject_type_alternatives = {
+		subject_type_ut_collaborationist_government
+	}
+
+	same_autonomy_subject_type_alternatives = {
+		subject_type_vassal
+		subject_type_colony
+		subject_type_crown_land
+		subject_type_puppet
+	}
+
+	valid_overlord_country_types = {
+		recognized
+		colonial
+		company
+	}
+
+	valid_subject_country_types = {
+		recognized
+		unrecognized
+	}
+
+	valid_overlord_ranks = {
+		great_power
+	}
+
+	valid_subject_ranks = {
+		major_power
+		minor_power
+		insignificant_power
+		unrecognized_major_power
+		unrecognized_regional_power
+		unrecognized_power
+	}
+
+	# Multiplies both subject_value and become_subject_value in AI strategies
+	# Higher value means AI is more interested in having this type of subject but less interested in *being* this type of subject
+	# Cannot return a value lower than MIN_SUBJECT_TYPE_VALUE
+	ai_value = {
+		value = 2
+	}
+}

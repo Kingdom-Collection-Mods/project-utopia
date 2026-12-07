@@ -23,3 +23,25 @@ ut_new_dawn_historical_focus = {
 		flag = ut_new_dawn_historical_focus_no
 	}	
 }
+
+ut_ai_tech_buffs = {
+	default = ut_ai_tech_buffs_no
+
+	ut_ai_tech_buffs_yes = {
+		flag = ut_ai_tech_buffs_yes
+	}
+
+	ut_ai_tech_buffs_no = {
+	}	
+}
+
+ut_tech_preview_cheats = {
+	default = ut_tech_preview_cheats_enabled
+
+	ut_tech_preview_cheats_enabled = {
+	}
+
+	ut_tech_preview_cheats_disabled = {
+		flag = ut_tech_preview_cheats_disabled
+	}
+}

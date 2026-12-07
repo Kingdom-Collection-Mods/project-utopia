@@ -137,6 +137,8 @@ ut_cnc_machines_je = {
 		always = yes
 	}
 
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
 	is_shown_when_inactive = {
 		has_variable = heavy_industrial_machinery_je_done
 		NOT = { has_variable = cnc_machines_je_done }
@@ -158,7 +160,7 @@ ut_cnc_machines_je = {
 		trigger = {
 			any_scope_building = {
 				is_building_type = building_heavy_machinery_factory
-				level >= 8
+				level >= 10
 				occupancy > 0.90
 				cash_reserves_ratio > 0.30
 				has_active_production_method = pm_heavy_machinery_electronics_process
@@ -198,6 +200,8 @@ ut_heavy_tractors_je = {
 	activation_description = {
 		always = yes
 	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
 
 	is_shown_when_inactive = {
 		has_technology_researched = mechanized_farming
@@ -268,6 +272,8 @@ ut_agrarian_planes_je = {
 		always = yes
 	}
 
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
 	is_shown_when_inactive = {
 		has_variable = heavy_tractors_je_done
 	}
@@ -308,10 +314,6 @@ ut_agrarian_planes_je = {
 				id = utopia_journal_prod.6
 				popup = yes
 			}
-			set_variable = {
-				name = agrarian_planes_je_done
-			}
-
 		}
 	}
 
@@ -336,6 +338,8 @@ ut_plastic_je = {
 	activation_description = {
 		always = yes
 	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
 
 	is_shown_when_inactive = {
 		has_technology_researched = art_silk
@@ -390,6 +394,8 @@ ut_electronics_je = {
 	activation_description = {
 		always = yes
 	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
 
 	is_shown_when_inactive = {
 		has_technology_researched = electric_railway
@@ -448,6 +454,8 @@ ut_computers_je = {
 		always = yes
 	}
 
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
 	is_shown_when_inactive = {
 		has_variable =  electronics_je_done
 	}
@@ -505,6 +513,8 @@ ut_software_je = {
 	activation_description = {
 		always = yes
 	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
 
 	is_shown_when_inactive = {
 		has_variable =  computers_je_done
@@ -623,6 +633,8 @@ ut_consumer_goods_complex_je = {
 		always = yes
 	}
 
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
 	is_shown_when_inactive = {
 		has_variable = consumer_goods_simple_je_done
 	}
@@ -679,6 +691,13 @@ ut_je_research_institute_founding = {
 		always = yes
 	}
 
+	immediate = {
+		set_variable = {
+			name = ut_research_institute_found_var
+			value = 0
+		}
+	}
+
 	on_monthly_pulse = {
 		effect = {
 			change_variable = {
@@ -718,8 +737,6 @@ ut_je_research_institute_founding = {
 		effect = {
 			remove_modifier = ut_research_institute_found_mod
 			trigger_event = { id = utopia_journal_prod.40 } # site found
-			set_variable = ut_research_institute_found
-
 		}
 	}
 
@@ -890,6 +907,14 @@ ut_je_ut_research_nuclear_power = {
 
 		}
 		effect = {
+			random_scope_state = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_ut_research_institute
+					}
+				}
+				save_scope_as = nuclear_power_site
+			}
 			remove_modifier = ut_research_nuclear_power_mod
 			remove_variable = ut_research_nuclear_power_var
 			trigger_event = { id = utopia_journal_prod.41 } # nuclear found
