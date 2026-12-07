@@ -721,6 +721,12 @@ ut_initiate_catalyzed_war = {
 					}
 					scope:ut_catalyzed_war_play = {
 						add_initiator_backers = { prev }
+						
+						add_war_goal = {
+							holder = scope:target_country
+							type = regime_change
+							target_country = prev
+						}
 					}
 				}
 				every_diplomatically_relevant_country = {

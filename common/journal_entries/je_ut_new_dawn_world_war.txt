@@ -147,6 +147,12 @@
 					}
 					scope:ut_catalyzed_war_play = {
 						add_initiator_backers = { prev }
+
+						add_war_goal = {
+							holder = scope:ut_catalyzed_war_target
+							type = regime_change
+							target_country = prev
+						}
 					}
 				}
 				every_in_global_list = {
