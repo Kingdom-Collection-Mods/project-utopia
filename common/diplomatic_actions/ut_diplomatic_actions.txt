@@ -764,6 +764,49 @@ ut_initiate_catalyzed_war = {
 					scope:ut_catalyzed_war_play = {
 						add_target_backers = { prev }
 					}
+					add_to_global_variable_list = {
+						name = ut_catalyzed_war_target_supporters
+						target = this
+					}
+				}
+				ordered_in_global_list = {
+					variable = ut_catalyzed_war_target_supporters
+					limit = {
+						ut_catalyzed_war_can_choose = yes
+						country_rank >= rank_value:major_power
+						is_adjacent_to_country = root
+						OR = {
+							has_strategic_adjacency = root
+							has_strategic_adjacency = scope:target_country
+						}
+						OR = {
+							has_modifier = ut_new_dawn_core_communist_mod
+							has_modifier = ut_new_dawn_core_democratic_mod
+						}
+					}
+					order_by = prestige
+					position = 0
+					check_range_bounds = no
+					
+					if = {
+						limit = { country_rank >= rank_value:great_power }
+						scope:ut_catalyzed_war_play = {
+							add_war_goal = {
+								holder = root
+								type = ut_make_collaborationist_government
+								target_country = prev
+							}
+						}
+					}
+					else = {
+						scope:ut_catalyzed_war_play = {
+							add_war_goal = {
+								holder = root
+								type = ut_make_commissariat
+								target_country = prev
+							}
+						}
+					}
 				}
 			}
 			ut_catalyzed_war_cleanup_effect = yes
