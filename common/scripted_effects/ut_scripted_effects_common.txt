@@ -328,3 +328,22 @@ ut_spread_new_dawn_effect = {
 		name = ut_homeland_spread_new_dawn_var
 	}
 }
+
+ut_catalyzed_war_cleanup_effect = {
+	every_country = {
+		remove_variable = ut_catalyzed_war_has_chosen_side
+	}
+	clear_global_variable_list = ut_catalyzed_war_initiator_supporters
+	clear_global_variable_list = ut_catalyzed_war_target_supporters
+	clear_global_variable_list = ut_catalyzed_war_neutral_countries
+	remove_global_variable = ut_catalyzed_war_initiator
+	remove_global_variable = ut_catalyzed_war_target
+	remove_global_variable = ut_catalyzed_war_progress
+}
+
+
+ut_apply_patch_13_post_game_start_effect = {
+	ut_utopia_spawn_renewable_resources_effect = yes
+	ut_utopia_spawn_hydro_resources_effect = yes
+	set_global_variable = ut_utopia_enabled_post_game_started_patch_13_var
+}
