@@ -199,6 +199,7 @@ ut_catalyzed_war_declare_neutrality = {
 		NOT = { global_var:ut_catalyzed_war_initiator ?= this }
 		NOT = { global_var:ut_catalyzed_war_target ?= this }
 	}
+
 	effect = {
 		remove_list_global_variable = {
 			name = ut_catalyzed_war_initiator_supporters
@@ -222,6 +223,7 @@ ut_catalyzed_war_declare_neutrality = {
 				trigger_event = { id = ut_new_dawn_catalyzed_war.4 popup = yes }
 			}
 		}
+
 		je:je_ut_catalyzed_war_alignment = {
 			remove_involved_country = ROOT
 		}
@@ -241,4 +243,27 @@ ut_catalyzed_war_declare_neutrality = {
 			multiply = 10
 		}
 	}
+}
+
+ut_catalyzed_war_add_secondary_target = {
+	name = "ut_catalyzed_war_add_secondary_target"
+	desc = "ut_catalyzed_war_add_secondary_target_desc"
+
+	visible = {
+		this ?= global_var:ut_catalyzed_war_initiator
+		country_rank >= rank_value:great_power
+	}
+	possible = {
+		NOT = { has_variable = ut_catalyzed_war_secondary_target_selected }
+		NOT = { has_variable = ut_catalyzed_war_selecting_secondary_target }
+		any_in_global_list = {
+			variable = ut_catalyzed_war_target_supporters
+			ut_catalyzed_war_secondary_target_eligible = yes
+		}
+	}
+	effect = {
+		set_variable = ut_catalyzed_war_selecting_secondary_target
+		trigger_event = { id = ut_new_dawn_catalyzed_war.5 popup = yes }
+	}
+	ai_chance = { value = 0 }
 }

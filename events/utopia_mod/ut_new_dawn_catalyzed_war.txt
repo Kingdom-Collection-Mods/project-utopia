@@ -75,3 +75,138 @@ ut_new_dawn_catalyzed_war.4 = {
 		default_option = yes
 	}
 }
+
+ut_new_dawn_catalyzed_war.5 = {
+	type = country_event
+	placement = ROOT
+	duration = 3
+	icon = "gfx/interface/icons/new_dawn_icons/ut_nd_fascist.dds"
+	title = ut_new_dawn_catalyzed_war.5.t
+	desc = ut_new_dawn_catalyzed_war.5.desc
+
+	cancellation_trigger = {
+		OR = {
+			NOT = { exists = je:je_ut_catalyzed_war_alignment }
+			NOT = { this ?= global_var:ut_catalyzed_war_initiator }
+			NOT = { has_variable = ut_catalyzed_war_selecting_secondary_target }
+			has_variable = ut_catalyzed_war_secondary_target_selected
+			country_rank < rank_value:great_power
+		}
+	}
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	immediate = {
+		clear_saved_scope = ut_catalyzed_war_candidate_1
+		clear_saved_scope = ut_catalyzed_war_candidate_2
+		clear_saved_scope = ut_catalyzed_war_candidate_3
+		clear_saved_scope = ut_catalyzed_war_candidate_4
+		clear_saved_scope = ut_catalyzed_war_candidate_5
+		ordered_in_global_list = {
+			variable = ut_catalyzed_war_target_supporters
+			limit = {
+				ut_catalyzed_war_secondary_target_eligible = yes
+				NOT = { has_variable = ut_catalyzed_war_secondary_target_seen }
+			}
+			order_by = prestige
+			position = 0
+			check_range_bounds = no
+			save_scope_as = ut_catalyzed_war_candidate_1
+		}
+		ordered_in_global_list = {
+			variable = ut_catalyzed_war_target_supporters
+			limit = {
+				ut_catalyzed_war_secondary_target_eligible = yes
+				NOT = { has_variable = ut_catalyzed_war_secondary_target_seen }
+			}
+			order_by = prestige
+			position = 1
+			check_range_bounds = no
+			save_scope_as = ut_catalyzed_war_candidate_2
+		}
+		ordered_in_global_list = {
+			variable = ut_catalyzed_war_target_supporters
+			limit = {
+				ut_catalyzed_war_secondary_target_eligible = yes
+				NOT = { has_variable = ut_catalyzed_war_secondary_target_seen }
+			}
+			order_by = prestige
+			position = 2
+			check_range_bounds = no
+			save_scope_as = ut_catalyzed_war_candidate_3
+		}
+		ordered_in_global_list = {
+			variable = ut_catalyzed_war_target_supporters
+			limit = {
+				ut_catalyzed_war_secondary_target_eligible = yes
+				NOT = { has_variable = ut_catalyzed_war_secondary_target_seen }
+			}
+			order_by = prestige
+			position = 3
+			check_range_bounds = no
+			save_scope_as = ut_catalyzed_war_candidate_4
+		}
+		ordered_in_global_list = {
+			variable = ut_catalyzed_war_target_supporters
+			limit = {
+				ut_catalyzed_war_secondary_target_eligible = yes
+				NOT = { has_variable = ut_catalyzed_war_secondary_target_seen }
+			}
+			order_by = prestige
+			position = 4
+			check_range_bounds = no
+			save_scope_as = ut_catalyzed_war_candidate_5
+		}
+	}
+
+	option = {
+		name = ut_new_dawn_catalyzed_war.5.a
+		trigger = {
+			exists = scope:ut_catalyzed_war_candidate_1
+			scope:ut_catalyzed_war_candidate_1 ?= { ut_catalyzed_war_secondary_target_eligible = yes }
+		}
+		ut_catalyzed_war_select_secondary_target = { TARGET = scope:ut_catalyzed_war_candidate_1 }
+	}
+	option = {
+		name = ut_new_dawn_catalyzed_war.5.b
+		trigger = {
+			exists = scope:ut_catalyzed_war_candidate_2
+			scope:ut_catalyzed_war_candidate_2 ?= { ut_catalyzed_war_secondary_target_eligible = yes }
+		}
+		ut_catalyzed_war_select_secondary_target = { TARGET = scope:ut_catalyzed_war_candidate_2 }
+	}
+	option = {
+		name = ut_new_dawn_catalyzed_war.5.c
+		trigger = {
+			exists = scope:ut_catalyzed_war_candidate_3
+			scope:ut_catalyzed_war_candidate_3 ?= { ut_catalyzed_war_secondary_target_eligible = yes }
+		}
+		ut_catalyzed_war_select_secondary_target = { TARGET = scope:ut_catalyzed_war_candidate_3 }
+	}
+	option = {
+		name = ut_new_dawn_catalyzed_war.5.d
+		trigger = {
+			exists = scope:ut_catalyzed_war_candidate_4
+			scope:ut_catalyzed_war_candidate_4 ?= { ut_catalyzed_war_secondary_target_eligible = yes }
+		}
+		ut_catalyzed_war_select_secondary_target = { TARGET = scope:ut_catalyzed_war_candidate_4 }
+	}
+	option = {
+		name = ut_new_dawn_catalyzed_war.5.next
+		trigger = {
+			exists = scope:ut_catalyzed_war_candidate_5
+		}
+		scope:ut_catalyzed_war_candidate_1 ?= { set_variable = ut_catalyzed_war_secondary_target_seen }
+		scope:ut_catalyzed_war_candidate_2 ?= { set_variable = ut_catalyzed_war_secondary_target_seen }
+		scope:ut_catalyzed_war_candidate_3 ?= { set_variable = ut_catalyzed_war_secondary_target_seen }
+		scope:ut_catalyzed_war_candidate_4 ?= { set_variable = ut_catalyzed_war_secondary_target_seen }
+		trigger_event = { id = ut_new_dawn_catalyzed_war.5 popup = yes }
+	}
+	option = {
+		name = ut_new_dawn_catalyzed_war.5.cancel
+		default_option = yes
+		ut_catalyzed_war_secondary_target_picker_cleanup = yes
+	}
+}

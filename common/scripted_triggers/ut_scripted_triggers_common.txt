@@ -967,3 +967,12 @@ ut_catalyzed_war_can_choose = {
 	NOT = { has_war_with = global_var:ut_catalyzed_war_target }
 	ut_new_dawn_has_core_trigger = yes
 }
+
+ut_catalyzed_war_secondary_target_eligible = {
+	country_rank >= rank_value:major_power
+	ut_catalyzed_war_can_choose = yes
+	is_target_in_global_variable_list = {
+		name = ut_catalyzed_war_target_supporters
+		target = this
+	}
+}

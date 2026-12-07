@@ -18,6 +18,7 @@
 	scripted_button = ut_catalyzed_war_join_initiator
 	scripted_button = ut_catalyzed_war_join_target
 	scripted_button = ut_catalyzed_war_declare_neutrality
+	scripted_button = ut_catalyzed_war_add_secondary_target
 
 	on_monthly_pulse = {
 		effect = {
@@ -162,6 +163,28 @@
 					}
 					scope:ut_catalyzed_war_play = {
 						add_target_backers = { prev }
+					}
+				}
+				every_in_global_list = {
+					variable = ut_catalyzed_war_secondary_targets
+					if = {
+						limit = { country_rank >= rank_value:great_power }
+						scope:ut_catalyzed_war_play = {
+							add_war_goal = {
+								holder = scope:ut_catalyzed_war_initiator
+								type = ut_make_collaborationist_government
+								target_country = prev
+							}
+						}
+					}
+					else = {
+						scope:ut_catalyzed_war_play = {
+							add_war_goal = {
+								holder = scope:ut_catalyzed_war_initiator
+								type = ut_make_commissariat
+								target_country = prev
+							}
+						}
 					}
 				}
 			}

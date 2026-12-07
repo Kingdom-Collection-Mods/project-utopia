@@ -332,13 +332,33 @@ ut_spread_new_dawn_effect = {
 ut_catalyzed_war_cleanup_effect = {
 	every_country = {
 		remove_variable = ut_catalyzed_war_has_chosen_side
+		remove_variable = ut_catalyzed_war_secondary_target_selected
+		remove_variable = ut_catalyzed_war_selecting_secondary_target
+		remove_variable = ut_catalyzed_war_secondary_target_seen
 	}
 	clear_global_variable_list = ut_catalyzed_war_initiator_supporters
 	clear_global_variable_list = ut_catalyzed_war_target_supporters
 	clear_global_variable_list = ut_catalyzed_war_neutral_countries
+	clear_global_variable_list = ut_catalyzed_war_secondary_targets
 	remove_global_variable = ut_catalyzed_war_initiator
 	remove_global_variable = ut_catalyzed_war_target
 	remove_global_variable = ut_catalyzed_war_progress
+}
+
+ut_catalyzed_war_secondary_target_picker_cleanup = {
+	remove_variable = ut_catalyzed_war_selecting_secondary_target
+	every_country = {
+		remove_variable = ut_catalyzed_war_secondary_target_seen
+	}
+}
+
+ut_catalyzed_war_select_secondary_target = {
+	add_to_global_variable_list = {
+		name = ut_catalyzed_war_secondary_targets
+		target = $TARGET$
+	}
+	set_variable = ut_catalyzed_war_secondary_target_selected
+	ut_catalyzed_war_secondary_target_picker_cleanup = yes
 }
 
 
