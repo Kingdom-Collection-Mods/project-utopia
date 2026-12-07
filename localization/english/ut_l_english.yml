@@ -913,7 +913,7 @@
  ut_utopia_enabled_on_game_started_loc_yes: "Project Utopia Status: enabled since game start."
  ut_utopia_enabled_on_game_started_loc_patch_12: "Project Utopia Status: enabled since game start. Warning, started with 1.13/1.14 version (Patch 12)."
  ut_utopia_enabled_on_game_started_loc_latest_yes: "$ut_utopia_enabled_on_game_started_loc_yes$ All content available."
- ut_utopia_enabled_on_game_started_loc_no: "Started save game before 13. March or Project Utopia was not enabled on game start.\n#bold Important:#! New mining resources and laws require Project Utopia to be enabled since game start."
+ ut_utopia_enabled_on_game_started_loc_no: "Project Utopia was not enabled on game start.\n#bold Important:#! New Laws and possibly more requires Project Utopia to be enabled since game start."
  ut_utopia_enabled_on_game_started_content_missing_tt: "@warning! There is content missing here. The save game was not started with the latest patch."
  ut_initiate_catalyzed_war_outdated_warning_tt: "[concept_ut_catalyzed_war] is unavailable because the save game was not started with latest version of Project Utopia."
 
@@ -2576,6 +2576,9 @@
  utopia_mod.9.t: "Project Utopia: Patch 13 Applied"
  utopia_mod.9.d: "Patch 13's post-game-start updates have been applied automatically to this save. Checkout Workshop Change Notes for full changelog. A rating is always appreciated."
  utopia_mod.9.f: "Renewable and hydroelectric power resources have been updated.\n\nAll content but the following is available:\n - $je_ut_catalyzed_war_alignment$ mechanic for [GetDiplomaticActionType('ut_initiate_catalyzed_war').GetName]\n\n#italic Start a new save game to unlock this content#!"
+ utopia_mod.10.t: "Project Utopia: Post-Game-Start Resources Applied"
+ utopia_mod.10.d: "Project Utopia's post-game-start resource updates have been applied automatically to this save."
+ utopia_mod.10.f: "Bauxite, rare earth, renewable power, and hydroelectric resource deposits have been updated.\n\n$ut_utopia_enabled_on_game_started_loc_no$"
  ut_mining_cheat_enable_tt: "Enables [GetBuildingType('building_bauxite_mine_debug').GetName] and [GetBuildingType('building_rare_earths_mine_debug').GetName] for all countries."
  ut_mining_cheat_disable: "Disable mining buildings cheat"
  ut_mining_cheat_disable_tt: "Disables [GetBuildingType('building_bauxite_mine_debug').GetName] and [GetBuildingType('building_rare_earths_mine_debug').GetName] for all countries. Existing buildings will remain."

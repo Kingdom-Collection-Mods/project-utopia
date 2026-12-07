@@ -128,6 +128,10 @@ ut_apply_project_utopia_post_game_start = {
 		# ut_utopia_spawn_hydro_resources_effect = yes
 		ut_apply_patch_13_post_game_start_effect = yes
 		set_global_variable = ut_utopia_enabled_post_game_started_var
+		trigger_event = {
+			id = utopia_mod.10
+			popup = yes
+		}
 	}
 
 	ai_chance = {
