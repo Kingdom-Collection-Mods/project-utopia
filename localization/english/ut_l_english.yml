@@ -217,7 +217,7 @@
 
  je_group_utopia_global: "New Dawn: Global"
  je_ut_catalyzed_war_alignment: "The Gathering Storm"
- je_ut_catalyzed_war_alignment_reason: "[GetGlobalVariable('ut_catalyzed_war_initiator').GetCountry.GetName] is preparing a diplomatic play against [GetGlobalVariable('ut_catalyzed_war_target').GetCountry.GetName]. Independent countries can choose a side before it begins. When preparations are complete, the diplomatic play starts automatically."
+ je_ut_catalyzed_war_alignment_reason: "[GetGlobalVariable('ut_catalyzed_war_initiator').GetCountry.GetName] is preparing a diplomatic play against [GetGlobalVariable('ut_catalyzed_war_target').GetCountry.GetName]. Independent countries can choose a side before it begins. When preparations are complete, the diplomatic play starts automatically.\n\nIf the fascist side wins the war, the maximum infamy for fascist countries will be 150."
  je_ut_catalyzed_war_alignment_goal: "Prepare 6 months for invasion"
  ut_initiate_catalyzed_war: "Prepare for Invasion"
  ut_initiate_catalyzed_war_desc: "Begin 6 months of preparations for an annex country diplomatic play against the target country while other countries choose their alignment."
@@ -2624,9 +2624,9 @@
  setting_ut_new_dawn_start_era_6: "Era VI"
  setting_ut_new_dawn_start_era_6_desc: "[concept_ut_new_dawn] is unlocked in [concept_technology_era] VI (1936-1961)"
  setting_ut_new_dawn_start_era_5: "Era V"
- setting_ut_new_dawn_start_era_5_desc: "[concept_ut_new_dawn] is unlocked in [concept_technology_era] V (1912-1935)\n@warning! Impacts game balance"
+ setting_ut_new_dawn_start_era_5_desc: "[concept_ut_new_dawn] is unlocked in [concept_technology_era] V (1912-1935)"
  setting_ut_new_dawn_start_era_4: "Era IV"
- setting_ut_new_dawn_start_era_4_desc: "[concept_ut_new_dawn] is unlocked in [concept_technology_era] IV (1887-1911)\n@warning! Will highly impact game balance"
+ setting_ut_new_dawn_start_era_4_desc: "[concept_ut_new_dawn] is unlocked in [concept_technology_era] IV (1887-1911)\n@warning! Impacts game balance"
 
  rule_ut_new_dawn_historical_focus: "Historical $concept_ut_nd_focus$"
  setting_ut_new_dawn_historical_focus_yes: "Enabled"
@@ -2636,14 +2636,14 @@
 
  rule_ut_ai_tech_buffs: "AI Technology Buffs"
  setting_ut_ai_tech_buffs_yes: "Enabled"
- setting_ut_ai_tech_buffs_yes_desc: "AI nations receive technology spread buffs."
+ setting_ut_ai_tech_buffs_yes_desc: "AI nations receive technology progress buffs.\n@warning! Increases difficulty"
  setting_ut_ai_tech_buffs_no: "Disabled"
- setting_ut_ai_tech_buffs_no_desc: "AI nations do not receive technology spread buffs."
+ setting_ut_ai_tech_buffs_no_desc: "AI nations do not receive technology progress buffs."
  rule_ut_tech_preview_cheats: "Project Utopia Cheats"
  setting_ut_tech_preview_cheats_enabled: "Enabled"
- setting_ut_tech_preview_cheats_enabled_desc: ""
+ setting_ut_tech_preview_cheats_enabled_desc: "As part of the Early Access various cheat decisions are available."
  setting_ut_tech_preview_cheats_disabled: "Disabled"
- setting_ut_tech_preview_cheats_disabled_desc: ""
+ setting_ut_tech_preview_cheats_disabled_desc: "Cheat decisions will be disabled."
 
  # Music
  project_utopia_ost: "Project Utopia Soundtrack"

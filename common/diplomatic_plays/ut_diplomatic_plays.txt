@@ -49,5 +49,15 @@ dp_ut_world_war = {
 
 	on_war_begins = {}
 
-	on_war_end = {}
+	on_war_end = {
+		every_scope_play_involved = {
+			limit = {
+				has_variable = recently_won_war
+				has_modifier = ut_new_dawn_core_fascist_mod
+				infamy > 150
+			}
+			change_infamy = -1000
+			change_infamy = 150
+		}
+	}
 }
