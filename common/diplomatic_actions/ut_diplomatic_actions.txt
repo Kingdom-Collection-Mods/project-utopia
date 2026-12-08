@@ -692,6 +692,7 @@ ut_initiate_catalyzed_war = {
 			}
 			if = {
 				limit = { exists = scope:ut_catalyzed_war_play }
+				set_variable = ut_initiate_catalyzed_war_ai_proposed
 				every_diplomatically_relevant_country = {
 					limit = {
 						ut_catalyzed_war_can_choose = yes
