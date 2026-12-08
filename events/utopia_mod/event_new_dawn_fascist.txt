@@ -400,6 +400,7 @@ event_new_dawn_fascist.4 = {
 	duration = 3
 
 	trigger = {
+		has_modifier = ut_new_dawn_core_fascist_mod
 		has_law_or_variant = law_type:ut_law_forced_laborers
 		has_variable = ut_fascist_scape_goat_target
 		any_scope_state = {
@@ -435,6 +436,11 @@ event_new_dawn_fascist.4 = {
 	option = {
 		name = event_new_dawn_fascist.4.a
 		default_option = yes
+		highlighted_option = yes
+		trigger = {
+			has_modifier = ut_new_dawn_core_fascist_mod
+			has_law_or_variant = law_type:ut_law_forced_laborers
+		}
 		scope:ut_fascist_forced_labor_state = {
 			kill_population_percent_in_state = {
 				percent = 0.1
