@@ -693,6 +693,15 @@ unit_combat_unit_type_motorized_artillery_offense_add={
 # 	}
 # }
 
+ut_catalyzed_war_can_be_target_bool = {
+	script_only = yes
+	boolean = yes
+	color = neutral
+	game_data = {
+		ai_value = 0
+	}
+}
+
 #phase 1
 country_new_dawn_focus_selected_progress={
 	script_only = yes

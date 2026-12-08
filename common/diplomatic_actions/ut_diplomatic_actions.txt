@@ -637,6 +637,10 @@ ut_initiate_catalyzed_war = {
 		scope:target_country = {
 			NOT = { has_modifier = ut_new_dawn_core_fascist_mod }
 			NOT = { is_subject_of = root }
+			OR = {
+				NOT = { has_technology_researched = ut_anti_tank_guided_two }
+				NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var }
+			}
 			is_at_war = no
 			is_revolutionary = no
 			is_secessionist = no
