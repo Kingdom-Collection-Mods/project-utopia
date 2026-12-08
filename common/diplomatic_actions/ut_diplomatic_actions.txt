@@ -839,6 +839,7 @@ ut_initiate_catalyzed_war = {
 
 		will_propose = {
 			NOT = { has_variable = ut_initiate_catalyzed_war_ai_proposed }
+			NOT = { has_global_variable = ut_initiate_catalyzed_war_ai_cooldown }
 			OR = {
 				AND = {		
 					country_rank >= rank_value:major_power

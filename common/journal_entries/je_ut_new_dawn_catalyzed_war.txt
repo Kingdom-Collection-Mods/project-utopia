@@ -142,6 +142,10 @@
 			if = {
 				limit = { exists = scope:ut_catalyzed_war_play }
 				hidden_effect = {
+					set_global_variable = {
+						name = ut_initiate_catalyzed_war_ai_cooldown
+						years = 5
+					}
 					scope:ut_catalyzed_war_initiator = {
 						set_variable = ut_initiate_catalyzed_war_ai_proposed
 					}
