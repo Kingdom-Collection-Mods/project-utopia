@@ -228,6 +228,9 @@
  event_new_dawn_fascist.1.c: "Das Kleinbürgertum erstarkt"
  event_new_dawn_fascist.3.a: "[SCOPE.sCountry('ut_fascist_scape_goat_target_potential_1').GetName]"
  event_new_dawn_fascist.3.no_target: "Es gibt kein geeignetes Ziel"
+ event_new_dawn_fascist.4.t: "Maschinerie der Verfolgung"
+ event_new_dawn_fascist.4.d: "In [SCOPE.sState('ut_fascist_forced_labor_state').GetName] haben die Behörden ihre Kampagne gegen [SCOPE.sCulture('ut_fascist_scape_goat_target_culture').GetName] verschärft. Der Einsatz hat zahlreiche Menschenleben gefordert."
+ event_new_dawn_fascist.4.a: "Von Hass zu Horror"
 
  event_new_dawn_fascist.2.t: "Ein paramilitärischer Überfall"
  event_new_dawn_fascist.2.d: "Unsere paramilitärischen Gruppen haben die Bewegung [SCOPE.sPoliticalMovement('ut_fascist_raid_movement').GetName] als Ziel ausgewählt. Wir können ihre Anhänger einschüchtern oder zu einer radikaleren Reaktion provozieren."

@@ -394,6 +394,56 @@ event_new_dawn_fascist.3 = {
 	}
 }
 
+event_new_dawn_fascist.4 = {
+	type = country_event
+	placement = ROOT
+	duration = 3
+
+	trigger = {
+		has_law_or_variant = law_type:ut_law_forced_laborers
+		has_variable = ut_fascist_scape_goat_target
+		any_scope_state = {
+			any_scope_pop = {
+				culture = var:ut_fascist_scape_goat_target
+			}
+		}
+	}
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = event_new_dawn_fascist.4.t
+	desc = event_new_dawn_fascist.4.d
+
+	immediate = {
+		var:ut_fascist_scape_goat_target = {
+			save_scope_as = ut_fascist_scape_goat_target_culture
+		}
+		random_scope_state = {
+			limit = {
+				any_scope_pop = {
+					culture = scope:ut_fascist_scape_goat_target_culture
+				}
+			}
+			save_scope_as = ut_fascist_forced_labor_state
+		}
+	}
+
+	option = {
+		name = event_new_dawn_fascist.4.a
+		default_option = yes
+		scope:ut_fascist_forced_labor_state = {
+			kill_population_percent_in_state = {
+				percent = 0.1
+				culture = scope:ut_fascist_scape_goat_target_culture
+			}
+		}
+	}
+}
+
 # event_new_dawn_fascist.39 = {
 # 	type = country_event
 
