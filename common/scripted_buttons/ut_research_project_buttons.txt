@@ -1,0 +1,109 @@
+ut_research_projects_nuclear_power_button = {
+	name = "ut_research_projects_nuclear_power_button_name"
+	desc = "ut_research_projects_nuclear_power_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		NOT = { has_technology_researched = nuclear_power }
+		NOT = { has_variable = ut_research_nuclear_power_var }
+		NOT = { has_journal_entry = ut_je_ut_research_nuclear_power }
+		produced_bureaucracy > 500
+		has_variable = ut_research_institute_found_done
+		has_technology_researched = nuclear_power_research
+		any_scope_state = {
+			is_incorporated = yes
+			is_split_state = no
+			OR = {
+				any_scope_building = {
+					is_building_type = building_power_plant
+					level >= 25
+				}
+				AND = {
+					any_scope_building = {
+						is_building_type = building_power_plant
+						level >= 10
+					}
+					has_building = building_ut_research_institute
+				}
+			}
+		}
+		OR = {
+			has_global_highest_innovation = yes
+			any_scope_building = {
+				is_building_type = building_rare_earths_mine
+				level >= 1
+			}
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = ut_research_nuclear_power_var
+			value = 0
+		}
+		add_modifier = {
+			name = ut_research_nuclear_power_mod
+			months = 48
+		}
+		add_journal_entry = {
+			type = ut_je_ut_research_nuclear_power
+		}
+	}
+}
+
+ut_research_projects_high_tech_computers_button = {
+	name = "ut_research_projects_high_tech_computers_button_name"
+	desc = "ut_research_projects_high_tech_computers_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		has_technology_researched = electronics
+		NOT = { has_variable = ut_research_high_tech_computers_var }
+		NOT = { has_journal_entry = ut_je_ut_research_high_tech_computers_research }
+		produced_bureaucracy > 500
+		has_variable = ut_research_institute_found_done
+		has_technology_researched = computers
+		any_scope_state = {
+			is_incorporated = yes
+			is_split_state = no
+			OR = {
+				any_scope_building = {
+					is_building_type = building_computer_factory
+					level >= 10
+				}
+				AND = {
+					has_building = building_computer_factory
+					has_building = building_ut_research_institute
+				}
+			}
+		}
+		OR = {
+			has_global_highest_innovation = yes
+			any_scope_building = {
+				is_building_type = building_rare_earths_mine
+				level >= 5
+				has_active_production_method = pm_rare_earths_two_mine
+			}
+		}
+	}
+
+	effect = {
+		set_variable = {
+			name = ut_research_high_tech_computers_var
+			value = 0
+		}
+		add_modifier = {
+			name = ut_research_high_tech_computers_research_mod
+			months = 48
+		}
+		add_journal_entry = {
+			type = ut_je_ut_research_high_tech_computers_research
+		}
+	}
+}

@@ -816,6 +816,9 @@ ut_je_research_institute_construction = {
 		effect = {
 			remove_variable = ut_research_institute_found_var
 			set_variable = ut_research_institute_found_done
+			add_journal_entry = {
+				type = ut_je_research_projects
+			}
 			scope:target = {
 				remove_modifier = ut_research_institute_site_mod
 			}

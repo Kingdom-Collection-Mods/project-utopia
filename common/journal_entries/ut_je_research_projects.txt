@@ -1,0 +1,18 @@
+ut_je_research_projects = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	group = je_group_technology
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = ut_research_projects_nuclear_power_button
+	scripted_button = ut_research_projects_high_tech_computers_button
+
+	possible = {
+		always = yes
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
