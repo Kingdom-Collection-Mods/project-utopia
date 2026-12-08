@@ -186,7 +186,12 @@
  ut_je_ut_research_high_tech_computers_research.success.f: "Flüssiggekühlte Prozessoren, Quantenfluktuationen, neuronale Netze - das Zeitalter der rohen Logik weicht der Eleganz synthetischen Denkens. Unsere Maschinen rechnen nicht mehr - sie modellieren Realität."
  ut_research_high_tech_computers_research_mod: "Forschung an Hochleistungscomputern"
  ut_research_high_tech_computers_research_mod_desc: "Die nationale Forschung konzentriert sich auf die Entwicklung modernster Rechentechnologien. Prototypen entstehen, Labore werden erweitert, und die Grenze zwischen Rechenleistung und Vision beginnt zu verschwimmen."
- ut_je_ut_research_high_tech_computers_research_goal: "Auf den Abschluss der #BOLD 4-Jahres#!-Forschungsdauer warten (4 Jahre wenn Forschungsinstitute bei 100% Beschäftigung)"
+ ut_je_ut_research_high_tech_computers_research_goal: "Erreicht 500 Forschungsfortschritt"
+ ut_research_high_tech_computers_progress_bar: "Forschung an Hochleistungscomputern"
+ ut_research_high_tech_computers_progress_bar_desc: "Forschungsfortschritt: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/500)"
+ ut_research_high_tech_computers_ai_progress: "Grundfortschritt der KI"
+ ut_research_high_tech_computers_factory_progress: "Staaten mit Computerfabriken über Stufe 10"
+ ut_research_high_tech_computers_large_factory_progress: "Staaten mit Computerfabriken über Stufe 30"
 
  je_ut_new_dawn: "Neuer Aufbruch"
  je_ut_new_dawn_reason: "$concept_ut_new_dawn_desc$\n\n#lore [ROOT.GetCountry.GetCustom('ut_utopia_enabled_on_game_started_loc')]#!"

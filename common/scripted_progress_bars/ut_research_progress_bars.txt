@@ -41,3 +41,72 @@ ut_research_nuclear_power_progress_bar = {
 	min_value = 0
 	max_value = 100
 }
+
+ut_research_high_tech_computers_progress_bar = {
+	name = "ut_research_high_tech_computers_progress_bar"
+	desc = "ut_research_high_tech_computers_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				is_ai = yes
+			}
+			add = {
+				desc = "ut_research_high_tech_computers_ai_progress"
+				value = 1
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_computer_factory
+						level >= 10
+					}
+				}
+			}
+			add = {
+				desc = "ut_research_high_tech_computers_factory_progress"
+				value = 0
+				every_scope_state = {
+					limit = {
+						any_scope_building = {
+							is_building_type = building_computer_factory
+							level >= 10
+						}
+					}
+					add = 1
+				}
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_computer_factory
+						level > 30
+					}
+				}
+			}
+			add = {
+				desc = "ut_research_high_tech_computers_large_factory_progress"
+				value = 0
+				every_scope_state = {
+					limit = {
+						any_scope_building = {
+							is_building_type = building_computer_factory
+							level > 30
+						}
+					}
+					add = 1
+				}
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 500
+}

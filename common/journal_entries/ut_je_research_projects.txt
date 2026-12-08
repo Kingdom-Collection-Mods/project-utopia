@@ -182,24 +182,7 @@ ut_je_ut_research_high_tech_computers_research = {
 		always = yes
 	}
 
-	on_monthly_pulse = {
-		effect = {
-			every_scope_building = {
-				limit = {
-					is_building_type = building_ut_research_institute
-					NOT = {
-						building_has_goods_shortage = yes
-					}
-				}
-				ROOT = {
-					change_variable = {
-						name = ut_research_high_tech_computers_var
-						add = prev.occupancy
-					}
-				}
-			}
-		}
-	}
+	scripted_progress_bar = ut_research_high_tech_computers_progress_bar
 
 	outcome = {
 		header = je_standard_completion_header
@@ -207,7 +190,12 @@ ut_je_ut_research_high_tech_computers_research = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			scope:journal_entry = { is_goal_complete = yes }
+			custom_tooltip = {
+				text = ut_je_ut_research_high_tech_computers_research_goal
+				scope:journal_entry = {
+					"scripted_bar_progress(ut_research_high_tech_computers_progress_bar)" >= 500
+				}
+			}
 			any_scope_state = {
 				is_split_state = no
 				is_incorporated = yes
@@ -247,16 +235,6 @@ ut_je_ut_research_high_tech_computers_research = {
 
 		}
 	}
-
-	current_value = {
-		value = root.var:ut_research_high_tech_computers_var
-	}
-
-	goal_add_value = {
-		value = 48
-	}
-
-	progressbar = yes
 
 	weight = 10
 

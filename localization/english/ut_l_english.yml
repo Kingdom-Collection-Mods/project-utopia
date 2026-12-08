@@ -188,7 +188,12 @@
  ut_je_ut_research_high_tech_computers_research.success.f: "Liquid-cooled processors, quantum fluctuations, neural networks—the age of raw logic yields to the elegance of synthetic thinking. Our machines no longer calculate—they model reality."
  ut_research_high_tech_computers_research_mod: "High-Tech Computer Research"
  ut_research_high_tech_computers_research_mod_desc: "National research is focused on developing cutting-edge computing technologies. Prototypes are being built, labs are expanding, and the line between computational power and vision begins to blur."
- ut_je_ut_research_high_tech_computers_research_goal: "Wait for the completion of the #BOLD 4-year#! research phase (4 years if research institute at 100% occupancy without [concept_shortage])"
+ ut_je_ut_research_high_tech_computers_research_goal: "Reach 500 research progress"
+ ut_research_high_tech_computers_progress_bar: "High-Tech Computer Research"
+ ut_research_high_tech_computers_progress_bar_desc: "Research progress: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/500)"
+ ut_research_high_tech_computers_ai_progress: "AI base progress"
+ ut_research_high_tech_computers_factory_progress: "States with computer factories above level 10"
+ ut_research_high_tech_computers_large_factory_progress: "States with computer factories above level 30"
 
  je_ut_new_dawn: "New Dawn"
  je_ut_new_dawn_reason: "$concept_ut_new_dawn_desc$\n\n#lore [ROOT.GetCountry.GetCustom('ut_utopia_enabled_on_game_started_loc')]#!"
