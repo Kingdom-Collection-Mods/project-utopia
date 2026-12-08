@@ -60,7 +60,6 @@ ut_research_projects_nuclear_weapons_button = {
 	possible = {
 		has_technology_researched = nuclear_power
 		NOT = { has_technology_researched = ut_anti_tank_guided_two }
-		NOT = { has_variable = ut_research_nuclear_weapons_var }
 		NOT = { has_journal_entry = ut_je_ut_research_nuclear_weapons }
 		has_variable = ut_research_institute_found_done
 		any_scope_building = {
@@ -69,10 +68,6 @@ ut_research_projects_nuclear_weapons_button = {
 	}
 
 	effect = {
-		set_variable = {
-			name = ut_research_nuclear_weapons_var
-			value = 0
-		}
 		add_modifier = {
 			name = ut_research_nuclear_weapons_mod
 			months = 48
