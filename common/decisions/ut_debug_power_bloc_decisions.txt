@@ -114,7 +114,15 @@ ut_ai_upgrade_power_bloc_identity_principles = {
 					has_identity = identity:identity_sovereign_empire
 					NOT = { has_principle_group = principle_group:principle_group_modern_sovereign_empire }
 				}
-				add_principle = principle_commissariat_1
+				if = {
+					limit = {
+						has_modifier = ut_new_dawn_core_democratic_mod
+					}
+					add_principle = principle_vassalization_3
+				}
+				else = {
+					add_principle = principle_commissariat_1
+				}
 			}
 			else_if = {
 				limit = {
