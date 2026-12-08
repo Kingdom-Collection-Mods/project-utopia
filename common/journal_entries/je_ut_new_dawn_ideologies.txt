@@ -60,9 +60,20 @@
 				}
 			}
 			scope:target = {
-				custom_tooltip = ut_add_new_dawn_core_progress_neg_25
-				ut_add_new_dawn_core_progress = {
-					VALUE = -25
+				if = {
+					limit = {
+						has_law_or_variant = law_type:law_multicultural_globalism
+					}
+					custom_tooltip = ut_add_new_dawn_core_progress_neg_15
+					ut_add_new_dawn_core_progress = {
+						VALUE = -15
+					}
+				}
+				else = {
+					custom_tooltip = ut_add_new_dawn_core_progress_neg_25
+					ut_add_new_dawn_core_progress = {
+						VALUE = -25
+					}
 				}
 
 				set_variable = {

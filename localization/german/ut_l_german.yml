@@ -555,6 +555,8 @@
  country_new_dawn_progress_points_progress_desc: "Ändert den Zuwachs von [Concept('concept_ut_nd_progress_points', 'Fortschrittspunkten')] für die Kernideologie."
  country_new_dawn_pressure_progress: "[concept_ut_nd_pressure] Zuwachs"
  country_new_dawn_pressure_progress_desc: "Ändert den Zuwachs von [concept_ut_nd_pressure] für das Land."
+ country_new_dawn_propaganda_campaign_target_reduced_effect_bool: "Reduzierte Wirkung der Propagandakampagne als Ziel"
+ country_new_dawn_propaganda_campaign_target_reduced_effect_bool_desc: "Wenn erfolgreich von einer Propagandakampagne ins Visier genommen, wird der Verlust von Fortschrittspunkten reduziert."
 
  je_ut_new_dawn_critical_lower_bound_fail_tt: "Hat #r [SCOPE.ScriptValue('new_dawn_ideology_critical_lower_bound')]#! [concept_ut_nd_progress_points]"
  je_ut_new_dawn_critical_lower_bound_fail_pressure_tt: "Hat #r 50#! [concept_ut_nd_pressure]"
@@ -1471,7 +1473,7 @@
  ut_je_propaganda_target: "Ziel der Propaganda-Kampagne"
  ut_je_propaganda_target_reason: "Das Land hinter der Propaganda-Kampagne versucht, die Kernideologie in unserem Land zu schwächen."
  ut_je_propaganda_target_abort_tt: "[THIS.GetCountry.GetName] hat die Propaganda-Kampagne abgebrochen."
- ut_je_propaganda_target_effect: "$ut_add_new_dawn_core_progress_neg_25$ und erhalte Propaganda [concept_modifier] für 2 Jahre"
+ ut_je_propaganda_target_effect: "$ut_add_new_dawn_core_progress_neg_25$ oder $ut_add_new_dawn_pressure_add_25$, wenn das Zielland [GetLawType('law_multicultural_globalism').GetName] hat, und erhalte Propaganda [concept_modifier] für 2 Jahre"
  ut_je_propaganda_target_goal: "Sich gegen die Propaganda-Kampagne verteidigen"
 
  ut_propaganda_campaign_source_happened_title: "Propaganda-Kampagne durchgeführt"
@@ -1483,7 +1485,7 @@
  ut_propaganda_campaign_target_started_desc: "[SCOPE.sCountry('ut_je_propaganda_target_source_scope').GetName] hat eine Propaganda-Kampagne gegen uns gestartet."
 
  ut_propaganda_campaign_target_happened_title: "Ziel einer Propaganda-Kampagne"
- ut_propaganda_campaign_target_happened_desc: "Wir wurden von einer Propaganda-Kampagne von [SCOPE.sCountry('ut_je_propaganda_target_source_scope').GetName] angegriffen. Beim nächsten Mal sollten wir versuchen, uns zu verteidigen, um den Verlust von Fortschrittspunkten und einen negativen Modifikator zu vermeiden."
+ ut_propaganda_campaign_target_happened_desc: "Wir wurden von einer Propaganda-Kampagne von [SCOPE.sCountry('ut_je_propaganda_target_source_scope').GetName] angegriffen. Beim nächsten Mal sollten wir versuchen, uns zu verteidigen, um den Verlust von Fortschrittspunkten (oder einen Druckanstieg bei [GetLawType('law_multicultural_globalism').GetName]) und einen negativen Modifikator zu vermeiden."
  ut_propaganda_campaign_target_happened_tt: "$ut_je_propaganda_target_effect$\n#lore Eine Propaganda-Kampagne gegen uns wurde abgeschlossen.#!"
  ut_propaganda_campaign_target_defense_failed_title: "Propaganda-Kampagne wird fortgesetzt"
  ut_propaganda_campaign_target_defense_failed_desc: "Trotz unserer Verteidigung hat sich [SCOPE.sCountry('ut_new_dawn_propaganda_target_continue_source_scope').GetName] entschieden, seine Propaganda-Kampagne gegen uns fortzusetzen."
@@ -1664,6 +1666,7 @@
  ut_add_new_dawn_pressure_add_2: "Erhöht [concept_ut_nd_pressure] um #r 2#!"
  ut_add_new_dawn_pressure_add_5: "Erhöht [concept_ut_nd_pressure] um #r 5#!"
  ut_add_new_dawn_pressure_add_10: "Erhöht [concept_ut_nd_pressure] um #r 10#!"
+ ut_add_new_dawn_pressure_add_25: "Erhöht [concept_ut_nd_pressure] um #r 25#!"
  ut_add_new_dawn_pressure_remove_1: "Verringert [concept_ut_nd_pressure] um #g 1#!"
  ut_add_new_dawn_pressure_remove_10: "Verringert [concept_ut_nd_pressure] um #g 10#!"
 

@@ -660,6 +660,8 @@ law_multicultural_globalism = {
 	}
 
 	modifier = {
+		country_new_dawn_propaganda_campaign_target_reduced_effect_bool = yes
+
 		#If primary culture, only apply this value
 		country_acceptance_primary_culture_add = 100
 		country_support_separatism_resistance_mult = 0.5
