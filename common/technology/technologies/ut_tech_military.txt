@@ -279,6 +279,7 @@ ut_anti_tank = {
 	}
 
 	modifier = {
+		building_munition_plant_throughput_add = 0.2
     }
 	
 	ai_weight = {
@@ -297,6 +298,7 @@ ut_anti_tank_guided = {
 	}
 
 	modifier = {
+		unit_devastation_mult = 0.05
     }
 	
 	ai_weight = {
@@ -304,19 +306,18 @@ ut_anti_tank_guided = {
 	}
 }
 
-
+#deprecated todo rename to ut_nuclear_weapon
 ut_anti_tank_guided_two = {
 	era = era_6
 	texture = "gfx/interface/icons/invention_icons/guided_missiles.dds"
 	category = military
+	can_research = no
 
 	unlocking_technologies = {	
 		ut_anti_tank
 	}
 
 	modifier = {
-		building_munition_plant_throughput_add = 0.2
-		unit_devastation_mult = 0.05		
     }
 	
 	ai_weight = {

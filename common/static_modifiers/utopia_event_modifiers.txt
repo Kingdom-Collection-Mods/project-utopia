@@ -297,6 +297,12 @@ ut_research_nuclear_power_mod = {
 	country_weekly_innovation_add = -10
 }
 
+ut_research_nuclear_weapons_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_add = -500
+	country_weekly_innovation_add = -10
+}
+
 ut_nuclear_power_site_mod = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_power_plant_throughput_add = 0.2
