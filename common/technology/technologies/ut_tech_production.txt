@@ -244,6 +244,7 @@ heavy_machinery_era_digital = {
 
 	modifier = {
 		state_building_offshore_wind_farm_max_level_add = 5
+		building_hydro_power_plant_throughput_add = 0.25
 	}
 	
 	ai_weight = {
@@ -287,6 +288,7 @@ heavy_machinery_industry = {
 		
 		building_offshore_wind_farm_throughput_add = 0.25
 		building_renewable_power_plant_throughput_add = 0.25
+		building_hydro_power_plant_throughput_add = 0.25
 		
 		building_paper_mill_throughput_add = 0.2
 	}
