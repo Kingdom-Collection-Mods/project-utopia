@@ -1842,8 +1842,8 @@ ut_law_forced_laborers = {
 
 	modifier = {
 		interest_group_ig_industrialists_pol_str_mult = 0.25
-		state_non_homeland_mortality_mult = 0.1
-		country_influence_mult = -0.25 #Balance for all the economic benefits coming with slavery PMs
+		#country_influence_mult = -0.25 #Balance for all the economic benefits coming with slavery PMs
+		country_infamy_decay_mult = -0.15
 	}
 
 	ai_will_do = {
