@@ -123,7 +123,11 @@
 
  ut_je_ut_research_nuclear_power: "Kernenergie"
  ut_je_ut_research_nuclear_power_reason: "Die Entdeckung der Kernspaltung öffnet die Tür zu einer neuen Ära der Energieproduktion. Was einst ein theoretisches Konzept war, wird Realität: kontrollierte nukleare Reaktionen, die immense Energiemengen freisetzen. Es geht nicht nur um die Energieerzeugung, sondern darum, das Atom selbst zu beherrschen.\nMit ausreichenden Investitionen können wir diese Revolution anführen - eine neue Energiequelle schaffen, die die Welt verändern wird."
- ut_je_ut_research_nuclear_power_goal: "Warten auf den Abschluss der #BOLD 4-Jahres#!-Forschungsphase (4 Jahre, wenn das Forschungsinstitut zu 100 % ausgelastet ist)"
+ ut_je_ut_research_nuclear_power_goal: "Schließt die Forschungsphase ab"
+ ut_research_nuclear_power_progress_bar: "Kernenergieforschung"
+ ut_research_nuclear_power_progress_bar_desc: "Forschungsfortschritt: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/48)"
+ ut_research_nuclear_power_institute_progress: "Hat ein Forschungsinstitut"
+ ut_research_nuclear_power_innovation_progress: "Innovation über 100"
  ut_je_ut_nuclear_power_research: "Kernenergieforschung"
  ut_je_ut_nuclear_power_research.success.d: "Unsere Wissenschaftler haben das Kernenergieforschungsprogramm erfolgreich abgeschlossen. Der Weg zur Nutzung der Kernenergie liegt nun offen vor uns."
  ut_je_ut_nuclear_power_research.success.f: "Jahre unermüdlicher Arbeit haben in diesem Moment gegipfelt. Die Energie des Atoms, einst nur theoretisch, gehört nun uns. Eine neue Ära leistungsstarker, effizienter Elektrizität wartet auf unser Land."

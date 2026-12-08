@@ -27,24 +27,7 @@ ut_je_ut_research_nuclear_power = {
 		always = yes
 	}
 
-	on_monthly_pulse = {
-		effect = {
-			every_scope_building = {
-				limit = {
-					is_building_type = building_ut_research_institute
-					NOT = {
-						building_has_goods_shortage = yes
-					}
-				}
-				ROOT = {
-					change_variable = {
-						name = ut_research_nuclear_power_var
-						add = prev.occupancy
-					}
-				}
-			}
-		}
-	}
+	scripted_progress_bar = ut_research_nuclear_power_progress_bar
 
 	outcome = {
 		header = je_standard_completion_header
@@ -52,7 +35,12 @@ ut_je_ut_research_nuclear_power = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			scope:journal_entry = { is_goal_complete = yes }
+			custom_tooltip = {
+				text = ut_je_ut_research_nuclear_power_goal
+				scope:journal_entry = {
+					"scripted_bar_progress(ut_research_nuclear_power_progress_bar)" >= 48
+				}
+			}
 			any_scope_state = {
 				any_scope_building = {
 					is_building_type = building_ut_research_institute
@@ -70,7 +58,7 @@ ut_je_ut_research_nuclear_power = {
 				save_scope_as = nuclear_power_site
 			}
 			remove_modifier = ut_research_nuclear_power_mod
-			remove_variable = ut_research_nuclear_power_var
+			remove_variable = ut_research_nuclear_power_institute_progress
 			trigger_event = { id = utopia_journal_prod.41 } # nuclear found
 
 		}
@@ -94,20 +82,9 @@ ut_je_ut_research_nuclear_power = {
 		}
 		effect = {
 			remove_modifier = ut_research_nuclear_power_mod
-			remove_variable = ut_research_nuclear_power_var
-
+			remove_variable = ut_research_nuclear_power_institute_progress
 		}
 	}
-
-	current_value = {
-		value = root.var:ut_research_nuclear_power_var
-	}
-
-	goal_add_value = {
-		value = 48
-	}
-
-	progressbar = yes
 
 	weight = 10
 

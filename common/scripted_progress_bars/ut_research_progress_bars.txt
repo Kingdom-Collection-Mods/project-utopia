@@ -1,0 +1,43 @@
+ut_research_nuclear_power_progress_bar = {
+	name = "ut_research_nuclear_power_progress_bar"
+	desc = "ut_research_nuclear_power_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				has_building = building_ut_research_institute
+				any_scope_building = {
+					is_building_type = building_ut_research_institute
+					is_under_construction = no
+					NOT = {
+						building_has_goods_shortage = yes
+					}
+				}
+			}
+			add = {
+				desc = "ut_research_nuclear_power_institute_progress"
+				value = 1
+			}
+		}
+		
+		progress_condition = {
+			limit = {
+				country_innovation > 100
+			}
+			add = {
+				desc = "ut_research_nuclear_power_innovation_progress"
+				value = country_innovation
+				subtract = 100
+				divide = 100
+				floor = yes
+				min = 0
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

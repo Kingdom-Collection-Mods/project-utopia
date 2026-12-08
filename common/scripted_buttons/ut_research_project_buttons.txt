@@ -8,7 +8,6 @@ ut_research_projects_nuclear_power_button = {
 
 	possible = {
 		NOT = { has_technology_researched = nuclear_power }
-		NOT = { has_variable = ut_research_nuclear_power_var }
 		NOT = { has_journal_entry = ut_je_ut_research_nuclear_power }
 		produced_bureaucracy > 500
 		has_variable = ut_research_institute_found_done
@@ -40,10 +39,6 @@ ut_research_projects_nuclear_power_button = {
 	}
 
 	effect = {
-		set_variable = {
-			name = ut_research_nuclear_power_var
-			value = 0
-		}
 		add_modifier = {
 			name = ut_research_nuclear_power_mod
 			months = 48
