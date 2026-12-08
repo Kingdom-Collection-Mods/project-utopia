@@ -17,3 +17,271 @@ ut_je_research_projects = {
 
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
+
+ut_je_ut_research_nuclear_power = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	group = je_group_technology
+
+	activation_description = {
+		always = yes
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			every_scope_building = {
+				limit = {
+					is_building_type = building_ut_research_institute
+					NOT = {
+						building_has_goods_shortage = yes
+					}
+				}
+				ROOT = {
+					change_variable = {
+						name = ut_research_nuclear_power_var
+						add = prev.occupancy
+					}
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			scope:journal_entry = { is_goal_complete = yes }
+			any_scope_state = {
+				any_scope_building = {
+					is_building_type = building_ut_research_institute
+				}
+			}
+
+		}
+		effect = {
+			random_scope_state = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_ut_research_institute
+					}
+				}
+				save_scope_as = nuclear_power_site
+			}
+			remove_modifier = ut_research_nuclear_power_mod
+			remove_variable = ut_research_nuclear_power_var
+			trigger_event = { id = utopia_journal_prod.41 } # nuclear found
+
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = {
+					any_scope_state = {
+						any_scope_building = {
+							is_building_type = building_ut_research_institute
+						}
+					}
+				}
+				has_technology_researched = nuclear_power
+			}
+
+		}
+		effect = {
+			remove_modifier = ut_research_nuclear_power_mod
+			remove_variable = ut_research_nuclear_power_var
+
+		}
+	}
+
+	current_value = {
+		value = root.var:ut_research_nuclear_power_var
+	}
+
+	goal_add_value = {
+		value = 48
+	}
+
+	progressbar = yes
+
+	weight = 10
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+ut_je_ut_research_nuclear_weapons = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	group = je_group_technology
+
+	activation_description = {
+		always = yes
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			every_scope_building = {
+				limit = {
+					is_building_type = building_ut_research_institute
+					NOT = {
+						building_has_goods_shortage = yes
+					}
+				}
+				ROOT = {
+					change_variable = {
+						name = ut_research_nuclear_weapons_var
+						add = prev.occupancy
+					}
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = ut_je_ut_research_nuclear_weapons.success.d
+		trigger = {
+			scope:journal_entry = { is_goal_complete = yes }
+			any_scope_building = {
+				is_building_type = building_ut_research_institute
+			}
+			NOT = { has_technology_researched = ut_anti_tank_guided_two }
+		}
+		effect = {
+			remove_modifier = ut_research_nuclear_weapons_mod
+			remove_variable = ut_research_nuclear_weapons_var
+			add_technology_researched = ut_anti_tank_guided_two
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = {
+					any_scope_building = {
+						is_building_type = building_ut_research_institute
+					}
+				}
+				has_technology_researched = ut_anti_tank_guided_two
+			}
+		}
+		effect = {
+			remove_modifier = ut_research_nuclear_weapons_mod
+			remove_variable = ut_research_nuclear_weapons_var
+		}
+	}
+
+	current_value = {
+		value = root.var:ut_research_nuclear_weapons_var
+	}
+
+	goal_add_value = {
+		value = 48
+	}
+
+	progressbar = yes
+
+	weight = 10
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+#deprecated remove double _research
+ut_je_ut_research_high_tech_computers_research = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	group = je_group_technology
+
+	activation_description = {
+		always = yes
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			every_scope_building = {
+				limit = {
+					is_building_type = building_ut_research_institute
+					NOT = {
+						building_has_goods_shortage = yes
+					}
+				}
+				ROOT = {
+					change_variable = {
+						name = ut_research_high_tech_computers_var
+						add = prev.occupancy
+					}
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			scope:journal_entry = { is_goal_complete = yes }
+			any_scope_state = {
+				is_split_state = no
+				is_incorporated = yes
+				any_scope_building = {
+					is_building_type = building_computer_factory
+					level >= 10
+				}
+			}
+
+		}
+		effect = {
+			remove_modifier = ut_research_high_tech_computers_research_mod
+			trigger_event = { id = utopia_journal_prod.42 } # site found
+
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			NOT = {
+				any_scope_state = {
+					is_split_state = no
+					is_incorporated = yes
+					any_scope_building = {
+						is_building_type = building_computer_factory
+						level >= 10
+					}
+				}
+			}
+
+		}
+		effect = {
+			remove_modifier = ut_research_high_tech_computers_research_mod
+			remove_variable = ut_research_high_tech_computers_var
+
+		}
+	}
+
+	current_value = {
+		value = root.var:ut_research_high_tech_computers_var
+	}
+
+	goal_add_value = {
+		value = 48
+	}
+
+	progressbar = yes
+
+	weight = 10
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
