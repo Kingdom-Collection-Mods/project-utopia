@@ -450,6 +450,27 @@ event_new_dawn_fascist.4 = {
 	}
 }
 
+event_new_dawn_fascist.161 = {
+	type = country_event
+	placement = ROOT
+	duration = 3
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = event_new_dawn_fascist.161.t
+	desc = event_new_dawn_fascist.161.d
+	flavor = event_new_dawn_fascist.161.f
+
+	option = {
+		name = event_new_dawn_fascist.161.a
+		default_option = yes
+	}
+}
+
 # event_new_dawn_fascist.39 = {
 # 	type = country_event
 

@@ -248,6 +248,10 @@
  event_new_dawn_fascist.4.t: "Machinery of Persecution"
  event_new_dawn_fascist.4.d: "In [SCOPE.sState('ut_fascist_forced_labor_state').GetName], authorities have intensified their campaign against [SCOPE.sCulture('ut_fascist_scape_goat_target_culture').GetName]. The operation has taken a deadly toll."
  event_new_dawn_fascist.4.a: "From hatred to horror"
+ event_new_dawn_fascist.161.t: "End of Fascist Regime"
+ event_new_dawn_fascist.161.d: "The fascist project has failed. Its promises of national rebirth have ended in exhaustion and defeat, leaving the country to reckon with the damage it has done."
+ event_new_dawn_fascist.161.f: "The end of one regime does not mean fascism is gone. It can survive in the hierarchies and class interests that prosper under it, waiting for a crisis to return under a respectable new name, so forces invested in preserving social hierarchy may support fascist movements again."
+ event_new_dawn_fascist.161.a: "The Day the Nazi Died"
 
  concept_ut_catalyzed_war: "Gathering Storm"
  concept_ut_catalyzed_war_desc: "A Fascist country can start a Catalyzed War by targeting a country with [GetDiplomaticActionType('ut_initiate_catalyzed_war').GetName]. This leads to a global [Concept('concept_journal','Situation')] where countries with a [concept_ut_new_dawn] ideology can choose to support the target or backer. Democratic and Communist countries are likely to support the backer, while Fascist and Authoritarian countries may choose to support the initiator. Minor nations will likely declare neutrality."
