@@ -1625,6 +1625,7 @@ je_ut_new_dawn_fascist = {
 			}
 		}
 		effect = {
+			remove_variable = ut_initiate_catalyzed_war_ai_proposed
 			remove_modifier = je_ut_new_dawn_fascist_focus
 			remove_modifier = ut_new_dawn_core_fascist_mod
 			remove_variable = ut_new_dawn_bar_freeze

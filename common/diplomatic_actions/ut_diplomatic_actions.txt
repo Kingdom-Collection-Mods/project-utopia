@@ -837,10 +837,25 @@ ut_initiate_catalyzed_war = {
 		}
 
 		will_propose = {
-			country_rank >= rank_value:major_power
-			scope:target_country = {
-				any_scope_state = {
-					is_homeland_of_country_cultures = root
+			NOT = { has_variable = ut_initiate_catalyzed_war_ai_proposed }
+			OR = {
+				AND = {		
+					country_rank >= rank_value:major_power
+					scope:target_country = {
+						any_scope_state = {
+							is_homeland_of_country_cultures = root
+						}
+					}
+				}
+				AND = {		
+					country_rank >= rank_value:great_power
+					scope:target_country = {
+						country_rank < rank_value:great_power
+						is_adjacent_to_country = root
+						any_scope_state = {
+							has_claim_by = root
+						}
+					}
 				}
 			}
 		}
