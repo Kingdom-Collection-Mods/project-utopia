@@ -1,4 +1,4 @@
-﻿namespace = utopia_mod
+namespace = utopia_mod
 
 utopia_mod.1 = {
 	type = country_event
@@ -400,12 +400,12 @@ utopia_mod.5 = {
 		kill_population_percent_in_state = {
 			percent = 0.01
 		}
-		add_devastation = 30
+		add_devastation = 70
 		every_neighbouring_state = {
 			kill_population_percent_in_state = {
 				percent = 0.001
 			}
-			add_devastation = 10
+			add_devastation = 30
 		}
 	}
 
