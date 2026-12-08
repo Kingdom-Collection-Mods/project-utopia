@@ -451,15 +451,14 @@ ut_new_dawn_start_propaganda_campaign = {
 	
 	potential = {
 		scope:target_country = {
-			
-			ut_is_country_on_same_continent_as_root = yes
 			is_subject = no
-			NOT = { has_journal_entry = ut_je_propaganda_target }
-			NOT = { has_modifier = ut_propaganda_communist_mod }
-			NOT = { has_modifier = ut_propaganda_fascist_mod }
-			NOT = { has_modifier = ut_propaganda_democratic_mod }
-			NOT = { has_modifier = ut_propaganda_autocratic_mod }
-			NOT = { has_modifier = ut_propaganda_campaign_successfully_defended_mod }
+			NOT = {
+				AND = {
+					has_law_or_variant = law_type:law_outlawed_dissent
+					has_law_or_variant = law_type:law_protectionism_union
+					has_law_or_variant = law_type:law_secret_police
+				}
+			}
 			hidden_trigger = {
 				NOT = { has_variable = je_ut_new_dawn_done }
 			}
@@ -498,6 +497,13 @@ ut_new_dawn_start_propaganda_campaign = {
 		scope:target_country = {
 			country_rank <= root.country_rank
 			ut_new_dawn_has_core_trigger = yes
+			
+			NOT = { has_journal_entry = ut_je_propaganda_target }
+			NOT = { has_modifier = ut_propaganda_communist_mod }
+			NOT = { has_modifier = ut_propaganda_fascist_mod }
+			NOT = { has_modifier = ut_propaganda_democratic_mod }
+			NOT = { has_modifier = ut_propaganda_autocratic_mod }
+			NOT = { has_modifier = ut_propaganda_campaign_successfully_defended_mod }
 		}
 	}
 	
