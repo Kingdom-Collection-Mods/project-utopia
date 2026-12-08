@@ -565,9 +565,15 @@ je_ut_new_dawn_expansionism = {
 				has_modifier = je_ut_new_dawn_unite_heritage_mod
 			}
 		}
-		custom_tooltip = {
-			text = je_ut_new_dawn_expansionism_goal_tt
-			var:je_ut_new_dawn_expansionism_goal <= root.num_states
+		#deprecated remove trigger if, keep condition
+		trigger_if = {
+			limit = {
+				has_variable = ut_utopia_enabled_on_game_started_patch_13_var
+			}
+			custom_tooltip = {
+				text = je_ut_new_dawn_expansionism_goal_tt
+				var:je_ut_new_dawn_expansionism_goal <= root.num_states
+			}
 		}
 		has_law_or_variant = law_type:law_slave_trade		
 		any_state = {
