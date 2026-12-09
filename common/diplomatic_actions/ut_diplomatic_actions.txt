@@ -640,6 +640,10 @@ ut_initiate_catalyzed_war = {
 		NOT = { has_treaty_alliance_with = { TARGET = scope:target_country } }
 		NOT = { has_treaty_defensive_pact_with = { TARGET = scope:target_country } }
 		NOT = { has_treaty_guarantee_independence_with = { TARGET = scope:target_country } }
+		custom_tooltip = {
+			text = DIPLO_ACTION_RELATIONS_CORDIAL_OR_GREATER_NOT
+			scope:target_country.relations:root < relations_threshold:cordial
+		}
 		scope:target_country = {
 			NOT = { has_modifier = ut_new_dawn_core_fascist_mod }
 			NOT = { is_subject_of = root }
@@ -860,8 +864,27 @@ ut_initiate_catalyzed_war = {
 					scope:target_country = {
 						country_rank < rank_value:great_power
 						is_adjacent_to_country = root
-						any_scope_state = {
-							has_claim_by = root
+						OR = {
+							any_scope_state = {
+								has_claim_by = root
+							}
+							ROOT = {
+								has_modifier = je_ut_new_dawn_fascist_big_bourgeoisie_in_power_mod
+								OR = {
+									has_attitude = {
+										who = scope:target_country
+										attitude = antagonistic
+									}
+									has_attitude = {
+										who = scope:target_country
+										attitude = belligerent
+									}
+									has_attitude = {
+										who = scope:target_country
+										attitude = domineering
+									}
+								}
+							}
 						}
 					}
 				}
