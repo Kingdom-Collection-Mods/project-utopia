@@ -9,6 +9,11 @@ event_new_dawn_fascist.1 = {
 		video = "unspecific_politicians_arguing"
 	}
 
+	trigger = {
+		has_modifier = je_ut_new_dawn_fascist_conformity_mod
+		has_modifier = je_ut_new_dawn_fascist_big_bourgeoisie_in_power_mod
+	}
+
 	fire_only_once = yes
 	duration = 3
 	placement = ROOT
