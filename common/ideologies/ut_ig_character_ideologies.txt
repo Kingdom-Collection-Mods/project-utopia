@@ -649,6 +649,14 @@ ut_ideology_national_socialist_leader = {
 		law_no_migration_controls = strongly_disapprove
 	}
 
+	lawgroup_slavery = {
+		law_slavery_banned = disapprove
+		law_debt_slavery = neutral
+		law_slave_trade = strongly_approve
+		law_colonial_slavery = neutral
+		law_legacy_slavery = neutral
+	}
+
 
 	country_trigger = {
 		has_technology_researched = national_socialism
