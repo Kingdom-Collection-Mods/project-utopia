@@ -900,21 +900,21 @@
 
 # Subject types
  subject_type_ut_collaborationist_government: "@protectorate! $subject_type_ut_collaborationist_government_no_icon$"
- subject_type_ut_collaborationist_government_no_icon: "Collaborationist Government"
+ subject_type_ut_collaborationist_government_no_icon: "Collaboration Government"
  subject_type_ut_commissariat: "@puppet! $subject_type_ut_commissariat_no_icon$"
  subject_type_ut_commissariat_no_icon: "Commissariat"
 
  concept_ut_collaborationist_government: "$ut_collaborationist_government$"
  concept_ut_collaborationist_government_desc: "[Concept('concept_ut_nd_fascist_core', 'Fascist')] may turn any [concept_country] into their $concept_ut_collaborationist_government$ ([concept_subject]). A $concept_ut_collaborationist_government$ is a [concept_subject_type] that cannot start their own [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] and can be swayed to join their [Concept('concept_overlord','$concept_overlord_possessive|q$')] [Concept('concept_war','$concept_wars|q$')], and must also pay #v 20%#! of their [concept_treasury] income to their $concept_overlord$ each week. An $concept_overlord$ may force them to become a [concept_ut_commissariat] if is not a [concept_great_power]."
 
- ut_collaborationist_government: "Collaborationist Government"
+ ut_collaborationist_government: "Collaboration Government"
  ut_collaborationist_government_action_name: "$ut_collaborationist_government$"
- ut_collaborationist_government_action_propose_name: "Establish Collaborationist Government"
+ ut_collaborationist_government_action_propose_name: "Establish Collaboration Government"
  ut_collaborationist_government_action_break_name: "Grant Independence"
  ut_collaborationist_government_action_ask_to_break_name: "Demand Independence"
  ut_collaborationist_government_desc: "Establishes a [GetSubjectType('subject_type_ut_collaborationist_government').GetName] as a [concept_subject]."
  ut_collaborationist_government_pact_desc: "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is a [GetSubjectType('subject_type_ut_collaborationist_government').GetName] under [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]."
- ut_collaborationist_government_action_notification_name: "Collaborationist Government Established"
+ ut_collaborationist_government_action_notification_name: "Collaboration Government Established"
  ut_collaborationist_government_action_notification_desc: "[INITIATOR_COUNTRY.GetName] has established a [GetSubjectType('subject_type_ut_collaborationist_government').GetName] in [TARGET_COUNTRY.GetName]."
  ut_collaborationist_government_action_notification_break_name: "Independence granted"
  ut_collaborationist_government_action_notification_break_desc: "[INITIATOR_COUNTRY.GetName] has ended our status as a [GetSubjectType('subject_type_ut_collaborationist_government').GetName]. We are independent once again."
@@ -956,9 +956,9 @@
  ut_commissariat_trigger_desc_third: "[TARGET_COUNTRY.GetName] is a [GetSubjectType('subject_type_ut_commissariat').GetName] of [COUNTRY.GetName]"
  ut_commissariat_trigger_false_desc_third: "[TARGET_COUNTRY.GetName] is #b not#! a [GetSubjectType('subject_type_ut_commissariat').GetName] of [COUNTRY.GetName]"
 
- war_goal_ut_make_collaborationist_government_type_name: "Establish Collaborationist Government"
+ war_goal_ut_make_collaborationist_government_type_name: "Establish Collaboration Government"
  war_goal_ut_make_collaborationist_government_type_desc: "Force another [concept_country] to become a [GetSubjectType('subject_type_ut_collaborationist_government').GetName]."
- war_goal_ut_make_collaborationist_government: "[WAR_GOAL_DRAFT.GetTarget.GetName] Collaborationist Government"
+ war_goal_ut_make_collaborationist_government: "[WAR_GOAL_DRAFT.GetTarget.GetName] Collaboration Government"
  war_goal_ut_make_collaborationist_government_desc: "[WAR_GOAL_DRAFT.GetHolder.GetName] forces [WAR_GOAL_DRAFT.GetTarget.GetName] to become a [GetSubjectType('subject_type_ut_collaborationist_government').GetName]."
  war_goal_ut_make_collaborationist_government_sway_desc: "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join your side by forcing [WAR_GOAL_DRAFT.GetTarget.GetName] to become your [GetSubjectType('subject_type_ut_collaborationist_government').GetName]."
  war_goal_ut_make_commissariat_type_name: "Establish Commissariat"
