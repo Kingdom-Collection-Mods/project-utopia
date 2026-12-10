@@ -846,7 +846,7 @@ ut_unite_homeland_target_trigger = {
 			is_subject_type = subject_type_puppet
 		}
 	}
-	country_rank <= rank_value:minor_power
+	country_rank < rank_value:minor_power
 	is_at_war = no
 	is_diplomatic_play_initiator = no
 	is_diplomatic_play_target = no
