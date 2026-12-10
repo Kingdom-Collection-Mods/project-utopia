@@ -491,7 +491,7 @@ je_ut_new_dawn_unite_heritage = {
 	desc = "je_ut_new_dawn_unite_heritage_desc"
 
 	visible = {
-		always = yes
+		NOT = { has_modifier = je_ut_new_dawn_unite_heritage_mod }
 	}
 
 	possible = {
@@ -539,13 +539,71 @@ je_ut_new_dawn_unite_heritage = {
 	}
 }
 
+je_ut_new_dawn_unite_heritage_ability_add = {
+	name = "je_ut_new_dawn_unite_heritage_ability_add"
+	desc = "je_ut_new_dawn_unite_heritage_ability_add_desc"
+
+	visible = {
+		has_modifier = je_ut_new_dawn_unite_heritage_mod
+		NOT = {
+			has_modifier = je_ut_new_dawn_unite_heritage_ability_mod
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = ut_has_new_dawn_pressure_not_75
+			NOT = {
+				ut_has_new_dawn_pressure_points = {
+					VALUE = 75
+				}
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = ut_add_new_dawn_pressure_add_2
+			ut_add_new_dawn_pressure_points = {
+				VALUE = 2
+			}
+		}
+		add_modifier = je_ut_new_dawn_unite_heritage_ability_mod
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+je_ut_new_dawn_unite_heritage_ability_remove = {
+	name = "je_ut_new_dawn_unite_heritage_ability_remove"
+	desc = "je_ut_new_dawn_unite_heritage_ability_remove_desc"
+
+	visible = {
+		has_modifier = je_ut_new_dawn_unite_heritage_ability_mod
+	}
+
+	possible = {
+		has_modifier = je_ut_new_dawn_unite_heritage_ability_mod
+	}
+
+	effect = {
+		remove_modifier = je_ut_new_dawn_unite_heritage_ability_mod
+	}
+
+	ai_chance = {
+		value = 1
+	}
+}
+
 
 je_ut_new_dawn_expansionism = {
 	name = "je_ut_new_dawn_expansionism"
 	desc = "je_ut_new_dawn_expansionism_desc"
 
 	visible = {
-		always = yes
+		NOT = { has_modifier = je_ut_new_dawn_expansionism_mod }
 	}
 
 	possible = {
