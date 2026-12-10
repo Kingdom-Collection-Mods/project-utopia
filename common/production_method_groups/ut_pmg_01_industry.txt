@@ -226,7 +226,9 @@ INJECT:pmg_automation_building_automotive_industry = {
 }
 
 INJECT:pmg_telephones_category = {
-	production_methods = {		pm_ut_telephones
+	production_methods = {	
+		pm_ut_telephones
+		pm_ut_telephones_2
 	}
 }
 
