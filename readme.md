@@ -9,7 +9,7 @@ Contributions to Project Utopia are welcome. Before submitting a pull request, p
 
 Exercise extreme caution when building upon Project Utopia in its current state. **Breaking API changes are guaranteed to occur in 2027**, with major renaming and restructuring planned. Any work based on the current API should expect significant compatibility issues.
 
-This notice will be updated once the planned changes have been completed. Starting with version 1.0, the Project Utopia API will be considered stable. Any potential 2.0 would if it ever be have some level of professional migration plan.
+This notice will be updated once the planned changes have been completed. Starting with version 1.0, the Project Utopia API will be considered stable. Any potential 2.0 would, if it ever be, have some level of professional migration plan.
 
 ## License
 
