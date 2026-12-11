@@ -25,10 +25,10 @@ ut_military_infantry_generic_motorized_diorama_entity = {
 	}
 }
 
-ut_military_infantry_advanced_marines_generic_diorama_entity = {
+ut_military_marines_generic_advanced_diorama_entity = {
 	entity = "trl3d_lvtp7_entity"
 
-	group = "infantry"
+	group = "ut_infantry_tank"
 
 	trigger = {
 		scope:combat_unit_type = unit_type:combat_unit_type_advanced_marines
