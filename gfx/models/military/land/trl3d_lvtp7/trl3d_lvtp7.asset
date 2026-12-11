@@ -51,7 +51,8 @@
 entity = {
     name = "trl3d_lvtp7_entity"
     pdxmesh = "trl3d_lvtp7_mesh"
-
+    scale = 0.7
+    
     # Vehicle firing states use custom recoil clips and native visual effects.
     get_state_from_parent = yes
     default_state = "idle"
