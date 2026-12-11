@@ -152,7 +152,6 @@ je_ai_not_ai = {
 
 	immediate = {
 		remove_modifier = ai_great_power_buff_spread
-		set_variable = ut_is_player
 	}
 
 	timeout = 1
