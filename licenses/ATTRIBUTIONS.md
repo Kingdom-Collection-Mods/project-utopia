@@ -1,5 +1,10 @@
 # Project Utopia - Asset Attributions and License Notices
 
+# Assets
+The following assets have been ported by Gorbachof to Victoria 3.
+Source: https://github.com/JGorbachof/JGorbachof.github.io/blob/main/credits/tech-res-3d/ASSET_CREDITS.md
+Mod: https://steamcommunity.com/sharedfiles/filedetails/?id=3845005191
+
 ## BM-21 Grad
 Asset folder: gfx\models\military\land\bm21_grad
 Author: LM3D
@@ -58,13 +63,13 @@ Source: https://sketchfab.com/3d-models/type-59-76f896deb6bf4dfda68d6a0c56a26133
 License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 Adapted for Victoria 3 by Gorbachof: https://github.com/JGorbachof/JGorbachof.github.io
 
-## James Electricity Assets
+# James Electricity Assets
 File Prefix: james_
 Author: 1230james (https://steamcommunity.com/id/1230james)
 Source: https://steamcommunity.com/sharedfiles/filedetails/?id=3105695948
 License: General permission granted to community
 
-## Sound Tracks
+# Sound Tracks
 - Steampunk Victorian Orchestra - Luis Humanoide - [Pixabay Content License](https://pixabay.com/service/license-summary/)
 - Tree of Life - Inspiring Violin - Good B Music - [Pixabay Content License](https://pixabay.com/service/license-summary/)
 - Violin in Pain / Sad Violin - Restum Anoush - [Pixabay Content License](https://pixabay.com/service/license-summary/)
