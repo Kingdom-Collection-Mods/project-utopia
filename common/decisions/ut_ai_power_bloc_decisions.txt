@@ -116,7 +116,9 @@
 				}
 				if = {
 					limit = {
-						has_modifier = ut_new_dawn_core_democratic_mod
+						power_bloc_leader = {
+ 							has_modifier = ut_new_dawn_core_democratic_mod
+ 						}
 					}
 					add_principle = principle_vassalization_3
 				}
