@@ -2,19 +2,21 @@
 
 ## BM-21 Grad
 Asset folder: gfx\models\military\land\bm21_grad
+Author: LM3D
 Source: https://sketchfab.com/3d-models/bm-21-grad-low-poly-0a358a81e71140d7b0446c2fb25291cc
 License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Adapted for Victoria 3 by Gorbachof: https://github.com/JGorbachof/JGorbachof.github.io
 
 ## M24 Chaffee
 Asset folder: gfx\models\military\land\trl3d_chaffee
+Author: buffinbag
 Source: https://sketchfab.com/3d-models/m24-chaffee-4f5e64590a514da2a6736fcac5c954e9
 License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Adapted for Victoria 3 by Gorbachof: https://github.com/JGorbachof/JGorbachof.github.io
 
 ## LVT-4
 Asset folder: gfx\models\military\land\trl3d_lvt4
-Uploader: Deduska_1947
+Author: Deduska_1947
 Source: https://sketchfab.com/3d-models/lvts-call-of-duty-world-at-war-hd-65d519e9637d4ae3bf19805f2ae5b287
 Source listing license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Original game asset rights not independently verified; source title refers to Call of Duty: World at War.
@@ -23,7 +25,7 @@ Adapted for Victoria 3 by Gorbachof: https://github.com/JGorbachof/JGorbachof.gi
 
 ## M109 Paladin Artillery
 Asset folder: gfx\models\military\land\trl3d_m109
-Author: Muhamad Mirza Arrafi (https://sketchfab.com/nazidefenseforceofficial)
+Author: Muhamad Mirza Arrafi
 Source: https://sketchfab.com/3d-models/m109-paladin-artillery-3de0572475d54f7b9da18d6ed26b4a10
 License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Adapted for Victoria 3 by Gorbachof: https://github.com/JGorbachof/JGorbachof.github.io
