@@ -1,0 +1,166 @@
+﻿ut_research_nuclear_power_progress_bar = {
+	name = "ut_research_nuclear_power_progress_bar"
+	desc = "ut_research_nuclear_power_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				has_building = building_ut_research_institute
+				any_scope_building = {
+					is_building_type = building_ut_research_institute
+					is_under_construction = no
+					NOT = {
+						building_has_goods_shortage = yes
+					}
+				}
+			}
+			add = {
+				desc = "ut_research_nuclear_power_institute_progress"
+				value = 1
+			}
+		}
+		
+		progress_condition = {
+			limit = {
+				country_innovation > 100
+			}
+			add = {
+				desc = "ut_research_nuclear_power_innovation_progress"
+				value = country_innovation
+				subtract = 100
+				divide = 100
+				floor = yes
+				min = 0
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+ut_research_nuclear_weapons_progress_bar = {
+	name = "ut_research_nuclear_weapons_progress_bar"
+	desc = "ut_research_nuclear_weapons_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				has_building = building_ut_nuclear_power_plant
+			}
+			add = {
+				desc = "ut_research_nuclear_weapons_plant_progress"
+				value = 0
+				every_scope_state = {
+					limit = {
+						has_building = building_ut_nuclear_power_plant
+					}
+					add = 1
+				}
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_building = building_ut_nuclear_power_plant_construction_site
+			}
+			add = {
+				desc = "ut_research_nuclear_weapons_plant_progress"
+				value = 0
+				every_scope_state = {
+					limit = {
+						has_building = building_ut_nuclear_power_plant_construction_site
+					}
+					add = 0.5
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				has_technology_researched = ut_armored_infantry
+			}
+			add = {
+				desc = "ut_research_nuclear_weapons_ai_progress"
+				value = 1
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+ut_research_high_tech_computers_progress_bar = {
+	name = "ut_research_high_tech_computers_progress_bar"
+	desc = "ut_research_high_tech_computers_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		if = {
+			limit = {
+				is_ai = yes
+			}
+			add = {
+				desc = "ut_research_high_tech_computers_ai_progress"
+				value = 1
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_computer_factory
+						level >= 10
+					}
+				}
+			}
+			add = {
+				desc = "ut_research_high_tech_computers_factory_progress"
+				value = 0
+				every_scope_state = {
+					limit = {
+						any_scope_building = {
+							is_building_type = building_computer_factory
+							level >= 10
+						}
+					}
+					add = 1
+				}
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_computer_factory
+						level > 30
+					}
+				}
+			}
+			add = {
+				desc = "ut_research_high_tech_computers_large_factory_progress"
+				value = 0
+				every_scope_state = {
+					limit = {
+						any_scope_building = {
+							is_building_type = building_computer_factory
+							level > 30
+						}
+					}
+					add = 1
+				}
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 500
+}

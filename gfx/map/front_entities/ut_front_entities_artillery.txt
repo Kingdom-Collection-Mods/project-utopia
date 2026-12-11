@@ -2,21 +2,18 @@
 #####					ARTILLERY UNITS						#####
 #################################################################
 
-REPLACE:military_tank_heavy_generic_diorama_entity = {
-	entity = "military_tank_heavy_generic_entity"
+ut_military_artillery_motorized_generic_diorama_entity = {
+	entity = "trl3d_m109_entity"
 
 	group = "artillery"
-	
+
 	trigger = {
-		OR = {
-			scope:combat_unit_type = unit_type:combat_unit_type_heavy_tank
-			scope:combat_unit_type = unit_type:combat_unit_type_motorized_artillery
-		}
+		scope:combat_unit_type = unit_type:combat_unit_type_motorized_artillery
 	}
 }
 
-combat_unit_type_rocket_generic_artillery = {
-	entity = "military_artillery_siege_generic_entity"
+ut_military_artillery_rocket_generic_diorama_entity = {
+	entity = "bm21_grad_entity"
 
 	group = "artillery"
 

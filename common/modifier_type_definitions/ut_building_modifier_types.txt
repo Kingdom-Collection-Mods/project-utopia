@@ -398,6 +398,22 @@ goods_input_high_voltage_electricity_add={
 	}
 }
 
+goods_output_tradable_electricity_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+goods_input_tradable_electricity_add={
+	decimals=1
+	color=bad
+	game_data={
+		ai_value=0
+	}
+}
+
 building_commercial_factory_throughput_add={
 	decimals=0
 	color=good
@@ -435,6 +451,15 @@ building_renewable_power_plant_throughput_add={
 }
 
 building_offshore_wind_farm_throughput_add={
+	decimals=0
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+building_hydro_power_plant_throughput_add={
 	decimals=0
 	color=good
 	percent=yes
@@ -668,6 +693,15 @@ unit_combat_unit_type_motorized_artillery_offense_add={
 # 	}
 # }
 
+country_ut_catalyzed_war_can_be_target_bool = {
+	script_only = yes
+	boolean = yes
+	color = neutral
+	game_data = {
+		ai_value = 0
+	}
+}
+
 #phase 1
 country_new_dawn_focus_selected_progress={
 	script_only = yes
@@ -685,6 +719,25 @@ country_new_dawn_progress_points_progress={
 	color=good
 	game_data={
 		ai_value=0
+	}
+}
+
+#phase 2
+country_new_dawn_pressure_progress={
+	script_only = yes
+	decimals=1
+	color=bad
+	game_data={
+		ai_value=0
+	}
+}
+
+country_new_dawn_propaganda_campaign_target_reduced_effect_bool = {
+	script_only = yes
+	boolean = yes
+	color = good
+	game_data = {
+		ai_value = 0
 	}
 }
 

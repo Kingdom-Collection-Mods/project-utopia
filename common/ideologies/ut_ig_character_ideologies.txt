@@ -649,6 +649,14 @@ ut_ideology_national_socialist_leader = {
 		law_no_migration_controls = strongly_disapprove
 	}
 
+	lawgroup_slavery = {
+		law_slavery_banned = disapprove
+		law_debt_slavery = neutral
+		law_slave_trade = strongly_approve
+		law_colonial_slavery = neutral
+		law_legacy_slavery = neutral
+	}
+
 
 	country_trigger = {
 		has_technology_researched = national_socialism
@@ -2214,11 +2222,13 @@ ut_ideology_conservative_leader = {
 		# More likely if issues are relevant
 		if = {
 			limit = {
-				NOT = { has_law_or_variant = law_type:law_affirmative_equality }
-				NOT = { has_law_or_variant = law_type:law_environment_protection_institute_three }
-				NOT = { has_law_or_variant = law_type:law_lgbt_rights_3 }
-				NOT = { has_law_or_variant = law_type:law_multicultural_globalism }
-				NOT = { has_law_or_variant = law_type:law_right_to_associate }
+				owner ?= {
+					NOT = { has_law_or_variant = law_type:law_affirmative_equality }
+					NOT = { has_law_or_variant = law_type:law_environment_protection_institute_three }
+					NOT = { has_law_or_variant = law_type:law_lgbt_rights_3 }
+					NOT = { has_law_or_variant = law_type:law_multicultural_globalism }
+					NOT = { has_law_or_variant = law_type:law_right_to_associate }
+				}
 			}
 			add = {
 				value = 50
@@ -2249,11 +2259,13 @@ ut_ideology_conservative_leader = {
 		# More likely if issues are relevant
 		if = {
 			limit = {
-				NOT = { has_law_or_variant = law_type:law_affirmative_equality }
-				NOT = { has_law_or_variant = law_type:law_environment_protection_institute_three }
-				NOT = { has_law_or_variant = law_type:law_lgbt_rights_3 }
-				NOT = { has_law_or_variant = law_type:law_multicultural_globalism }
-				NOT = { has_law_or_variant = law_type:law_right_to_associate }
+				owner ?= {
+					NOT = { has_law_or_variant = law_type:law_affirmative_equality }
+					NOT = { has_law_or_variant = law_type:law_environment_protection_institute_three }
+					NOT = { has_law_or_variant = law_type:law_lgbt_rights_3 }
+					NOT = { has_law_or_variant = law_type:law_multicultural_globalism }
+					NOT = { has_law_or_variant = law_type:law_right_to_associate }
+				}
 			}
 			add = 50
 		}

@@ -1,12 +1,13 @@
 ﻿ut_tech_preview_cheat_research = {
 	is_shown = {
 		is_player = yes
-		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_game_rule = ut_tech_preview_cheats_disabled }
+		NOT = { has_global_variable = ut_tech_preview_cheat_research_disabled }
 	}
 
 	possible = {
 		is_player = yes
-		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_global_variable = ut_tech_preview_cheat_research_disabled }
 		NOT = { has_modifier = ut_tech_preview_cheat_research_modifier }
 	}
 	
@@ -25,12 +26,13 @@
 ut_tech_preview_cheat_new_dawn = {
 	is_shown = {
 		is_player = yes
-		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_game_rule = ut_tech_preview_cheats_disabled }
+		NOT = { has_global_variable = ut_tech_preview_cheat_new_dawn_disabled }
 	}
 
 	possible = {
 		is_player = yes
-		NOT = { has_global_variable = ut_tech_preview_cheat_disable }
+		NOT = { has_global_variable = ut_tech_preview_cheat_new_dawn_disabled }
 	}
 	
 	when_taken = {
@@ -59,13 +61,8 @@ ut_tech_preview_cheat_new_dawn = {
 ut_tech_preview_cheat_mining = {
 	is_shown = {
 		is_player = yes
-		NOT = { has_global_variable = ut_utopia_enabled_on_game_started_var }
-		OR = {
-			NOT = { has_global_variable = ut_tech_preview_mining_cheat_enabled }
-			NOT = { has_global_variable = ut_utopia_mining_enabled_post_game_start_var }
-		}
-		NOT = { has_building = building_bauxite_mine }
-		NOT = { has_building = building_rare_earths_mine }
+		NOT = { has_game_rule = ut_tech_preview_cheats_disabled }
+		NOT = { has_global_variable = ut_tech_preview_cheat_mining_disabled }
 	}
 
 	possible = {
@@ -79,6 +76,68 @@ ut_tech_preview_cheat_mining = {
 			popup = yes
 		}
 		set_variable = ut_tech_preview_cheat_mining_selecting
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+ut_apply_patch_13_post_game_start = {
+	is_shown = {
+		is_player = yes
+		has_global_variable = ut_utopia_enabled_on_game_started_patch_12_var
+		NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var }
+		NOT = { has_global_variable = ut_utopia_enabled_post_game_started_patch_13_var }
+	}
+
+	possible = {
+		is_player = yes
+		NOT = { has_global_variable = ut_utopia_enabled_post_game_started_patch_13_var }
+	}
+
+	when_taken = {
+		trigger_event = {
+			id = utopia_mod.9
+			popup = yes
+		}
+		ut_apply_patch_13_post_game_start_effect = yes
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+ut_apply_project_utopia_post_game_start = {
+	is_shown = {
+		is_player = yes
+		NOT = { has_global_variable = ut_utopia_enabled_on_game_started_var }
+		NOT = { has_global_variable = ut_utopia_enabled_post_game_started_var }
+	}
+
+	possible = {
+		is_player = yes
+	}
+
+	when_taken = {
+		if = {
+			limit = {
+				#deprecate condition, only for patch 12 after game start not to duplicate mining resource spawn
+				NOT = { has_global_variable = ut_utopia_mining_enabled_post_game_start_var }
+			}
+			ut_utopia_spawn_bauxite_effect = yes
+			ut_utopia_spawn_rare_earths_effect = yes
+		}
+        # in ut_apply_patch_13_post_game_start_effect
+		# ut_utopia_spawn_renewable_resources_effect = yes
+		# ut_utopia_spawn_hydro_resources_effect = yes
+		ut_apply_patch_13_post_game_start_effect = yes
+		set_global_variable = ut_utopia_enabled_post_game_started_var
+		trigger_event = {
+			id = utopia_mod.10
+			popup = yes
+		}
 	}
 
 	ai_chance = {
@@ -162,94 +221,6 @@ ut_research_institute_found = {
 }
 
 
-ut_research_nuclear_power = {
-	is_shown = {
-		has_technology_researched = nuclear_power_research
-		NOT = { has_technology_researched = nuclear_power }
-		NOT = {
-			has_variable = ut_research_nuclear_power_var
-		}
-	}
-
-	possible = {
-		produced_bureaucracy > 500
-		has_variable = ut_research_institute_found_done
-		has_technology_researched = nuclear_power_research
-		any_scope_state = {
-			is_incorporated = yes
-			is_split_state = no
-			OR = {
-				any_scope_building = {
-					is_building_type = building_power_plant
-					level >= 25
-				}
-				AND = {
-					any_scope_building = {
-						is_building_type = building_power_plant
-						level >= 10
-					}
-					has_building = building_ut_research_institute
-				}
-			}
-		}
-		OR = {
-			has_global_highest_innovation = yes
-			any_scope_building = {
-				is_building_type = building_rare_earths_mine
-				level >= 1
-				has_active_production_method = pm_rare_earths_one_mine
-			}
-		}
-	}
-
-	when_taken = {
-		set_variable = {
-			name = ut_research_nuclear_power_var
-			value = 0
-		}
-		add_modifier = {
-			name = ut_research_nuclear_power_mod
-			months = 48
-		}
-		add_journal_entry = {
-			type = ut_je_ut_research_nuclear_power
-		}
-	}
-
-	ai_chance = {
-		value = 0
-		if = {
-			limit = { produced_bureaucracy > 2500 }
-			add = 5
-		}
-		if = {
-			limit = {
-				produced_bureaucracy > 5000
-				any_country = {
-					is_ai = no
-					has_variable = skyscraper_var
-				}
-			}
-			add = 50
-		}
-		if = {
-			limit = {
-				gdp > 200000000 # 200 million
-			}
-			add = 50
-		}
-		if = {
-			limit = {
-				OR = {
-					is_diplomatic_play_committed_participant = yes
-					is_at_war = yes
-				}
-			}
-			multiply = 0
-		}
-	}
-}
-
 ut_nuclear_power_plant_location  = {
 	is_shown = {
 		has_technology_researched = nuclear_power
@@ -308,90 +279,6 @@ ut_nuclear_power_plant_location  = {
 	}
 }
 
-ut_research_high_tech_computers = {
-	is_shown = {
-		has_technology_researched = electronics
-		NOT = {
-			has_variable = ut_research_high_tech_computers_var
-		}
-	}
-
-	possible = {
-		produced_bureaucracy > 500
-		has_variable = ut_research_institute_found_done
-		has_technology_researched = computers
-		any_scope_state = {
-			is_incorporated = yes
-			is_split_state = no
-			OR = {
-				any_scope_building = {
-					is_building_type = building_computer_factory
-					level >= 10
-				}
-				AND = {
-					has_building = building_computer_factory
-					has_building = building_ut_research_institute
-				}
-			}
-		}
-		OR = {
-			has_global_highest_innovation = yes
-			any_scope_building = {
-				is_building_type = building_rare_earths_mine
-				level >= 5
-				has_active_production_method = pm_rare_earths_two_mine
-			}
-		}
-	}
-
-	when_taken = {
-		set_variable = {
-			name = ut_research_high_tech_computers_var
-			value = 0
-		}
-		add_modifier = {
-			name = ut_research_high_tech_computers_research_mod
-			months = 48
-		}
-		add_journal_entry = {
-			type = ut_je_ut_research_high_tech_computers_research
-		}
-	}
-
-	ai_chance = {
-		value = 0
-		if = {
-			limit = { produced_bureaucracy > 2500 }
-			add = 5
-		}
-		if = {
-			limit = {
-				produced_bureaucracy > 5000
-				any_country = {
-					is_ai = no
-					has_variable = skyscraper_var
-				}
-			}
-			add = 50
-		}
-		if = {
-			limit = {
-				gdp > 400000000 # 200 million
-			}
-			add = 50
-		}
-		if = {
-			limit = {
-				OR = {
-					is_diplomatic_play_committed_participant = yes
-					is_at_war = yes
-				}
-			}
-			multiply = 0
-		}
-	}
-}
-
 ut_lgbt_same_sex_unions = {
 	is_shown = {
 		has_law = law_type:law_lgbt_rights_3
@@ -413,7 +300,7 @@ ut_lgbt_same_sex_unions = {
 			name = ut_lgbt_same_sex_unions_var
 		}
 		custom_tooltip = {
-			text = ut_add_new_dawn_progress_neg_50
+			text = ut_add_new_dawn_core_progress_neg_50
 			ut_add_new_dawn_core_progress = {
 				VALUE = -50
 			}
@@ -465,7 +352,7 @@ ut_lgbt_same_sex_marriage = {
 			name = ut_lgbt_same_sex_marriage_var
 		}
 		custom_tooltip = {
-			text = ut_add_new_dawn_progress_neg_50
+			text = ut_add_new_dawn_core_progress_neg_50
 			ut_add_new_dawn_core_progress = {
 				VALUE = -50
 			}
@@ -508,7 +395,7 @@ ut_lgbt_sexual_self_determination = {
 			name = ut_lgbt_sexual_self_determination_var
 		}
 		custom_tooltip = {
-			text = ut_add_new_dawn_progress_neg_50
+			text = ut_add_new_dawn_core_progress_neg_50
 			ut_add_new_dawn_core_progress = {
 				VALUE = -50
 			}
@@ -607,13 +494,17 @@ ut_democrat_enact_law_variants = {
 	}
 
 	when_taken = {
-		ig:ig_petty_bourgeoisie ?= {
-			save_scope_as = petty_bourgeoisie_ig
-		}
-		active_law:lawgroup_governance_principles ?= {
-			add_amendment = {
-				type = amendment_council_republic_democratic
-				sponsor = scope:petty_bourgeoisie_ig
+		if = {
+			limit = {
+				ig:ig_petty_bourgeoisie ?= {
+					is_in_government = yes
+				}
+			}
+			active_law:lawgroup_governance_principles ?= {
+				add_amendment = {
+					type = amendment_council_republic_democratic
+					sponsor = ig:ig_petty_bourgeoisie
+				}
 			}
 		}
 		custom_tooltip = {
@@ -817,90 +708,173 @@ ut_new_dawn_early_game_rule_unlock = {
 			}
 		}
 	}
+	ai_chance = {
+		value = 1
+	}
 }
 
-ut_debug_apply_patch = {
+ut_new_dawn_fascist_raid = {
 	is_shown = {
-		NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_12_var }
-		NOT = { has_variable = ut_utopia_applied_post_game_start_patch_12_var }
-		OR = {
-			AND = {
-				has_technology_researched = online_forums
-				NOT = {
-					any_political_movement = {
-						has_core_ideology = ideology:ut_ideology_reactionary_movement_modern
-					}
-				}
-			}
-			AND = {
-				has_technology_researched = anti_discrimination_laws
-				NOT = {
-					any_political_movement = {
-						has_core_ideology = ideology:ut_ideology_liberal_movement_modern
-					}
-				}
-			}
-		}
+		has_modifier = ut_new_dawn_core_fascist_mod
 	}
 	possible = {
-		OR = {
-			NOT = {
-				any_political_movement = {
-					has_core_ideology = ideology:ut_ideology_reactionary_movement_modern
-				}
-			}
-			NOT = {
-				any_political_movement = {
-					has_core_ideology = ideology:ut_ideology_liberal_movement_modern
-				}
+		has_modifier = je_ut_new_dawn_fascist_form_paramilitary_groups_mod
+		any_political_movement = {
+			is_insurrectionary = yes
+		}
+		custom_tooltip = {
+			text = ut_new_dawn_fascist_raid_cooldown_tt
+			NOT = { has_variable = ut_new_dawn_fascist_raid_cooldown }
+		}
+		custom_tooltip = {
+			text = ut_has_new_dawn_progress_50
+			ut_has_new_dawn_progress_core = {
+				VALUE = 50
 			}
 		}
 	}
 	when_taken = {
-		if = {
-			limit = {
-				has_technology_researched = online_forums				
-			}
-			random_political_movement = {
-				limit = {
-					has_core_ideology = ideology:ideology_reactionary_movement
-				}
-				set_core_ideology = ut_ideology_reactionary_movement_modern
-			}
+		custom_tooltip = ut_add_new_dawn_core_progress_neg_5
+		ut_add_new_dawn_core_progress = {
+			VALUE = -5
 		}
-		if = {
-			limit = {
-				has_technology_researched = anti_discrimination_laws
-			}
-			random_political_movement = {
-				limit = {
-					has_core_ideology = ideology:ideology_liberal_movement
-				}
-				set_core_ideology = ut_ideology_liberal_movement_modern
-			}
+		set_variable = {
+			name = ut_new_dawn_fascist_raid_cooldown
+			days = 365
 		}
-		random_political_movement = {
-			limit = {
-				has_core_ideology = ideology:ideology_urbanist_human_rights_base
-			}
-			add_character_ideology = ut_ideology_progressive_leader
+		trigger_event = {
+			id = event_new_dawn_fascist.2
+			popup = yes
 		}
-		random_political_movement = {
-			limit = {
-				has_core_ideology = ideology:ideology_urbanist_economy_base
-			}
-			add_character_ideology = ut_ideology_conservative_leader
-			add_character_ideology = ut_ideology_progressive_leader
-		}
-		random_political_movement = {
-			limit = {
-				has_core_ideology = ideology:ut_ideology_conservative_movement
-			}
-			add_character_ideology = ut_ideology_conservative_leader
-		}
-		set_variable = ut_utopia_applied_post_game_start_patch_12_var
 	}
 	ai_chance = {
-		value = 1
+		value = 0
+	}
+}
+
+ut_unite_homeland = {
+	is_shown = {
+		country_rank >= rank_value:minor_power
+		ut_new_dawn_has_core_trigger = yes
+		is_player = yes
+	}
+	possible = {
+		is_at_war = no
+		is_revolutionary = no
+		is_secessionist = no
+		any_diplomatically_relevant_country = {
+			ut_unite_homeland_target_trigger = yes
+		}
+	}
+	when_taken = {
+		ut_unite_homeland_effect = yes
+	}
+	ai_chance = {
+		value = 100
+	}
+}
+
+ut_homeland_spread_new_dawn = {
+	is_shown = {
+		is_player = yes
+		country_rank >= rank_value:major_power
+		ut_new_dawn_has_core_trigger = yes
+		NOT = { has_variable = ut_homeland_spread_new_dawn_var }
+	}
+	possible = {
+		trigger_if = {
+			limit = {
+				month > 9
+			}
+			custom_tooltip = {
+				text = ut_homeland_spread_new_dawn_wait_tick_tt
+				NOT = { month > 9 }
+			}
+		}
+		any_diplomatically_relevant_country = {
+			ut_spread_new_dawn_target_trigger = yes
+		}
+	}
+	when_taken = {
+		ut_spread_new_dawn_effect = yes
+	}
+}
+
+ut_unite_against_foreign_core = {
+	is_shown = {
+		country_rank >= rank_value:major_power
+		ut_new_dawn_has_core_trigger = yes
+	}
+	possible = {
+		any_diplomatically_relevant_country = {
+			ut_unite_against_foreign_core_target_trigger = yes
+		}
+	}
+	when_taken = {
+		random_diplomatically_relevant_country = {
+			limit = {
+				ut_unite_against_foreign_core_target_trigger = yes
+			}
+			random_diplomatic_play = {
+				limit = {
+					ut_unite_against_foreign_core_diplomatic_play_trigger = yes
+				}
+				if = {
+					limit = {
+						target_is = prev
+					}
+					add_target_backers = { ROOT }
+				}
+				else_if = {
+					limit = {
+						initiator_is = prev
+					}
+					add_initiator_backers = { ROOT }
+				}
+			}
+			save_scope_as = ut_united_heritage_annexed_country
+			capital = {
+				save_scope_as = ut_united_heritage_opposing_country_capital
+			}
+			ROOT = {
+				save_scope_as = ut_united_heritage_country
+				every_country = {
+					limit = {
+						is_player = yes
+						NOT = { this = root }
+					}
+					trigger_event = { id = event_new_dawn.803 popup = yes }
+				}
+				annex_with_incorporation = prev
+			}
+		}
+		# Implement the effects of the fascist raid here
+	}
+
+	ai_chance = {
+		value = 100
+	}
+}
+
+#deprecated for backward compatibility, not sure if laws properly load into countries in 1.15
+ut_law_forced_laborers_enact = {
+	is_shown = {
+		is_player = yes
+		NOT = { has_law = law_type:ut_law_forced_laborers }	
+		has_modifier = ut_new_dawn_core_fascist_mod
+	}
+	
+	possible = {
+		has_modifier = je_ut_new_dawn_fascist_conformity_mod
+		OR = {
+			has_law = law_type:law_debt_slavery
+			has_law = law_type:law_slave_trade
+			has_law = law_type:law_legacy_slavery
+			has_law = law_type:law_colonial_slavery
+		}
+	}
+
+	when_taken = {
+		enact_law = law_type:ut_law_forced_laborers
 	}
 }

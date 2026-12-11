@@ -1,0 +1,12 @@
+﻿ut_generic_aerial_02_diorama_entity = {
+    entity = "trl3d_air_p51_entity"
+
+    group = "aerialrecon"
+
+    trigger = {
+        has_technology_researched = ut_war_planes
+        scope:military_formation = {
+            has_mobilization_option = mobilization_option:mobilization_option_aerial_recon
+        }
+    }
+}

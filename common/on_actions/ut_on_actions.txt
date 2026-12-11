@@ -1,4 +1,5 @@
-﻿on_game_started_after_lobby = {
+﻿
+on_game_started_after_lobby = {
 	on_actions = {
 		ut_utopia_enabled_on_game_started_action
 	}
@@ -7,9 +8,52 @@
 ut_utopia_enabled_on_game_started_action = {
 	effect = {
 		set_global_variable = ut_utopia_enabled_on_game_started_var
-		set_global_variable = ut_utopia_enabled_on_game_started_patch_11_var
 		set_global_variable = ut_utopia_enabled_on_game_started_patch_12_var
 		set_global_variable = ut_utopia_enabled_on_game_started_26_11_05_var
+		set_global_variable = ut_utopia_enabled_on_game_started_patch_13_var
+	}
+}
+
+on_yearly_pulse = {
+	on_actions = {
+		ut_apply_project_utopia_post_game_start_action
+		ut_apply_patch_13_post_game_start_action
+	}
+}
+
+ut_apply_project_utopia_post_game_start_action = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = ut_utopia_enabled_on_game_started_var }
+				NOT = { has_global_variable = ut_utopia_enabled_post_game_started_var }
+			}
+			ut_utopia_spawn_bauxite_effect = yes
+			ut_utopia_spawn_rare_earths_effect = yes
+			ut_apply_patch_13_post_game_start_effect = yes
+			set_global_variable = ut_utopia_enabled_post_game_started_var
+			every_country = {
+				limit = { is_player = yes }
+				trigger_event = { id = utopia_mod.10 popup = yes }
+			}
+		}
+	}
+}
+
+ut_apply_patch_13_post_game_start_action = {
+	effect = {
+		if = {
+			limit = {
+				has_global_variable = ut_utopia_enabled_on_game_started_patch_12_var
+				NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var }
+				NOT = { has_global_variable = ut_utopia_enabled_post_game_started_patch_13_var }
+			}
+			ut_apply_patch_13_post_game_start_effect = yes
+			every_country = {
+				limit = { is_player = yes }
+				trigger_event = { id = utopia_mod.9 popup = yes }
+			}
+		}
 	}
 }
 

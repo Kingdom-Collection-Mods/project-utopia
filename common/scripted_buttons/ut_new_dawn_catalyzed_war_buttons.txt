@@ -1,0 +1,293 @@
+﻿ut_catalyzed_war_join_initiator = {
+	name = "ut_catalyzed_war_join_initiator"
+	desc = "ut_catalyzed_war_join_initiator_desc"
+
+	visible = { ut_catalyzed_war_can_choose = yes }
+	possible = {
+		NOT = { has_variable = ut_catalyzed_war_has_chosen_side }
+		NOT = { global_var:ut_catalyzed_war_initiator ?= this }
+		NOT = { global_var:ut_catalyzed_war_target ?= this }
+		NOT = { has_treaty_alliance_with = { TARGET = global_var:ut_catalyzed_war_target } }
+		NOT = { has_treaty_defensive_pact_with = { TARGET = global_var:ut_catalyzed_war_target } }
+		NOT = { has_treaty_guarantee_independence_with = { TARGET = global_var:ut_catalyzed_war_target } }
+		NOT = { is_diplomatic_play_enemy_of = global_var:ut_catalyzed_war_initiator }
+	}
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_technology_researched = multilateral_alliances }
+			}
+			add_technology_researched = multilateral_alliances
+		}
+		remove_list_global_variable = {
+			name = ut_catalyzed_war_target_supporters
+			target = root
+		}
+		remove_list_global_variable = {
+			name = ut_catalyzed_war_neutral_countries
+			target = root
+		}
+		add_to_global_variable_list = {
+			name = ut_catalyzed_war_initiator_supporters
+			target = root
+		}
+		set_variable = ut_catalyzed_war_has_chosen_side
+		save_scope_as = ut_catalyzed_war_choosing_country
+		global_var:ut_catalyzed_war_initiator = {
+			trigger_event = { id = ut_new_dawn_catalyzed_war.1 popup = yes }
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_treaty_alliance_with = { TARGET = global_var:ut_catalyzed_war_initiator }
+				}
+			}
+			create_treaty = {
+				first_country = root
+				second_country = global_var:ut_catalyzed_war_initiator
+
+				is_draft = no
+				binding_period = { years = 1 }
+
+				articles_to_create = {
+					{
+						article = alliance
+					}
+				}
+			}
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_treaty_alliance_with = { TARGET = global_var:ut_catalyzed_war_initiator }
+			}
+			add = 100
+		}
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_fascist_mod
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_autocratic_mod
+			}
+			add = 1
+		}
+	}
+}
+
+ut_catalyzed_war_join_target = {
+	name = "ut_catalyzed_war_join_target"
+	desc = "ut_catalyzed_war_join_target_desc"
+
+	visible = { ut_catalyzed_war_can_choose = yes }
+	possible = {
+		NOT = { has_variable = ut_catalyzed_war_has_chosen_side }
+		NOT = { global_var:ut_catalyzed_war_initiator ?= this }
+		NOT = { global_var:ut_catalyzed_war_target ?= this }
+		NOT = { has_treaty_alliance_with = { TARGET = global_var:ut_catalyzed_war_initiator } }
+		NOT = { has_treaty_defensive_pact_with = { TARGET = global_var:ut_catalyzed_war_initiator } }
+		NOT = { has_treaty_guarantee_independence_with = { TARGET = global_var:ut_catalyzed_war_initiator } }
+		NOT = { is_diplomatic_play_enemy_of = global_var:ut_catalyzed_war_target }
+	}
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_technology_researched = multilateral_alliances }
+			}
+			add_technology_researched = multilateral_alliances
+		}
+		remove_list_global_variable = {
+			name = ut_catalyzed_war_initiator_supporters
+			target = root
+		}
+		remove_list_global_variable = {
+			name = ut_catalyzed_war_neutral_countries
+			target = root
+		}
+		add_to_global_variable_list = {
+			name = ut_catalyzed_war_target_supporters
+			target = root
+		}
+		set_variable = ut_catalyzed_war_has_chosen_side
+		save_scope_as = ut_catalyzed_war_choosing_country
+		global_var:ut_catalyzed_war_initiator = {
+			trigger_event = { id = ut_new_dawn_catalyzed_war.3 popup = yes }
+		}
+		if = {
+			limit = {
+				NOT = { has_treaty_alliance_with = { TARGET = global_var:ut_catalyzed_war_target } }
+				NOT = { has_treaty_defensive_pact_with = { TARGET = global_var:ut_catalyzed_war_target } }
+			}
+			create_treaty = {
+				first_country = root
+				second_country = global_var:ut_catalyzed_war_target
+
+				is_draft = no
+				binding_period = { years = 2 }
+
+				articles_to_create = {
+					{
+						article = defensive_pact
+					}
+				}
+			}
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_democratic_mod
+				global_var:ut_catalyzed_war_target = {
+					ut_is_country_on_same_continent_as_root = yes
+				}
+			}
+			add = 100
+		}
+		if = {
+			limit = {
+				OR = {
+					has_treaty_alliance_with = { TARGET = global_var:ut_catalyzed_war_target }
+					has_treaty_defensive_pact_with = { TARGET = global_var:ut_catalyzed_war_target }
+					has_treaty_guarantee_independence_with = { TARGET = global_var:ut_catalyzed_war_target }
+				}
+			}
+			add = 100
+		}
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_democratic_mod
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_communist_mod
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				has_modifier = ut_new_dawn_core_communist_mod
+				global_var:ut_catalyzed_war_target = {
+					has_modifier = ut_new_dawn_core_communist_mod
+				}
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				any_rival_country = {
+					global_var:ut_catalyzed_war_initiator ?= this
+				}
+			}
+			add = 20
+		}
+	}
+}
+
+ut_catalyzed_war_declare_neutrality = {
+	name = "ut_catalyzed_war_declare_neutrality"
+	desc = "ut_catalyzed_war_declare_neutrality_desc"
+
+	visible = { ut_catalyzed_war_can_choose = yes }
+	possible = {
+		NOT = { has_variable = ut_catalyzed_war_has_chosen_side }
+		NOT = { global_var:ut_catalyzed_war_initiator ?= this }
+		NOT = { global_var:ut_catalyzed_war_target ?= this }
+	}
+
+	effect = {
+		remove_list_global_variable = {
+			name = ut_catalyzed_war_initiator_supporters
+			target = root
+		}
+		remove_list_global_variable = {
+			name = ut_catalyzed_war_target_supporters
+			target = root
+		}
+		add_to_global_variable_list = {
+			name = ut_catalyzed_war_neutral_countries
+			target = root
+		}
+		set_variable = ut_catalyzed_war_has_chosen_side
+		save_scope_as = ut_catalyzed_war_choosing_country
+		if = {
+			limit = {
+				country_rank >= rank_value:major_power
+			}
+			global_var:ut_catalyzed_war_initiator = {
+				trigger_event = { id = ut_new_dawn_catalyzed_war.4 popup = yes }
+			}
+		}
+
+		je:je_ut_catalyzed_war_alignment = {
+			remove_involved_country = ROOT
+		}
+	}
+	ai_chance = {
+		value = 1
+		if = {
+			limit = {
+				country_rank = rank_value:major_power
+			}
+			multiply = 2
+		}
+		if = {
+			limit = {
+				country_rank < rank_value:major_power
+			}
+			multiply = 10
+		}
+	}
+}
+
+ut_catalyzed_war_add_secondary_target = {
+	name = "ut_catalyzed_war_add_secondary_target"
+	desc = "ut_catalyzed_war_add_secondary_target_desc"
+
+	visible = {
+		this ?= global_var:ut_catalyzed_war_initiator
+		country_rank >= rank_value:great_power
+	}
+	possible = {
+		NOT = { has_variable = ut_catalyzed_war_secondary_target_selected }
+		NOT = { has_variable = ut_catalyzed_war_selecting_secondary_target }
+		any_in_global_list = {
+			variable = ut_catalyzed_war_target_supporters
+			ut_catalyzed_war_secondary_target_eligible = yes
+		}
+	}
+	effect = {
+		if = {
+			limit = { is_ai = yes }
+			ordered_in_global_list = {
+				variable = ut_catalyzed_war_target_supporters
+				limit = { ut_catalyzed_war_secondary_target_eligible = yes }
+				order_by = prestige
+				position = 0
+				check_range_bounds = no
+				save_scope_as = ut_catalyzed_war_ai_secondary_target
+				root = {
+					ut_catalyzed_war_select_secondary_target = { TARGET = scope:ut_catalyzed_war_ai_secondary_target }
+				}
+			}
+		}
+		else = {
+			set_variable = ut_catalyzed_war_selecting_secondary_target
+			trigger_event = { id = ut_new_dawn_catalyzed_war.5 popup = yes }
+		}
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			add = 20
+		}
+	}
+}

@@ -6,11 +6,23 @@
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
+		
+		if = {
+			limit = { 
+				has_journal_entry = je_ut_new_dawn
+				NOT = { ut_new_dawn_has_core_trigger = yes }
+			}
+			add = 100
+		}
 	}
 }
 
@@ -22,11 +34,23 @@ utopia_track_02 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
+		
+		if = {
+			limit = { 
+				has_journal_entry = je_ut_new_dawn
+				NOT = { ut_new_dawn_has_core_trigger = yes }
+			}
+			add = 50
+		}
 	}
 }
 
@@ -38,11 +62,23 @@ utopia_track_03 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
+		
+		if = {
+			limit = { 
+				has_journal_entry = je_ut_new_dawn
+				NOT = { ut_new_dawn_has_core_trigger = yes }
+			}
+			add = 50
+		}
 	}
 }
 
@@ -54,11 +90,23 @@ utopia_track_04 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
+		
+		if = {
+			limit = { 
+				has_journal_entry = je_ut_new_dawn
+				NOT = { ut_new_dawn_has_core_trigger = yes }
+			}
+			add = 50
+		}
 	}
 }
 
@@ -70,11 +118,23 @@ utopia_track_05 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
+		
+		if = {
+			limit = { 
+				has_journal_entry = je_ut_new_dawn
+				NOT = { ut_new_dawn_has_core_trigger = yes }
+			}
+			add = 50
+		}
 	}
 }
 
@@ -86,11 +146,23 @@ utopia_track_06 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
+		
+		if = {
+			limit = { 
+				has_journal_entry = je_ut_new_dawn
+				NOT = { ut_new_dawn_has_core_trigger = yes }
+			}
+			add = 50
+		}
 	}
 }
 
@@ -112,7 +184,7 @@ utopia_track_democrat_01 = {
 			limit = {
 				has_modifier = ut_new_dawn_core_democratic_mod
 			}
-			add = 100
+			add = 90
 		}
 	}
 }
@@ -135,7 +207,7 @@ utopia_track_communist_01 = {
 			limit = {
 				has_modifier = ut_new_dawn_core_communist_mod
 			}
-			add = 100
+			add = 90
 		}
 	}
 }
@@ -158,7 +230,7 @@ utopia_track_autocrat_01 = {
 			limit = {
 				has_modifier = ut_new_dawn_core_autocratic_mod
 			}
-			add = 100
+			add = 90
 		}
 	}
 }
@@ -181,7 +253,7 @@ utopia_track_fascist_01 = {
 			limit = {
 				has_modifier = ut_new_dawn_core_fascist_mod
 			}
-			add = 100
+			add = 80
 		}
 	}
 }

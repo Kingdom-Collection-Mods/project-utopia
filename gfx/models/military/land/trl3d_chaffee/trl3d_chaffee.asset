@@ -1,0 +1,75 @@
+﻿pdxmesh = {
+    name = "trl3d_chaffee_mesh"
+    file = "trl3d_chaffee.mesh"
+    lod_percentages = {
+        lod = { index = 1 percent = 8.0 }
+        lod = { index = 2 percent = 4.0 }
+        lod = { index = 3 percent = 2.0 }
+    }
+    meshsettings = {
+        name = "LOD_Group|LOD_0|trl3d_chaffee_0.001"
+        index = 0
+        texture_diffuse = "trl3d_chaffee_diffuse.dds"
+        texture_normal = "trl3d_chaffee_normal.dds"
+        texture_specular = "trl3d_chaffee_properties.dds"
+        shader = "standard"
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_Group|LOD_1|trl3d_chaffee_1.001"
+        index = 0
+        texture_diffuse = "trl3d_chaffee_diffuse.dds"
+        texture_normal = "trl3d_chaffee_normal.dds"
+        texture_specular = "trl3d_chaffee_properties.dds"
+        shader = "standard"
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_Group|LOD_2|trl3d_chaffee_2.001"
+        index = 0
+        texture_diffuse = "trl3d_chaffee_diffuse.dds"
+        texture_normal = "trl3d_chaffee_normal.dds"
+        texture_specular = "trl3d_chaffee_properties.dds"
+        shader = "standard"
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_Group|LOD_3|trl3d_chaffee_3.001"
+        index = 0
+        texture_diffuse = "trl3d_chaffee_diffuse.dds"
+        texture_normal = "trl3d_chaffee_normal.dds"
+        texture_specular = "trl3d_chaffee_properties.dds"
+        shader = "standard"
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    animation = { id = "trl3d_chaffee_fire_defensive_animation" type = "trl3d_chaffee_fire_defensive.anim" }
+    animation = { id = "trl3d_chaffee_fire_aggressive_animation" type = "trl3d_chaffee_fire_aggressive.anim" }
+    animation = { id = "trl3d_chaffee_idle_animation" type = "trl3d_chaffee_idle.anim" }
+    animation = { id = "trl3d_chaffee_walk_animation" type = "trl3d_chaffee_walk.anim" }
+}
+
+entity = {
+    name = "trl3d_chaffee_entity"
+    pdxmesh = "trl3d_chaffee_mesh"
+    scale = 0.9
+    
+    # Vehicle firing states use custom recoil clips and native visual effects.
+    get_state_from_parent = yes
+    default_state = "idle"
+    state = { name = "idle" animation = "trl3d_chaffee_idle_animation" looping = yes
+        start_event = { keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/cavalry/renault-ft/anm_light_tank_idle_animation" } }
+    }
+    state = { name = "walk" animation = "trl3d_chaffee_walk_animation" looping = yes }
+    state = { name = "defend" animation = "trl3d_chaffee_fire_defensive_animation" looping = yes time_offset = { 0.0 5.0 }
+        event = { time = 0.0 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/cavalry/renault-ft/anm_light_tank_fire_defensive_animation" } }
+        event = { time = 2.000 node = "loc_cannon" particle = "arms/light_tank_firing_defensive" trigger_once = no keep_particle = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/cavalry/renault-ft/wpn_artillery_light_tank_shot" } }
+        event = { time = 8.000 node = "loc_cannon" particle = "arms/light_tank_firing_defensive" trigger_once = no keep_particle = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/cavalry/renault-ft/wpn_artillery_light_tank_shot" } }
+    }
+    state = { name = "advance" animation = "trl3d_chaffee_fire_aggressive_animation" looping = yes time_offset = { 0.0 5.0 }
+        event = { time = 0.0 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/cavalry/renault-ft/anm_light_tank_fire_aggressive_animation" } }
+        event = { time = 1.000 node = "loc_cannon" particle = "arms/light_tank_firing" trigger_once = no keep_particle = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/cavalry/renault-ft/wpn_artillery_light_tank_shot" } }
+        event = { time = 7.000 node = "loc_cannon" particle = "arms/light_tank_firing" trigger_once = no keep_particle = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/cavalry/renault-ft/wpn_artillery_light_tank_shot" } }
+    }
+    state = { name = "victory" animation = "trl3d_chaffee_idle_animation" looping = yes }
+    state = { name = "defeat" animation = "trl3d_chaffee_idle_animation" looping = yes }
+}

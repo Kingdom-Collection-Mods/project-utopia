@@ -284,7 +284,11 @@ je_ut_software_era_7_open_source = {
 		}
 	}
 	ai_chance = {
-		value = 100
+		value = 0
+		if = {
+			limit = { has_law_or_variant = law_type:law_protected_speech }
+			value = 10
+		}
 	}
 }
 
@@ -622,7 +626,11 @@ je_ut_software_era_8_open_source = {
 		}
 	}
 	ai_chance = {
-		value = 100
+		value = 0
+		if = {
+			limit = { has_law_or_variant = law_type:law_protected_speech }
+			value = 10
+		}
 	}
 }
 

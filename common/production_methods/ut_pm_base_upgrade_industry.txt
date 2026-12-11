@@ -217,7 +217,7 @@ pm_automatic_bottle_blowers_software = {
 	texture = "gfx/interface/icons/production_method_icons/automated_bottle_blowers.dds"
 
 	unlocking_technologies = {
-		software
+		computers_steel_production
 	}
 
 	disallowing_laws = {
@@ -233,12 +233,13 @@ pm_automatic_bottle_blowers_software = {
 			goods_input_tools_add = 2
 			goods_input_engines_add = 2
 			goods_input_oil_add = 5
+			goods_input_heavy_machinery_add = 1
 			goods_input_software_add = 2
 		}
 
 		level_scaled = {
 			building_employment_laborers_add = -2500
-			building_employment_machinists_add = -500
+			building_employment_machinists_add = -750
 		}
 	}
 }
@@ -423,6 +424,42 @@ pm_heavy_machinery_building_coal_mine = {
 	}
 }
 
+pm_heavy_machinery_building_copper_mine = {
+	texture = "gfx/interface/icons/production_method_icons/ut_heavy_excavator.dds"
+
+	unlocking_technologies = {
+		heavy_machinery_mining_production
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_oil_add = 5
+			goods_input_electricity_add = 5
+			goods_input_heavy_machinery_add = 10
+			goods_input_tools_add = 10
+			goods_input_software_add = 1
+			
+			# output goods
+			goods_output_copper_add = 140
+		}
+
+		level_scaled = {
+			#$mine_heavy_machinery_emp
+			building_employment_shopkeepers_add = 500
+			building_employment_service_workers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 1250
+		}
+	}
+}
 
 pm_heavy_machinery_building_iron_mine = {
 	texture = "gfx/interface/icons/production_method_icons/ut_heavy_excavator.dds"
@@ -471,11 +508,37 @@ pm_ut_telephones = {
 		workforce_scaled = {
 			goods_input_iron_add = 20
 			goods_input_rubber_add = 10
-			goods_input_lead_add = 20
+			goods_input_copper_add = 10
 			goods_input_tools_add = 10
-			goods_input_electronics_add = 5
+			goods_input_electronics_add = 10
 			
 			goods_output_telephones_add = 70
+		}
+
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_service_workers_add = 500
+			building_employment_laborers_add = 500
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+
+pm_ut_telephones_2 = {
+	texture = "gfx/interface/icons/production_method_icons/telephones.dds"
+	unlocking_technologies = {
+		computers
+	}	
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_iron_add = 20
+			goods_input_rubber_add = 10
+			goods_input_copper_add = 10
+			goods_input_tools_add = 10
+			goods_input_electronics_add = 15
+			
+			goods_output_telephones_add = 80
 		}
 
 		level_scaled = {
@@ -519,10 +582,11 @@ pm_ut_radios_2 = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_heavy_machinery_add = 1
+			goods_input_electronics_add = 1
 			goods_input_electricity_add = 50
-			goods_output_telephones_add = -20
+			goods_output_telephones_add = -25
 
-			goods_output_radios_add = 55
+			goods_output_radios_add = 60
 		}
 		
 		level_scaled = {
@@ -730,6 +794,7 @@ pm_oil_heavy_machinery_mine = {
 			
 			# output goods
 			goods_output_oil_add = 140
+			goods_output_tradable_electricity_add = 10
 		}
 
 		level_scaled = {
@@ -746,7 +811,7 @@ pm_oil_heavy_machinery_mine = {
 pm_oil_automated_heavy_machinery_mine = {
 	texture = "gfx/interface/icons/production_method_icons/ut_pumping_jack_2.dds"
 	unlocking_technologies = {
-		software
+		computers
 	}
 
 	building_modifiers = {
@@ -759,6 +824,7 @@ pm_oil_automated_heavy_machinery_mine = {
 			
 			# output goods
 			goods_output_oil_add = 190
+			goods_output_tradable_electricity_add = 20
 		}
 
 		level_scaled = {
@@ -891,7 +957,8 @@ pm_ut_copper_streetlights = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_electricity_add = 6
-			goods_input_electronics_add = 2
+			goods_input_electronics_add = 1
+			goods_input_copper_add = 1
 			goods_output_services_add = 20
 			goods_output_internet_add = 20
 		}
@@ -924,7 +991,8 @@ pm_ut_fiber_streetlights = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_electricity_add = 9
-			goods_input_electronics_add = 4
+			goods_input_electronics_add = 3
+			goods_input_copper_add = 1
 			goods_output_services_add = 20
 			goods_output_internet_add = 60
 		}
@@ -1031,7 +1099,7 @@ pm_elastics_two = {
 	}
 }
 
-
+#todo rework heavy_machinery_era_analog_two era 6 into 6 and 8 (robots era)
 pm_assembly_lines_building_heavy_machinery_cars = {
 	texture = gfx/interface/icons/production_method_icons/ut_assembly_lines.dds
 	
@@ -1065,6 +1133,42 @@ pm_assembly_lines_building_heavy_machinery_cars = {
 	required_input_goods = electricity
 }
 
+pm_assembly_lines_building_computers_cars = {
+	texture = gfx/interface/icons/production_method_icons/ut_assembly_lines.dds
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	unlocking_technologies = {
+		software_motors_production
+	}
+
+	disallowing_laws = {
+		law_industry_banned
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electricity_add = 10
+			goods_input_tools_add = 5
+			goods_input_heavy_machinery_add = 2
+			goods_input_computers_add = 1
+			goods_input_software_add = 1
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = -1500
+			building_employment_machinists_add = -1500
+			building_employment_shopkeepers_add = -250
+		}
+	}
+
+	required_input_goods = electricity
+}
+
 pm_assembly_lines_building_heavy_machinery_furniture = {
 	texture = gfx/interface/icons/production_method_icons/ut_assembly_lines.dds
 	
@@ -1075,7 +1179,7 @@ pm_assembly_lines_building_heavy_machinery_furniture = {
 	}
 	
 	unlocking_technologies = {
-		heavy_machinery_era_analog_two
+		software_motors_production
 	}
 
 	disallowing_laws = {
@@ -1085,13 +1189,48 @@ pm_assembly_lines_building_heavy_machinery_furniture = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_electricity_add = 10
-			goods_input_tools_add = 5
+			goods_input_electronics_add = 2
+			goods_input_tools_add = 3
 			goods_input_heavy_machinery_add = 1
 		}
 
 		level_scaled = {
 			building_employment_laborers_add = -3000
 			building_employment_machinists_add = -500
+		}
+	}
+
+	required_input_goods = electricity
+}
+
+pm_assembly_lines_building_computers_furniture = {
+	texture = gfx/interface/icons/production_method_icons/ut_assembly_lines.dds
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	unlocking_technologies = {
+		software_motors_production
+	}
+
+	disallowing_laws = {
+		law_industry_banned
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electricity_add = 10
+			goods_input_tools_add = 3
+			goods_input_heavy_machinery_add = 1
+			goods_input_computers_add = 1
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = -3000
+			building_employment_machinists_add = -750
 		}
 	}
 
@@ -1124,7 +1263,43 @@ pm_assembly_lines_building_heavy_machinery_tools = {
 
 		level_scaled = {
 			building_employment_laborers_add = -2500
+			building_employment_machinists_add = -500
+		}
+	}
+
+	required_input_goods = electricity
+}
+
+pm_assembly_lines_building_computers_tools = {
+	texture = gfx/interface/icons/production_method_icons/ut_assembly_lines.dds
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	unlocking_technologies = {
+		software_motors_production
+	}
+
+	disallowing_laws = {
+		law_industry_banned
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_oil_add = 5
+			goods_input_electricity_add = 10
+			goods_input_heavy_machinery_add = 1
+			goods_input_computers_add = 1
+			goods_input_software_add = 1
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = -2500
 			building_employment_machinists_add = -750
+			building_employment_shopkeepers_add = -200
 		}
 	}
 
@@ -1158,6 +1333,42 @@ pm_assembly_lines_building_heavy_machinery_arms = {
 		level_scaled = {
 			building_employment_laborers_add = -2500
 			building_employment_machinists_add = -750
+		}
+	}
+
+	required_input_goods = electricity
+}
+
+pm_assembly_lines_building_computers_arms = {
+	texture = gfx/interface/icons/production_method_icons/ut_assembly_lines.dds
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	unlocking_technologies = {
+		software_motors_production
+	}
+
+	disallowing_laws = {
+		law_industry_banned
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_oil_add = 5
+			goods_input_electricity_add = 10
+			goods_input_heavy_machinery_add = 1
+			goods_input_computers_add = 1
+			goods_input_software_add = 1
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = -2500
+			building_employment_machinists_add = -1000
+			building_employment_shopkeepers_add = -250
 		}
 	}
 
@@ -1235,7 +1446,37 @@ pm_automatic_power_looms_2 = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 10				# x40 =  200
+			goods_input_tools_add = 5				# x40 =  200
+			goods_input_electronics_add = 5
+			goods_input_electricity_add = 10			# x30 =  300
+		}
+
+		level_scaled = {
+			# profit = -500 (break-even when annual laborer wage > 10.4)
+			building_employment_laborers_add = -2750
+			building_employment_machinists_add = -250
+		}
+	}
+
+	required_input_goods = electricity
+}
+
+pm_automatic_power_looms_3 = {
+	texture = "gfx/interface/icons/production_method_icons/ut_power_looms.dds"
+	
+	unlocking_technologies = {
+		consumer_goods_main_digital_products
+	}
+
+	disallowing_laws = {
+		law_industry_banned
+	}
+	
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_tools_add = 5				# x40 =  200
+			goods_input_computers_add = 2
 			goods_input_electricity_add = 10			# x30 =  300
 		}
 
@@ -1371,7 +1612,7 @@ pm_logging_machinery_equipment = {
 			# input goods
 			goods_input_engines_add = 2
 			goods_input_oil_add = 4
-			goods_input_trucks_add = 2
+			goods_input_trucks_add = 4
 
 			goods_output_wood_add = 20
 			goods_output_hardwood_add = 10
@@ -1398,7 +1639,7 @@ pm_logging_heavy_machinery_equipment = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_heavy_machinery_add = 2
+			goods_input_heavy_machinery_add = 3
 			goods_input_oil_add = 4
 			goods_input_trucks_add = 4
 
@@ -1409,7 +1650,7 @@ pm_logging_heavy_machinery_equipment = {
 		level_scaled = {
 			# employment
 			building_employment_laborers_add = -1500
-			building_employment_machinists_add = -250
+			building_employment_machinists_add = -500
 			building_employment_engineers_add = 250
 		}
 	}

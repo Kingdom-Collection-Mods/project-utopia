@@ -1,0 +1,187 @@
+﻿# based on diorama_battle_marines_03
+ut_diorama_battle_marines_03 = {
+
+	# Unit composition is checked when picking a diorama for a certain province
+	# The closer the composition of the army in the province corresponds to the percentage, the higher the chance of choosing this diorama
+	unit_composition = {
+		combat_unit_group_marines = 80
+		combat_unit_group_artillery = 8
+		combat_unit_group_cavalry = 12
+	}
+
+	required_unit_types = { combat_unit_type_advanced_marines }
+
+	# Distance between the center of the diorama and the frontline
+	distance = 5
+	# If it can be used as a battle side for a battle diorama (values: none/attacker/defender/either)
+	battle_side = either
+
+
+	# Define all locators for the different assets
+
+	#####		MARINES LOCATORS		#####
+	locator = { name = "marines_03_ground_loc"
+				position = { 0.0 0.0 0.0 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	#####		INFANTRY LOCATORS		#####
+	locator = { name = "infantry_01_loc"
+				position = { 1.375 -0.0 1.489 } #z -0.5
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	locator = { name = "infantry_02_loc"
+				position = { 2.097 -0.0 1.367 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	locator = { name = "infantry_03_loc"
+				position = { 2.687 -0.0 0.868 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	# locator = { name = "infantry_04_loc"
+	# 			position = { 0.59 -0.0 1.579 }
+	# 			rotation = { 0.0 0.0 0.0 }
+	# 			scale = 1.0 }
+
+	locator = { name = "infantry_05_loc"
+				position = { -1.51 0.253 0.156 } #z -0.5
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	# locator = { name = "infantry_06_loc"
+	# 			position = { -2.148 0.253 0.29 }
+	# 			rotation = { 0.0 0.0 0.0 }
+	# 			scale = 1.0 }
+
+	locator = { name = "infantry_07_loc"
+				position = { -0.474 0.253 0.223 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	locator = { name = "infantry_08_loc"
+				position = { -2.972 0.253 -0.235 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	#####		ARTILLERY LOCATORS		#####
+	locator = { name = "artillery_01_loc"
+				position = { 0.379 0.5 -3.0 }
+				rotation = { 6.851 0.0 0.0 }
+				scale = 1.0 }
+
+	locator = { name = "artillery_02_loc"
+				position = { 1.48 0.5 -2.182 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	locator = { name = "artillery_03_loc"
+				position = { 2.913 0.5 -2.782 }
+				rotation = { -5.7 0.0 0.0 }
+				scale = 1.0 }
+
+	#####		CAVALRY LOCATORS		#####
+	locator = { name = "cavalry_01_loc"
+				position = { -4.123 -0.0 1.558 }
+				rotation = { -10.625 0.0 0.0 }
+				scale = 1.0 }
+
+	locator = { name = "cavalry_02_loc"
+				position = { -3.165 0.253 -1.757 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	locator = { name = "cavalry_03_loc"
+				position = { 0.776 0.253 -0.227 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	#####		CAVALRY AIR LOCATORS		#####
+		locator = { name = "ut_cavalry_airborne_01_loc"
+				position = { 0.776 3.253 -0.227 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	#####		GENERAL LOCATORS		#####
+	locator = { name = "general_01_loc"
+				position = { -1.357 0.253 -1.014 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	#####		FLAG LOCATORS		#####
+	locator = { name = "flag_01_loc"
+				position = { -0.586 0.0 -1.794 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	#####		FLAMETHROWER LOCATORS		#####
+	locator = { name = "flamethrower_01_loc"
+				position = { 1.836 0.0 4.625 }
+				rotation = { 17.208 0.0 0.0 }
+				scale = 1.0 }
+
+	#####		MACHINEGUNNER LOCATORS		#####
+	locator = { name = "machinegunner_01_loc"
+				position = { -2.37 0.0 2.813 }
+				rotation = { -7.844 0.0 0.0 }
+				scale = 1.0 }
+
+	#####		CHEMICAL LOCATORS		#####
+	locator = { name = "chemical_barrel_01_loc"
+				position = { -1.692 0.1 4.353 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+	locator = { name = "chemical_cloud_loc"
+				position = { -0.0 -0.0 10.0 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
+
+	# Attach all the correct units to locators
+
+
+	#####		GROUND ATTACHMENTS		#####
+	attach = { locator = marines_03_ground_loc 	entity = "diorama_battle_squad_ground_01_entity" }
+
+	#####		MARINES ATTACHMENTS		#####
+	attach = { locator = infantry_01_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_02_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_03_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	#attach = { locator = infantry_04_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_05_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	#attach = { locator = infantry_06_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_07_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_08_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+
+	#####		ARTILLERY ATTACHMENTS		#####
+	attach = { locator = artillery_01_loc 		combat_unit_group = combat_unit_group_artillery 	entity_group = "artillery" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = artillery_02_loc 		combat_unit_group = combat_unit_group_artillery 	entity_group = "artillery" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = artillery_03_loc 		combat_unit_group = combat_unit_group_artillery 	entity_group = "artillery" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+
+	#####		CAVALRY ATTACHMENTS		#####
+	attach = { locator = cavalry_01_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = cavalry_02_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = cavalry_03_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+
+	#####		CAVALRY AIR ATTACHMENTS		#####
+	attach = { locator = ut_cavalry_airborne_01_loc combat_unit_group = combat_unit_group_cavalry   entity_group = "ut_cavalry_airborne" can_be_defeated = yes is_visible = { scope:num_units > 0 } }
+
+	#####		GENERAL ATTACHMENTS		#####
+	attach = { locator = general_01_loc 		entity_group = "general"		general = yes }
+
+	#####		FLAG ATTACHMENTS		#####
+	attach = { locator = flag_01_loc 			entity_group = "flag" }
+
+	#####		FLAMETHROWER ATTACHMENTS		#####
+	attach = { locator = flamethrower_01_loc 	entity_group = "flamethrower" }
+
+	#####		MACHINEGUNNER ATTACHMENTS		#####
+	attach = { locator = machinegunner_01_loc 	entity_group = "machinegunner" }
+
+	#####		CHEMICAL ATTACHMENTS		#####
+	attach = { locator = chemical_barrel_01_loc 	entity_group = "chemical_warfare" }
+	attach = { locator = chemical_cloud_loc 		entity_group = "chemical_warfare_cloud" }
+}

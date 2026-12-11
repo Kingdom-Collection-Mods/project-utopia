@@ -7,17 +7,8 @@ principle_common_financial_policy_1 = {
 	icon = "gfx/interface/icons/principles_icons/construction.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
 
-	visible = {
-		has_dlc_feature = power_bloc_features
-	}
-
 	possible = {
 		has_technology_researched = union_new_mandates
-		OR = {
-			has_law = law_type:law_international_trade
-			has_law = law_type:law_free_trade_union
-			has_law = law_type:law_protectionism_union
-		}
 	}
 	
 	power_bloc_modifier = {
@@ -40,7 +31,11 @@ principle_common_financial_policy_1 = {
 	}
 	
 	ai_weight = {
-		value = 0
+		value = 1000
+		if = {
+			limit = { power_bloc ?= { NOT = { has_identity = identity:identity_trade_league } } }
+			multiply = 0.5
+		}
 	}
 }
 
@@ -81,7 +76,7 @@ principle_common_financial_policy_2 = {
 	}
 	
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}	
 }
 
@@ -127,7 +122,7 @@ principle_common_financial_policy_3 = {
 	}
 	
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}	
 }
 
@@ -135,10 +130,6 @@ principle_common_financial_policy_3 = {
 principle_commissariat_1 = {
 	icon = "gfx/interface/icons/principles_icons/construction.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
-
-	visible = {
-		has_dlc_feature = power_bloc_features
-	}
 
 	possible = {
 		has_technology_researched = union_new_mandates
@@ -166,7 +157,30 @@ principle_commissariat_1 = {
 	}
 	
 	ai_weight = {
-		value = 0
+		value = 1000
+
+		add = {
+			value = num_subjects
+			multiply = 50
+			max = 500
+		}
+		if = {
+			limit = { exists = power_bloc }
+			add = {
+				value = power_bloc.current_cohesion_number
+				subtract = 50
+				multiply = 4
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_strategy = ai_strategy_territorial_expansion
+					has_strategy = ai_strategy_economic_imperialism
+				}
+			}
+			multiply = 0.5
+		}
 	}
 }
 
@@ -205,7 +219,12 @@ principle_commissariat_2 = {
 	}
 	
 	ai_weight = {
-		value = 1000
+		value = 2000
+
+		if = {
+			limit = { power_bloc ?= { current_cohesion_number < 50 } }
+			multiply = 0
+		}
 	}
 }
 
@@ -244,7 +263,12 @@ principle_commissariat_3 = {
 	}
 	
 	ai_weight = {
-		value = 1000
+		value = 2000
+
+		if = {
+			limit = { power_bloc ?= { current_cohesion_number < 50 } }
+			multiply = 0
+		}
 	}
 }
 
@@ -252,10 +276,6 @@ principle_commissariat_3 = {
 ut_principle_military_cooperation_1 = {
 	icon = "gfx/interface/icons/principles_icons/defensive_coorperation.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
-
-	visible = {
-		has_dlc_feature = power_bloc_features
-	}
 
 	possible = {
 		has_technology_researched = union_new_mandates
@@ -272,7 +292,34 @@ ut_principle_military_cooperation_1 = {
 	}
 
 	ai_weight = {
-		value = 0
+		value = 1000
+
+		if = {
+			limit = { ig:ig_armed_forces ?= { is_in_government = yes } }
+			add = 100
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_free_trade_union }
+			add = 100
+		}
+		if = {
+			limit = {
+				OR = {
+					has_strategy = ai_strategy_territorial_expansion
+					has_strategy = ai_strategy_world_revolution
+				}
+			}
+			multiply = 1.5
+		}
+		if = {
+			limit = {
+				OR = {
+					has_strategy = ai_strategy_socialism_in_one_country
+					has_strategy = ai_strategy_armed_isolationism
+				}
+			}
+			multiply = 1.5
+		}
 	}
 }
 
@@ -303,7 +350,7 @@ ut_principle_military_cooperation_2 = {
 	}
 	
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }
 
@@ -335,7 +382,7 @@ ut_principle_military_cooperation_3 = {
 	}
 	
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }
 
@@ -344,10 +391,6 @@ ut_modern_ideological_union_1 = {
 	icon = "gfx/interface/icons/principles_icons/creative_legislature.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
 
-	visible = {
-		has_dlc_feature = power_bloc_features
-	}
-	
 	possible = {
 		has_technology_researched = union_new_mandates
 	}
@@ -367,16 +410,31 @@ ut_modern_ideological_union_1 = {
 	}
 	
 	ai_weight = {
-		value = 0 # High base value for ideological union, but also generally useful for others
-		
-		
+		value = 1000
+
+		if = {
+			limit = { has_radical_leftist_government = yes }
+			add = 100
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_free_trade_union }
+			add = 100
+		}
 		if = {
 			limit = {
-				has_identity = identity:identity_ideological_union
-				NOT = { has_principle_group = principle_group:principle_group_creative_legislature }
-				NOT = { has_principle_group = principle_group:principle_group_ideological_truth }
+				power_bloc ?= { has_identity = identity:identity_religious }
+				ig:ig_devout ?= { is_in_government = yes }
 			}
-			add = 1000
+			add = 100
+		}
+		if = {
+			limit = {
+				OR = {
+					has_strategy = ai_strategy_world_revolution
+					has_strategy = ai_strategy_maintain_power_balance
+				}
+			}
+			multiply = 2.0
 		}
 	}
 }
@@ -404,7 +462,7 @@ ut_modern_ideological_union_2 = {
 	}
 	
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }
 
@@ -436,7 +494,7 @@ ut_modern_ideological_union_3 = {
 	}
 
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }
 
@@ -446,6 +504,10 @@ ut_modern_ideological_union_3 = {
 ut_principle_advanced_research_4 = {
 	icon = "gfx/interface/icons/principles_icons/advanced_research.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
 
 	possible = {
 		has_technology_researched = union_new_mandates
@@ -474,7 +536,16 @@ ut_principle_advanced_research_4 = {
 	}
 	
 	ai_weight = {
-		value = 50
+		value = 1000
+
+		if = {
+			limit = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+			add = 100
+		}
+		if = {
+			limit = { has_strategy = ai_strategy_progressive_agenda }
+			multiply = 1.5
+		}
 	}	
 }
 
@@ -509,7 +580,7 @@ ut_principle_advanced_research_5 = {
 	}
 	
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}	
 }
 
@@ -544,7 +615,7 @@ ut_principle_advanced_research_6 = {
 	}
 	
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}	
 }
 
@@ -552,7 +623,11 @@ ut_principle_advanced_research_6 = {
 ut_principle_freedom_of_movement_4 = {
 	icon = "gfx/interface/icons/principles_icons/freedom_of_movement.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
-	
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
 	possible = {
 		has_technology_researched = union_new_mandates
 		NOT = { has_modifier = ut_new_dawn_core_fascist_mod }
@@ -578,7 +653,49 @@ ut_principle_freedom_of_movement_4 = {
 	}
 
 	ai_weight = {
-		value = 0 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 1000
+
+		if = {
+			limit = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+			add = 100
+		}
+		if = {
+			limit = { ig:ig_industrialists ?= { is_in_government = yes } }
+			add = 100
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_free_trade_union }
+			add = 100
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_no_migration_controls }
+			add = 100
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_registration_process }
+			multiply = 0.5
+		}
+		if = {
+			limit = { has_strategy = ai_strategy_progressive_agenda }
+			multiply = 1.5
+		}
+		if = {
+			limit = {
+				OR = {
+					has_strategy = ai_strategy_conservative_agenda
+					has_strategy = ai_strategy_reactionary_agenda
+				}
+			}
+			multiply = 0.25
+		}
+		if = {
+			limit = { has_strategy = ai_strategy_industrial_expansion }
+			multiply = 1.5
+		}
+		else_if = {
+			limit = { has_strategy = ai_strategy_resource_expansion }
+			multiply = 1.25
+		}
 	}
 }
 
@@ -614,7 +731,7 @@ ut_principle_freedom_of_movement_5 = {
 	}
 
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }
 
@@ -650,7 +767,7 @@ ut_principle_freedom_of_movement_6 = {
 	}
 
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }
 
@@ -658,7 +775,11 @@ ut_principle_freedom_of_movement_6 = {
 ut_principle_war_industry_4 = {
 	icon = "gfx/interface/icons/principles_icons/military_industry.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
-	
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
 	possible = {
 		has_technology_researched = union_new_mandates
 	}
@@ -678,7 +799,41 @@ ut_principle_war_industry_4 = {
 	}
 
 	ai_weight = {
-		value = 0 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 1000
+
+		if = {
+			limit = { ig:ig_armed_forces ?= { is_in_government = yes } }
+			add = 100
+		}
+		if = {
+			limit = { "goods_production_rank(g:small_arms)" <= 3 }
+			add = 50
+		}
+		if = {
+			limit = { "goods_production_rank(g:artillery)" <= 3 }
+			add = 50
+		}
+		if = {
+			limit = { "goods_production_rank(g:ammunition)" <= 3 }
+			add = 50
+		}
+		if = {
+			limit = { exists = power_bloc }
+			add = {
+				value = power_bloc.current_cohesion_number
+				subtract = 50
+				multiply = 4
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_strategy = ai_strategy_territorial_expansion
+					has_strategy = ai_strategy_economic_imperialism
+				}
+			}
+			multiply = 0.5
+		}
 	}
 }
 
@@ -718,7 +873,12 @@ ut_principle_war_industry_5 = {
 	}
 
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
+
+		if = {
+			limit = { power_bloc ?= { current_cohesion_number < 50 } }
+			multiply = 0
+		}
 	}
 }
 
@@ -758,7 +918,12 @@ ut_principle_war_industry_6 = {
 	}
 
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
+
+		if = {
+			limit = { power_bloc ?= { current_cohesion_number < 50 } }
+			multiply = 0
+		}
 	}
 }
 
@@ -766,7 +931,11 @@ ut_principle_war_industry_6 = {
 ut_principle_food_standardization_4 = {
 	icon = "gfx/interface/icons/principles_icons/food_standardization.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
-	
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
 	possible = {
 		has_technology_researched = union_new_mandates
 	}
@@ -784,7 +953,21 @@ ut_principle_food_standardization_4 = {
 	}
 
 	ai_weight = {
-		value = 0 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 1000
+
+		if = {
+			limit = {
+				OR = {
+					ig:ig_rural_folk ?= { is_in_government = yes }
+					ig:ig_trade_unions ?= { is_in_government = yes }
+				}
+			}
+			add = 100
+		}
+		if = {
+			limit = { has_strategy = ai_strategy_agricultural_expansion }
+			multiply = 1.5
+		}
 	}
 }
 
@@ -810,7 +993,7 @@ ut_principle_food_standardization_5 = {
 	}
 
 	ai_weight = {
-		value = 0 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }
 
@@ -837,7 +1020,7 @@ ut_principle_food_standardization_6 = {
 	}
 
 	ai_weight = {
-		value = 0 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }
 
@@ -845,7 +1028,11 @@ ut_principle_food_standardization_6 = {
 ut_principle_security_bloc_4 = {
 	icon = "gfx/interface/icons/principles_icons/vassals_subjects.dds"
 	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
-	
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
 	possible = {
 		has_technology_researched = union_new_mandates
 		NOT = { has_modifier = ut_new_dawn_core_communist_mod }
@@ -880,7 +1067,31 @@ ut_principle_security_bloc_4 = {
 
 
 	ai_weight = {
-		value = 0 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 1000
+
+		add = {
+			value = num_subjects
+			multiply = 50
+			max = 500
+		}
+		if = {
+			limit = {
+				OR = {
+					ig:ig_landowners ?= { is_in_government = yes }
+					ig:ig_petty_bourgeoisie ?= { is_in_government = yes }
+				}
+			}
+			add = 100
+		}
+		if = {
+			limit = {
+				OR = {
+					has_strategy = ai_strategy_conservative_agenda
+					has_strategy = ai_strategy_reactionary_agenda
+				}
+			}
+			multiply = 1.5
+		}
 	}
 }
 
@@ -923,7 +1134,7 @@ ut_principle_security_bloc_5 = {
 
 
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }
 
@@ -966,6 +1177,6 @@ ut_principle_security_bloc_6 = {
 
 
 	ai_weight = {
-		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+		value = 2000 # AI prefers upgrading groups it has already picked to unlocking new ones
 	}
 }

@@ -1,0 +1,14 @@
+﻿on_game_started = {
+	on_actions = {
+		ut_utopia_spawn_resource_action
+	}
+}
+
+ut_utopia_spawn_resource_action = {
+	effect = {
+        ut_utopia_spawn_bauxite_effect = yes
+        ut_utopia_spawn_rare_earths_effect = yes
+        ut_utopia_spawn_renewable_resources_effect = yes
+		ut_utopia_spawn_hydro_resources_effect = yes
+	}
+}

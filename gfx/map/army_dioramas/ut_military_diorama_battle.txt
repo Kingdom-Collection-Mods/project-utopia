@@ -1,4 +1,6 @@
-﻿ut_diorama_battle_armored_infantry_01 = {
+﻿#based on diorama_battle_mechanized_01
+
+ut_diorama_battle_armored_infantry_01 = {
 
 	# Unit composition is checked when picking a diorama for a certain province
 	# The closer the composition of the army in the province corresponds to the percentage, the higher the chance of choosing this diorama
@@ -11,7 +13,7 @@
 	required_unit_types = { combat_unit_type_armored_infantry }
 
 	# Distance between the center of the diorama and the frontline
-	distance = 5
+	distance = 7
 	battle_side = either
 
 
@@ -40,7 +42,7 @@
 				scale = 1.0 }
 
 	locator = { name = "infantry_04_loc" 
-				position = { 0.465 0.231 -0.027 } 
+				position = { 3.375 0.0 3.239 } 
 				rotation = { 0.0 0.0 0.0 } 
 				scale = 1.0 }
 
@@ -50,12 +52,12 @@
 				scale = 1.0 }
 
 	locator = { name = "infantry_06_loc" 
-				position = { -1.85 0.683 -1.951 } 
+				position = { -2.408 0.0 1.835 } 
 				rotation = { 0.0 0.0 0.0 } 
 				scale = 1.0 }
 
 	locator = { name = "infantry_07_loc" 
-				position = { -2.457 0.0 0.057 } 
+				position = { -0.451 0.0 3.672 } 
 				rotation = { 0.0 0.0 0.0 } 
 				scale = 1.0 }
 
@@ -71,7 +73,7 @@
 
 	#####		ARTILLERY LOCATORS		#####
 	locator = { name = "artillery_01_loc" 
-				position = { -2.408 0.0 1.835 } 
+				position = { -1.85 0.683 -1.951 } 
 				rotation = { 0.0 0.0 0.0 } 
 				scale = 1.0 }
 
@@ -82,12 +84,23 @@
 
 	#####		CAVALRY LOCATORS		#####
 	locator = { name = "cavalry_01_loc" 
-				position = { 3.375 0.0 3.239 } 
+				position = { 0.465 0.231 -0.027 } 
 				rotation = { 18.44 0.0 0.0 } 
 				scale = 1.0 }
 
 	locator = { name = "cavalry_02_loc" 
-				position = { -0.451 0.0 3.672 } 
+				position = { -2.457 0.0 0.057 } 
+				rotation = { -6.817 0.0 0.0 } 
+				scale = 1.0 }
+				
+	#####		CAVALRY AIR LOCATORS		#####
+	locator = { name = "ut_cavalry_airborne_01_loc" 
+				position = { 0.465 3.231 -0.027 } 
+				rotation = { 18.44 0.0 0.0 } 
+				scale = 1.0 }
+
+	locator = { name = "ut_cavalry_airborne_02_loc" 
+				position = { -2.457 3.0 0.057 } 
 				rotation = { -6.817 0.0 0.0 } 
 				scale = 1.0 }
 
@@ -130,15 +143,15 @@
 
 
 	#####		FLAG ATTACHMENTS		#####
-	attach = { locator = mechanized_ground_loc entity = "diorama_battle_mechanized_ground_01_entity" }
+	attach = { locator = mechanized_ground_loc entity = "trl3d_battle_mechanized_ground_clean_01_entity" }
 
 	#####		FLAG ATTACHMENTS		#####
 	attach = { locator = infantry_01_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_02_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
-	attach = { locator = infantry_03_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
-	attach = { locator = infantry_04_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_03_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_04_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_05_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
-	attach = { locator = infantry_06_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_06_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_07_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_08_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_09_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
@@ -150,6 +163,10 @@
 	#####		FLAG ATTACHMENTS		#####
 	attach = { locator = cavalry_01_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = cavalry_02_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+
+	#####		CAVALRY AIR ATTACHMENTS		#####
+	attach = { locator = ut_cavalry_airborne_01_loc combat_unit_group = combat_unit_group_cavalry   entity_group = "ut_cavalry_airborne"  can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = ut_cavalry_airborne_02_loc combat_unit_group = combat_unit_group_cavalry   entity_group = "ut_cavalry_airborne" can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 
 	#####		FLAG ATTACHMENTS		#####
 	attach = { locator = general_01_loc 		entity_group = "general"		general = yes }
@@ -181,7 +198,7 @@ ut_diorama_battle_motorized_infantry_01 = {
 	required_unit_types = { combat_unit_type_motorized_infantry }
 
 	# Distance between the center of the diorama and the frontline
-	distance = 5
+	distance = 6
 	battle_side = either
 
 
@@ -210,7 +227,7 @@ ut_diorama_battle_motorized_infantry_01 = {
 				scale = 1.0 }
 
 	locator = { name = "infantry_04_loc" 
-				position = { 0.465 0.231 -0.027 } 
+				position = { 3.375 0.0 3.239 } 
 				rotation = { 0.0 0.0 0.0 } 
 				scale = 1.0 }
 
@@ -220,12 +237,12 @@ ut_diorama_battle_motorized_infantry_01 = {
 				scale = 1.0 }
 
 	locator = { name = "infantry_06_loc" 
-				position = { -1.85 0.683 -1.951 } 
+				position = { -2.408 0.0 1.835 } 
 				rotation = { 0.0 0.0 0.0 } 
 				scale = 1.0 }
 
 	locator = { name = "infantry_07_loc" 
-				position = { -2.457 0.0 0.057 } 
+				position = { -0.451 0.0 3.672 } 
 				rotation = { 0.0 0.0 0.0 } 
 				scale = 1.0 }
 
@@ -241,7 +258,7 @@ ut_diorama_battle_motorized_infantry_01 = {
 
 	#####		ARTILLERY LOCATORS		#####
 	locator = { name = "artillery_01_loc" 
-				position = { -2.408 0.0 1.835 } 
+				position = { -1.85 0.683 -1.951 } 
 				rotation = { 0.0 0.0 0.0 } 
 				scale = 1.0 }
 
@@ -252,12 +269,23 @@ ut_diorama_battle_motorized_infantry_01 = {
 
 	#####		CAVALRY LOCATORS		#####
 	locator = { name = "cavalry_01_loc" 
-				position = { 3.375 0.0 3.239 } 
+				position = { 0.465 0.231 -0.027 } 
 				rotation = { 18.44 0.0 0.0 } 
 				scale = 1.0 }
 
 	locator = { name = "cavalry_02_loc" 
-				position = { -0.451 0.0 3.672 } 
+				position = { -2.457 0.0 0.057 } 
+				rotation = { -6.817 0.0 0.0 } 
+				scale = 1.0 }
+				
+	#####		CAVALRY AIR LOCATORS		#####
+	locator = { name = "ut_cavalry_airborne_01_loc" 
+				position = { 0.465 3.231 -0.027 } 
+				rotation = { 18.44 0.0 0.0 } 
+				scale = 1.0 }
+
+	locator = { name = "ut_cavalry_airborne_02_loc" 
+				position = { -2.457 3.0 0.057 } 
 				rotation = { -6.817 0.0 0.0 } 
 				scale = 1.0 }
 
@@ -300,15 +328,15 @@ ut_diorama_battle_motorized_infantry_01 = {
 
 
 	#####		FLAG ATTACHMENTS		#####
-	attach = { locator = mechanized_ground_loc entity = "diorama_battle_mechanized_ground_01_entity" }
+	attach = { locator = mechanized_ground_loc entity = "trl3d_battle_mechanized_ground_clean_01_entity" }
 
 	#####		FLAG ATTACHMENTS		#####
 	attach = { locator = infantry_01_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_02_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
-	attach = { locator = infantry_03_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
-	attach = { locator = infantry_04_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_03_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_04_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_05_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
-	attach = { locator = infantry_06_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	attach = { locator = infantry_06_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_07_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_08_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_09_loc 		combat_unit_group = combat_unit_group_infantry 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
@@ -320,6 +348,10 @@ ut_diorama_battle_motorized_infantry_01 = {
 	#####		FLAG ATTACHMENTS		#####
 	attach = { locator = cavalry_01_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = cavalry_02_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	
+	#####		CAVALRY AIR ATTACHMENTS		#####
+	attach = { locator = ut_cavalry_airborne_01_loc combat_unit_group = combat_unit_group_cavalry   entity_group = "ut_cavalry_airborne" can_be_defeated = yes is_visible = { scope:num_units > 0 } }
+	attach = { locator = ut_cavalry_airborne_02_loc combat_unit_group = combat_unit_group_cavalry   entity_group = "ut_cavalry_airborne" can_be_defeated = yes is_visible = { scope:num_units > 0 } }
 
 	#####		FLAG ATTACHMENTS		#####
 	attach = { locator = general_01_loc 		entity_group = "general"		general = yes }

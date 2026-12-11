@@ -151,3 +151,12 @@ high_voltage_electricity = {
 	prestige_factor = 5
 	tradeable = no
 }
+
+tradable_electricity = {
+	texture = "gfx/interface/icons/goods_icons/energy_carriers.dds"
+	cost = 20
+	category = industrial
+
+	prestige_factor = 5
+	tradeable = yes
+}
