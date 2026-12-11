@@ -28,7 +28,7 @@ ut_make_collaborationist_government = {
 	possible = {
 		OR = {
 			has_modifier = ut_new_dawn_core_fascist_mod
-			has_modifier = ut_new_dawn_core_autocrat_mod
+			has_modifier = ut_new_dawn_core_autocratic_mod
 		}
 		# trigger to determine if a goal with its target data is listed when selecting a war goal in the diplo play panel
 		# scopes: root = holder, creator_country, diplomatic_play, target_country, target_state, stakeholder, target_region, article_options
