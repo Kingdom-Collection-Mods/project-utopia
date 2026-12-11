@@ -6,11 +6,15 @@
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
 		
 		if = {
 			limit = { 
@@ -30,11 +34,15 @@ utopia_track_02 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
 		
 		if = {
 			limit = { 
@@ -54,11 +62,15 @@ utopia_track_03 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
 		
 		if = {
 			limit = { 
@@ -78,11 +90,15 @@ utopia_track_04 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
 		
 		if = {
 			limit = { 
@@ -102,11 +118,15 @@ utopia_track_05 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
 		
 		if = {
 			limit = { 
@@ -126,11 +146,15 @@ utopia_track_06 = {
 	pause_factor = 50
 	mood = yes
 	can_be_interrupted = yes
-	is_valid = {
-		has_technology_researched = consumer_goods_main_analog
-	}
-	weight = {
-        value = 50
+
+  	weight = {
+        value = 10
+		if = {
+			limit = {
+				has_technology_researched = consumer_goods_main_analog
+			}
+			add = 50
+		}
 		
 		if = {
 			limit = { 
