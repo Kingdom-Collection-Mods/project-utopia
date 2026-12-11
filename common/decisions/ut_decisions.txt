@@ -121,8 +121,14 @@ ut_apply_project_utopia_post_game_start = {
 	}
 
 	when_taken = {
-        ut_utopia_spawn_bauxite_effect = yes
-        ut_utopia_spawn_rare_earths_effect = yes
+		if = {
+			limit = {
+				#deprecate condition, only for patch 12 after game start not to duplicate mining resource spawn
+				NOT = { has_global_variable = ut_utopia_mining_enabled_post_game_start_var }
+			}
+			ut_utopia_spawn_bauxite_effect = yes
+			ut_utopia_spawn_rare_earths_effect = yes
+		}
         # in ut_apply_patch_13_post_game_start_effect
 		# ut_utopia_spawn_renewable_resources_effect = yes
 		# ut_utopia_spawn_hydro_resources_effect = yes
@@ -855,10 +861,11 @@ ut_law_forced_laborers_enact = {
 	is_shown = {
 		is_player = yes
 		NOT = { has_law = law_type:ut_law_forced_laborers }	
+		has_modifier = ut_new_dawn_core_fascist_mod
 	}
 	
 	possible = {
-		has_modifier = ut_new_dawn_core_fascist_mod
+		has_modifier = je_ut_new_dawn_fascist_conformity_mod
 		OR = {
 			has_law = law_type:law_debt_slavery
 			has_law = law_type:law_slave_trade

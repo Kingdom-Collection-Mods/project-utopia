@@ -243,6 +243,20 @@ ut_fund_opposition = {
 
 		requirement_to_maintain = {
 			trigger = {
+				scope:target_country = {
+					NOT = { has_law_or_variant = law_type:law_outlawed_dissent }
+					NOT = {
+						has_diplomatic_pact = {
+							who = root
+							type = embargo
+						}
+					}
+				}
+			}
+		}
+
+		requirement_to_maintain = {
+			trigger = {
 				has_diplomatic_relevance = scope:target_country
 			}
 		}
