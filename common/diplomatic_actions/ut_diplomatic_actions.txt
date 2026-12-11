@@ -481,7 +481,7 @@ ut_new_dawn_start_propaganda_campaign = {
 				scope:target_country = { has_modifier = ut_new_dawn_core_autocratic_mod }
 			}
 		}
-		highest_overlapping_interest_tier = { target = scope:target_country value >= 1 }
+		highest_overlapping_interest_tier = { target = scope:target_country value >= 3 }
 	}
 	
 	possible = {

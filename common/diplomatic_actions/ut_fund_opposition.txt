@@ -21,7 +21,7 @@ ut_fund_opposition = {
 			NOT = { is_country_type = decentralized }
 			is_revolutionary = no
 		}
-		highest_overlapping_interest_tier = { target = scope:target_country value >= 1 }
+		highest_overlapping_interest_tier = { target = scope:target_country value >= 2 }
 	}
 
 	possible = {
