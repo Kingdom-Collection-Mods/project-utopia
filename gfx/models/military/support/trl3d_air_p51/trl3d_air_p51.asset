@@ -1,0 +1,18 @@
+pdxmesh = {
+ name = "trl3d_air_p51_mesh"
+ file = "trl3d_air_p51.mesh"
+ lod_percentages = { lod = { index = 1 percent = 8.0 } lod = { index = 2 percent = 2.0 } }
+ animation = { id = "flight" type = "trl3d_air_p51_flight.anim" }
+ meshsettings = { name = "LOD_Group|LOD_0|trl3d_air_p51_0.001" index = 0 texture_diffuse = "trl3d_air_p51_diffuse.dds" texture_normal = "trl3d_air_p51_normal.dds" texture_specular = "trl3d_air_p51_properties.dds" shader = "standard" shader_file = "gfx/FX/pdxmesh.shader" }
+ meshsettings = { name = "LOD_Group|LOD_1|trl3d_air_p51_1.001" index = 0 texture_diffuse = "trl3d_air_p51_diffuse.dds" texture_normal = "trl3d_air_p51_normal.dds" texture_specular = "trl3d_air_p51_properties.dds" shader = "standard" shader_file = "gfx/FX/pdxmesh.shader" }
+ meshsettings = { name = "LOD_Group|LOD_2|trl3d_air_p51_2.001" index = 0 texture_diffuse = "trl3d_air_p51_diffuse.dds" texture_normal = "trl3d_air_p51_normal.dds" texture_specular = "trl3d_air_p51_properties.dds" shader = "standard" shader_file = "gfx/FX/pdxmesh.shader" }
+}
+entity = { name = "trl3d_air_p51_entity" pdxmesh = "trl3d_air_p51_mesh" default_state = "moving"
+ state = { name = "moving" animation = "flight" looping = yes time_offset = { 0.0 5.0 } }
+ state = { name = "idle" animation = "flight" looping = yes time_offset = { 0.0 5.0 } }
+ state = { name = "walk" animation = "flight" looping = yes time_offset = { 0.0 5.0 } }
+ state = { name = "defend" animation = "flight" looping = yes time_offset = { 0.0 5.0 } }
+ state = { name = "advance" animation = "flight" looping = yes time_offset = { 0.0 5.0 } }
+ state = { name = "victory" animation = "flight" looping = yes time_offset = { 0.0 5.0 } }
+ state = { name = "defeat" animation = "flight" looping = yes time_offset = { 0.0 5.0 } }
+}
