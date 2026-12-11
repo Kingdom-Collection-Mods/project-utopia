@@ -1,0 +1,63 @@
+﻿pdxmesh = {
+    name = "trl3d_lvt4_mesh"
+    file = "trl3d_lvt4.mesh"
+    lod_percentages = {
+        lod = { index = 1 percent = 8.0 }
+        lod = { index = 2 percent = 4.0 }
+        lod = { index = 3 percent = 2.0 }
+    }
+    meshsettings = {
+        name = "LOD_Group|LOD_0|trl3d_lvt4_0.001"
+        index = 0
+        texture_diffuse = "trl3d_lvt4_diffuse.dds"
+        texture_normal = "trl3d_lvt4_normal.dds"
+        texture_specular = "trl3d_lvt4_properties.dds"
+        shader = "standard"
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_Group|LOD_1|trl3d_lvt4_1.001"
+        index = 0
+        texture_diffuse = "trl3d_lvt4_diffuse.dds"
+        texture_normal = "trl3d_lvt4_normal.dds"
+        texture_specular = "trl3d_lvt4_properties.dds"
+        shader = "standard"
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_Group|LOD_2|trl3d_lvt4_2.001"
+        index = 0
+        texture_diffuse = "trl3d_lvt4_diffuse.dds"
+        texture_normal = "trl3d_lvt4_normal.dds"
+        texture_specular = "trl3d_lvt4_properties.dds"
+        shader = "standard"
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_Group|LOD_3|trl3d_lvt4_3.001"
+        index = 0
+        texture_diffuse = "trl3d_lvt4_diffuse.dds"
+        texture_normal = "trl3d_lvt4_normal.dds"
+        texture_specular = "trl3d_lvt4_properties.dds"
+        shader = "standard"
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    animation = { id = "trl3d_lvt4_idle_animation" type = "trl3d_lvt4_idle.anim" }
+    animation = { id = "trl3d_lvt4_walk_animation" type = "trl3d_lvt4_walk.anim" }
+}
+
+entity = {
+    name = "trl3d_lvt4_entity"
+    pdxmesh = "trl3d_lvt4_mesh"
+    scale = 0.75
+
+    # Static mesh: remain visible when a battle parent enters a combat state.
+    get_state_from_parent = yes
+    default_state = "idle"
+    state = { name = "idle" animation = "trl3d_lvt4_idle_animation" looping = yes }
+    state = { name = "walk" animation = "trl3d_lvt4_walk_animation" looping = yes }
+    state = { name = "defend" animation = "trl3d_lvt4_idle_animation" looping = yes }
+    state = { name = "advance" animation = "trl3d_lvt4_walk_animation" looping = yes }
+    state = { name = "victory" animation = "trl3d_lvt4_idle_animation" looping = yes }
+    state = { name = "defeat" animation = "trl3d_lvt4_idle_animation" looping = yes }
+}
