@@ -58,8 +58,12 @@ entity = {
     state = { name = "idle" animation = "bm21_grad_idle_animation" looping = yes }
     state = { name = "walk" animation = "bm21_grad_idle_animation" looping = yes }
     state = { name = "defend" animation = "bm21_grad_fire_defensive_animation" looping = yes time_offset = { 0.0 5.0 }
+        event = { time = 2.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
+        event = { time = 8.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
     }
     state = { name = "advance" animation = "bm21_grad_fire_aggressive_animation" looping = yes time_offset = { 0.0 5.0 }
+        event = { time = 1.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
+        event = { time = 7.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
     }
     state = { name = "victory" animation = "bm21_grad_idle_animation" looping = yes }
     state = { name = "defeat" animation = "bm21_grad_idle_animation" looping = yes }
