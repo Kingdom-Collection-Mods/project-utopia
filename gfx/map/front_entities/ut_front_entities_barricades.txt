@@ -30,6 +30,9 @@ ut_military_barricade_armored_01_diorama_entity = {
 	group = "barricade"
 	
 	trigger = {
-		scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+		OR = {
+			scope:combat_unit_type = unit_type:combat_unit_type_task_force_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+		}
 	}
 }

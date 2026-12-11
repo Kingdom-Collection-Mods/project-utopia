@@ -1,23 +1,147 @@
-﻿#################################################################
+#################################################################
 #####					INFANTRY UNITS						#####
 #################################################################
 
-ut_military_infantry_generic_task_force_diorama_entity = {
-	entity = "military_tank_light_generic_entity"
+ut_military_infantry_generic_armored_diorama_entity = {
+	entity = "type59_entity"
 
-	group = "infantry"
+	group = "ut_infantry_tank"
 	
 	trigger = {
-		scope:combat_unit_type = unit_type:combat_unit_type_task_force_infantry
+		OR = {
+			scope:combat_unit_type = unit_type:combat_unit_type_task_force_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+		}
 	}
 }
 
-ut_military_infantry_european_armored_diorama_entity = {
-	entity = "military_tank_light_generic_entity"
+ut_military_infantry_generic_motorized_diorama_entity = {
+	entity = "trl3d_chaffee_entity"
+
+	group = "ut_infantry_tank"
+
+	trigger = {
+		scope:combat_unit_type = unit_type:combat_unit_type_motorized_infantry
+	}
+}
+
+ut_military_infantry_advanced_marines_generic_diorama_entity = {
+	entity = "trl3d_lvtp7_entity"
 
 	group = "infantry"
-	
+
 	trigger = {
-		scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+		scope:combat_unit_type = unit_type:combat_unit_type_advanced_marines
+	}
+}
+
+
+ut_military_infantry_european_mechanized_diorama_entity = {
+	entity = "military_infantry_european_mechanized_entity"
+
+	group = "infantry"
+
+	trigger = {
+		scope:culture = {
+			OR = {
+				has_culture_graphics = european
+				has_culture_graphics = french
+				has_culture_graphics = brazilian
+				has_culture_graphics = balkan
+			}
+		}
+		OR = {
+			scope:combat_unit_type = unit_type:combat_unit_type_motorized_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_task_force_infantry
+		}
+	}
+}
+
+ut_military_infantry_african_mechanized_diorama_entity = {
+	entity = "military_infantry_african_mechanized_entity"
+
+	group = "infantry"
+
+	trigger = {
+		scope:culture = {
+			has_culture_graphics = african
+		}
+		OR = {
+			scope:combat_unit_type = unit_type:combat_unit_type_motorized_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_task_force_infantry
+		}
+	}
+}
+
+ut_military_infantry_arabic_mechanized_diorama_entity = {
+	entity = "military_infantry_arabic_mechanized_entity"
+
+	group = "infantry"
+
+	trigger = {
+		scope:culture = {
+			has_culture_graphics = arabic
+		}
+		OR = {
+			scope:combat_unit_type = unit_type:combat_unit_type_motorized_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_task_force_infantry
+		}
+	}
+}
+
+ut_military_infantry_eastasian_mechanized_diorama_entity = {
+	entity = "military_infantry_eastasian_mechanized_entity"
+
+	group = "infantry"
+
+	trigger = {
+		scope:culture = {
+			has_culture_graphics = east_asian
+		}
+		OR = {
+			scope:combat_unit_type = unit_type:combat_unit_type_motorized_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_task_force_infantry
+		}
+	}
+}
+
+ut_military_infantry_southasian_mechanized_diorama_entity = {
+	entity = "military_infantry_southasian_mechanized_entity"
+
+	group = "infantry"
+
+	trigger = {
+		scope:culture = {
+			has_culture_graphics = south_asian
+		}
+		OR = {
+			scope:combat_unit_type = unit_type:combat_unit_type_motorized_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_task_force_infantry
+		}
+	}
+}
+
+ut_military_infantry_nativeamerican_mechanized_diorama_entity = {
+	entity = "military_infantry_european_mechanized_entity"
+
+	group = "infantry"
+
+	trigger = {
+		scope:culture = {
+			OR = {
+				has_culture_graphics = decentralised_americas
+				has_culture_graphics = polynesian
+			}
+		}
+		OR = {
+			scope:combat_unit_type = unit_type:combat_unit_type_motorized_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_armored_infantry
+			scope:combat_unit_type = unit_type:combat_unit_type_task_force_infantry
+		}
 	}
 }
