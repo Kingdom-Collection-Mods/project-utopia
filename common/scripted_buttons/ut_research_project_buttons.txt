@@ -1,4 +1,4 @@
-ut_research_projects_nuclear_power_button = {
+﻿ut_research_projects_nuclear_power_button = {
 	name = "ut_research_projects_nuclear_power_button_name"
 	desc = "ut_research_projects_nuclear_power_button_desc"
 
@@ -47,6 +47,16 @@ ut_research_projects_nuclear_power_button = {
 			type = ut_je_ut_research_nuclear_power
 		}
 	}
+	
+	ai_chance = {
+		value = 1
+		if = {
+			limit = {
+				produced_bureaucracy > 1000
+			}
+			add = 100
+		}
+	}
 }
 
 ut_research_projects_nuclear_weapons_button = {
@@ -74,6 +84,16 @@ ut_research_projects_nuclear_weapons_button = {
 		}
 		add_journal_entry = {
 			type = ut_je_ut_research_nuclear_weapons
+		}
+	}
+
+	ai_chance = {
+		value = 1
+		if = {
+			limit = {
+				produced_bureaucracy > 1000
+			}
+			add = 100
 		}
 	}
 }
@@ -123,6 +143,16 @@ ut_research_projects_high_tech_computers_button = {
 		}
 		add_journal_entry = {
 			type = ut_je_ut_research_high_tech_computers_research
+		}
+	}
+
+	ai_chance = {
+		value = 1
+		if = {
+			limit = {
+				produced_bureaucracy > 1000
+			}
+			add = 100
 		}
 	}
 }
