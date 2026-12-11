@@ -1,4 +1,4 @@
-﻿# Project Utopia - Asset Attributions and License Notices
+# Project Utopia - Asset Attributions and License Notices
 
 ## BM-21 Grad
 Asset folder: gfx\models\military\land\bm21_grad
