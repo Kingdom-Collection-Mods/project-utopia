@@ -41,20 +41,20 @@ ut_diorama_battle_marines_03 = {
 				rotation = { 0.0 0.0 0.0 }
 				scale = 1.0 }
 
-	locator = { name = "infantry_04_loc"
-				position = { 0.59 -0.0 1.579 }
-				rotation = { 0.0 0.0 0.0 }
-				scale = 1.0 }
+	# locator = { name = "infantry_04_loc"
+	# 			position = { 0.59 -0.0 1.579 }
+	# 			rotation = { 0.0 0.0 0.0 }
+	# 			scale = 1.0 }
 
 	locator = { name = "infantry_05_loc"
 				position = { -1.51 0.253 0.156 } #z -0.5
 				rotation = { 0.0 0.0 0.0 }
 				scale = 1.0 }
 
-	locator = { name = "infantry_06_loc"
-				position = { -2.148 0.253 0.29 }
-				rotation = { 0.0 0.0 0.0 }
-				scale = 1.0 }
+	# locator = { name = "infantry_06_loc"
+	# 			position = { -2.148 0.253 0.29 }
+	# 			rotation = { 0.0 0.0 0.0 }
+	# 			scale = 1.0 }
 
 	locator = { name = "infantry_07_loc"
 				position = { -0.474 0.253 0.223 }
@@ -150,9 +150,9 @@ ut_diorama_battle_marines_03 = {
 	attach = { locator = infantry_01_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_02_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_03_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
-	attach = { locator = infantry_04_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	#attach = { locator = infantry_04_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_05_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "ut_infantry_tank" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
-	attach = { locator = infantry_06_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+	#attach = { locator = infantry_06_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_07_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = infantry_08_loc 		combat_unit_group = combat_unit_group_marines 		entity_group = "infantry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 
