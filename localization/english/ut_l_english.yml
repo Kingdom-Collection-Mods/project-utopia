@@ -904,9 +904,9 @@ l_english:
  concept_ut_nd_abilities_desc: "One-time or repeatable actions that provide significant effects. Each ideology has a base set of abilities and unique abilities that require different actions and provide various effects. They usually cost [concept_ut_nd_progress_points]."
 
 # Subject types
- subject_type_ut_collaborationist_government: "@protectorate! $subject_type_ut_collaborationist_government_no_icon$"
+ subject_type_ut_collaborationist_government: "@ut_collaborationist_government! $subject_type_ut_collaborationist_government_no_icon$"
  subject_type_ut_collaborationist_government_no_icon: "Collaboration Government"
- subject_type_ut_commissariat: "@puppet! $subject_type_ut_commissariat_no_icon$"
+ subject_type_ut_commissariat: "@ut_commissariat! $subject_type_ut_commissariat_no_icon$"
  subject_type_ut_commissariat_no_icon: "Commissariat"
 
  concept_ut_collaborationist_government: "$ut_collaborationist_government$"

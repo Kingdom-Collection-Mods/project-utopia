@@ -903,9 +903,9 @@
  concept_ut_nd_abilities_desc: "Einmalige oder wiederholbare Fähigkeiten, die bedeutende Effekte bieten. Jede Ideologie hat einen Basissatz und einzigartige Fähigkeiten, die unterschiedliche Aktionen erfordern und verschiedene Effekte bieten - kosten normalerweise [concept_ut_nd_progress_points]."
 
 # Subject types
- subject_type_ut_collaborationist_government: "@protectorate! $subject_type_ut_collaborationist_government_no_icon$"
+ subject_type_ut_collaborationist_government: "@ut_collaborationist_government! $subject_type_ut_collaborationist_government_no_icon$"
  subject_type_ut_collaborationist_government_no_icon: "Kollaborationsregierung"
- subject_type_ut_commissariat: "@puppet! $subject_type_ut_commissariat_no_icon$"
+ subject_type_ut_commissariat: "@ut_commissariat! $subject_type_ut_commissariat_no_icon$"
  subject_type_ut_commissariat_no_icon: "Kommissariat"
 
  concept_ut_collaborationist_government: "$ut_collaborationist_government$"

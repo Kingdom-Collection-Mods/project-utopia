@@ -28,6 +28,24 @@ texticon = {
   }
 }
 
+texticon = {
+  icon = ut_commissariat
+  iconsize = {
+    offset = { 0 7 }
+    texture = "gfx/interface/icons/lens_toolbar_icons/ut_commissariat.dds"
+    fontsize = 22
+  }
+}
+
+texticon = {
+  icon = ut_collaborationist_government
+  iconsize = {
+    offset = { 0 7 }
+    texture = "gfx/interface/icons/lens_toolbar_icons/ut_collaborationist_government.dds"
+    fontsize = 22
+  }
+}
+
 
 texticon = {
   icon = ut_nd_communist
