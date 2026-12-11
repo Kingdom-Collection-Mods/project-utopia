@@ -372,11 +372,6 @@ event_new_dawn_fascist.3 = {
 			id = event_new_dawn_fascist.3
 			popup = yes
 		}
-	
-		set_variable = {
-			name = ut_fascist_scape_goat_target_potential_1_var
-			value = scope:ut_fascist_scape_goat_target_potential_1
-		}
 	}
 	option = {
 		trigger = {
