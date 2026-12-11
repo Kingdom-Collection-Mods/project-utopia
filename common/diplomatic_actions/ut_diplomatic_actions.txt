@@ -1506,6 +1506,10 @@ ut_establish_commissariat = {
 			}
 		}
 		scope:target_country = {
+			OR = {
+				is_subject_type = subject_type_puppet
+				liberty_desire < 25
+			}
 			liberty_desire < 75
 			NOT = { is_diplomatic_play_enemy_of = root }
 		}
@@ -1516,14 +1520,24 @@ ut_establish_commissariat = {
 		ut_add_new_dawn_core_progress = {
 			VALUE = -10
 		}
-		scope:target_country = {
+		if = {
+			limit = {
+				scope:target_country = {
+					country_rank >= rank_value:great_power
+				}
+			}
 			change_subject_type = subject_type_ut_commissariat
+		}
+		else = {
+			scope:target_country = {
+				change_subject_type = subject_type_ut_collaborationist_government
+			}
 		}
 	}
 
 	ai = {
 		will_propose = {
-			always = yes
+			always = no
 		}
 	}
 }
