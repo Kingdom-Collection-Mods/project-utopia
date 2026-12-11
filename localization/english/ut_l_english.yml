@@ -910,7 +910,7 @@
  subject_type_ut_commissariat_no_icon: "Commissariat"
 
  concept_ut_collaborationist_government: "$ut_collaborationist_government$"
- concept_ut_collaborationist_government_desc: "[Concept('concept_ut_nd_fascist_core', 'Fascist')] may turn any [concept_country] into their $concept_ut_collaborationist_government$ ([concept_subject]). A $concept_ut_collaborationist_government$ is a [concept_subject_type] that cannot start their own [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] and can be swayed to join their [Concept('concept_overlord','$concept_overlord_possessive|q$')] [Concept('concept_war','$concept_wars|q$')], and must also pay #v 20%#! of their [concept_treasury] income to their $concept_overlord$ each week. An $concept_overlord$ may force them to become a [concept_ut_commissariat] if is not a [concept_great_power]."
+ concept_ut_collaborationist_government_desc: "[Concept('concept_ut_nd_fascist_core', 'Fascist')] may turn any [concept_country] into their $concept_ut_collaborationist_government$ ([concept_subject]). A $concept_ut_collaborationist_government$ is a [concept_subject_type] that cannot start their own [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] and can be swayed to join their [Concept('concept_overlord','$concept_overlord_possessive|q$')] [Concept('concept_war','$concept_wars|q$')], and must also pay #v 20%#! of their [concept_treasury] income to their $concept_overlord$ each week. An $concept_overlord$ may reduce their autonomy to [concept_ut_commissariat]."
 
  ut_collaborationist_government: "Collaboration Government"
  ut_collaborationist_government_action_name: "$ut_collaborationist_government$"
