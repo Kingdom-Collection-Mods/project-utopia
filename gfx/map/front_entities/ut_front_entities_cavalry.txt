@@ -35,7 +35,7 @@
 ut_military_cavalry_support_systems_generic_diorama_entity = {
 	entity = "trl3d_air_p51_entity"
 
-	group = "cavalry"
+	group = "ut_cavalry_airborne"
 	
 	trigger = {
 		scope:combat_unit_type = unit_type:combat_unit_type_support_systems
@@ -45,7 +45,7 @@ ut_military_cavalry_support_systems_generic_diorama_entity = {
 ut_military_cavalry_advanced_support_systems_generic_diorama_entity = {
 	entity = "trl3d_air_mh60_entity"
 
-	group = "cavalry"
+	group = "ut_cavalry_airborne"
 	
 	trigger = {
 		scope:combat_unit_type = unit_type:combat_unit_type_advanced_support_systems

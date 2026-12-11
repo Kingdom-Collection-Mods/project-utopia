@@ -1,4 +1,4 @@
-# based on diorama_battle_marines_03
+﻿# based on diorama_battle_marines_03
 ut_diorama_battle_marines_03 = {
 
 	# Unit composition is checked when picking a diorama for a certain province
@@ -98,6 +98,12 @@ ut_diorama_battle_marines_03 = {
 				rotation = { 0.0 0.0 0.0 }
 				scale = 1.0 }
 
+	#####		CAVALRY AIR LOCATORS		#####
+		locator = { name = "ut_cavalry_airborne_01_loc"
+				position = { 0.776 3.253 -0.227 }
+				rotation = { 0.0 0.0 0.0 }
+				scale = 1.0 }
+
 	#####		GENERAL LOCATORS		#####
 	locator = { name = "general_01_loc"
 				position = { -1.357 0.253 -1.014 }
@@ -159,6 +165,9 @@ ut_diorama_battle_marines_03 = {
 	attach = { locator = cavalry_01_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = cavalry_02_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
 	attach = { locator = cavalry_03_loc 		combat_unit_group = combat_unit_group_cavalry 		entity_group = "cavalry" 		can_be_defeated = yes	is_visible = { scope:num_units > 0 } }
+
+	#####		CAVALRY AIR ATTACHMENTS		#####
+	attach = { locator = ut_cavalry_airborne_01_loc combat_unit_group = combat_unit_group_cavalry   entity_group = "ut_cavalry_airborne" can_be_defeated = yes is_visible = { scope:num_units > 0 } }
 
 	#####		GENERAL ATTACHMENTS		#####
 	attach = { locator = general_01_loc 		entity_group = "general"		general = yes }
