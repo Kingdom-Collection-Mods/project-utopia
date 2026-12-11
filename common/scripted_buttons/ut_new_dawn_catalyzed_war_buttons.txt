@@ -10,6 +10,7 @@
 		NOT = { has_treaty_alliance_with = { TARGET = global_var:ut_catalyzed_war_target } }
 		NOT = { has_treaty_defensive_pact_with = { TARGET = global_var:ut_catalyzed_war_target } }
 		NOT = { has_treaty_guarantee_independence_with = { TARGET = global_var:ut_catalyzed_war_target } }
+		NOT = { is_diplomatic_play_enemy_of = global_var:ut_catalyzed_war_initiator }
 	}
 	effect = {
 		if = {
@@ -91,6 +92,7 @@ ut_catalyzed_war_join_target = {
 		NOT = { has_treaty_alliance_with = { TARGET = global_var:ut_catalyzed_war_initiator } }
 		NOT = { has_treaty_defensive_pact_with = { TARGET = global_var:ut_catalyzed_war_initiator } }
 		NOT = { has_treaty_guarantee_independence_with = { TARGET = global_var:ut_catalyzed_war_initiator } }
+		NOT = { is_diplomatic_play_enemy_of = global_var:ut_catalyzed_war_target }
 	}
 	effect = {
 		if = {
