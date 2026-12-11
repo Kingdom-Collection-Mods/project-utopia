@@ -393,12 +393,11 @@
 
 	on_yearly_pulse = {
 		effect = {
+			#depreacted to apply patch 13 to ongoing patch 12 game
 			if = {
 				limit = {
 					NOT = { has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var }
-					any_scope_building = {
-						is_building_type = building_ut_research_institute
-					}
+					has_building = building_ut_research_institute
 					NOT = { has_journal_entry = ut_je_research_projects }
 				}
 				add_journal_entry = {
