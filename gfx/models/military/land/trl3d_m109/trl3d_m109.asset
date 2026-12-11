@@ -1,4 +1,4 @@
-﻿pdxmesh = {
+pdxmesh = {
     name = "trl3d_m109_mesh"
     file = "trl3d_m109.mesh"
     lod_percentages = {
@@ -63,8 +63,9 @@ entity = {
         event = { time = 8.000 node = "loc_cannon" particle = "arms/heavy_tank_firing_defensive" trigger_once = no keep_particle = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/heavy_tank/wpn_artillery_heavy_tank_shot" } }
     }
     state = { name = "advance" animation = "trl3d_m109_fire_aggressive_animation" looping = yes time_offset = { 0.0 5.0 }
-        event = { time = 1.000 node = "loc_cannon" particle = "arms/heavy_tank_firing" trigger_once = no keep_particle = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/heavy_tank/wpn_artillery_heavy_tank_shot" } }
-        event = { time = 7.000 node = "loc_cannon" particle = "arms/heavy_tank_firing" trigger_once = no keep_particle = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/heavy_tank/wpn_artillery_heavy_tank_shot" } }
+        event = { time = 1.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
+        event = { time = 2.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
+        event = { time = 3.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
     }
     state = { name = "victory" animation = "trl3d_m109_idle_animation" looping = yes }
     state = { name = "defeat" animation = "trl3d_m109_idle_animation" looping = yes }
