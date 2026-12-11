@@ -1,4 +1,4 @@
-﻿ut_research_projects_nuclear_power_button = {
+ut_research_projects_nuclear_power_button = {
 	name = "ut_research_projects_nuclear_power_button_name"
 	desc = "ut_research_projects_nuclear_power_button_desc"
 
@@ -96,23 +96,18 @@ ut_research_projects_high_tech_computers_button = {
 		any_scope_state = {
 			is_incorporated = yes
 			is_split_state = no
-			OR = {
-				any_scope_building = {
-					is_building_type = building_computer_factory
-					level >= 10
-				}
-				AND = {
-					has_building = building_computer_factory
-					has_building = building_ut_research_institute
-				}
-			}
+			has_building = building_computer_factory
 		}
 		OR = {
 			has_global_highest_innovation = yes
 			any_scope_building = {
 				is_building_type = building_rare_earths_mine
-				level >= 5
+				level > 5
 				has_active_production_method = pm_rare_earths_two_mine
+			}
+			any_scope_building = {
+				is_building_type = building_computer_factory
+				level > 50
 			}
 		}
 	}
