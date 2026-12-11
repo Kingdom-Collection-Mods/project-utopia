@@ -1375,7 +1375,7 @@ ut_force_regime_change = {
 		}
 		NOT = {
 			scope:target_country ?= {
-				is_diplomatic_play_ally_of = ROOT
+				is_diplomatic_play_enemy_of = ROOT
 			}
 		}
 	}
