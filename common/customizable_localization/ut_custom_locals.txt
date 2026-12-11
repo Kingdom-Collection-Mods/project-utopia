@@ -480,7 +480,7 @@ ut_utopia_enabled_on_game_started_loc = {
 	
 	text = {
 		trigger = {
-			has_global_variable = ut_utopia_enabled_on_game_started_26_11_05_var
+			has_global_variable = ut_utopia_enabled_on_game_started_patch_13_var
 		}
 
 		localization_key = ut_utopia_enabled_on_game_started_loc_latest_yes
@@ -500,6 +500,15 @@ ut_utopia_enabled_on_game_started_loc = {
 		}
 
 		localization_key = ut_utopia_enabled_on_game_started_loc_yes
+	}
+	
+
+	text = {
+		trigger = {
+			has_global_variable = ut_utopia_enabled_post_game_started_var
+		}
+
+		localization_key = ut_utopia_enabled_on_game_started_loc_post_game_started
 	}
 
 	text = {

@@ -1056,9 +1056,10 @@
  concept_ut_nd_utopia_desc: "Utopie ist eine imaginierte ideale Gesellschaft, in der es vollständige Gerechtigkeit, Harmonie und das Gedeihen der Menschen zur Perfektion gibt - sie ist ebenso sehr eine Aspiration wie eine inspirierende Vision."
 
  ut_utopia_enabled_on_game_started_loc_yes: "Project Utopia Status: aktiviert seit Spielstart."
- ut_utopia_enabled_on_game_started_loc_patch_12: "Status von Projekt Utopia: seit Spielstart aktiviert. Achtung, gestartet mit Version 1.13/1.14 (Patch 12)."
+ ut_utopia_enabled_on_game_started_loc_patch_12: "Project Utopia Status: seit Spielstart aktiviert. Hinweis: Der Spielstand wurde mit Patch 12 begonnen."
  ut_utopia_enabled_on_game_started_loc_latest_yes: "$ut_utopia_enabled_on_game_started_loc_yes$ Alle Inhalte verfügbar."
- ut_utopia_enabled_on_game_started_loc_no: "Das Spiel wurde vor dem 13. März gestartet oder Project Utopia war beim Spielstart nicht aktiviert.\n#bold Wichtig:#! Für neue Abbauressourcen und Gesetze muss Project Utopia bereits beim Spielstart aktiviert sein."
+ ut_utopia_enabled_on_game_started_loc_post_game_started: "Project Utopia Status: nach Spielstart aktiviert. Die meisten Inhalte sind verfügbar."
+ ut_utopia_enabled_on_game_started_loc_no: "Project Utopia war zu Spielbeginn nicht aktiviert.\n#bold Wichtig:#! Neue Gesetze und möglicherweise weitere Inhalte setzen voraus, dass Project Utopia seit Spielbeginn aktiviert war."
  ut_utopia_enabled_on_game_started_content_missing_tt: "@warning! Hier fehlen Inhalte. Das Spiel wurde nicht mit dem neuesten Patch gestartet."
  ut_initiate_catalyzed_war_outdated_warning_tt: "[concept_ut_catalyzed_war] ist nicht verfügbar, da das Spiel nicht mit der neuesten Version von Project Utopia gestartet wurde."
 
