@@ -39,10 +39,6 @@
 	}
 
 	effect = {
-		add_modifier = {
-			name = ut_research_nuclear_power_mod
-			months = 48
-		}
 		add_journal_entry = {
 			type = ut_je_ut_research_nuclear_power
 		}
@@ -78,10 +74,6 @@ ut_research_projects_nuclear_weapons_button = {
 	}
 
 	effect = {
-		add_modifier = {
-			name = ut_research_nuclear_weapons_mod
-			months = 48
-		}
 		add_journal_entry = {
 			type = ut_je_ut_research_nuclear_weapons
 		}
@@ -136,10 +128,6 @@ ut_research_projects_high_tech_computers_button = {
 		set_variable = {
 			name = ut_research_high_tech_computers_var
 			value = 0
-		}
-		add_modifier = {
-			name = ut_research_high_tech_computers_research_mod
-			months = 48
 		}
 		add_journal_entry = {
 			type = ut_je_ut_research_high_tech_computers_research

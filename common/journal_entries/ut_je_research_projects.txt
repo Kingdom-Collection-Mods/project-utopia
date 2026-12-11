@@ -27,6 +27,10 @@ ut_je_ut_research_nuclear_power = {
 		always = yes
 	}
 
+	modifiers_while_active = {
+		ut_research_nuclear_power_mod
+	}
+
 	scripted_progress_bar = ut_research_nuclear_power_progress_bar
 
 	outcome = {
@@ -57,7 +61,6 @@ ut_je_ut_research_nuclear_power = {
 				}
 				save_scope_as = nuclear_power_site
 			}
-			remove_modifier = ut_research_nuclear_power_mod
 			trigger_event = { id = utopia_journal_prod.41 } # nuclear found
 
 		}
@@ -79,9 +82,6 @@ ut_je_ut_research_nuclear_power = {
 			}
 
 		}
-		effect = {
-			remove_modifier = ut_research_nuclear_power_mod
-		}
 	}
 
 	weight = 10
@@ -96,6 +96,10 @@ ut_je_ut_research_nuclear_weapons = {
 
 	activation_description = {
 		always = yes
+	}
+
+	modifiers_while_active = {
+		ut_research_nuclear_weapons_mod
 	}
 
 	scripted_progress_bar = ut_research_nuclear_weapons_progress_bar
@@ -118,7 +122,6 @@ ut_je_ut_research_nuclear_weapons = {
 			NOT = { has_technology_researched = ut_anti_tank_guided_two }
 		}
 		effect = {
-			remove_modifier = ut_research_nuclear_weapons_mod
 			add_technology_researched = ut_anti_tank_guided_two
 		}
 	}
@@ -136,9 +139,6 @@ ut_je_ut_research_nuclear_weapons = {
 				has_technology_researched = ut_anti_tank_guided_two
 			}
 		}
-		effect = {
-			remove_modifier = ut_research_nuclear_weapons_mod
-		}
 	}
 
 	weight = 10
@@ -154,6 +154,10 @@ ut_je_ut_research_high_tech_computers_research = {
 
 	activation_description = {
 		always = yes
+	}
+
+	modifiers_while_active = {
+		ut_research_high_tech_computers_research_mod
 	}
 
 	scripted_progress_bar = ut_research_high_tech_computers_progress_bar
@@ -181,7 +185,6 @@ ut_je_ut_research_high_tech_computers_research = {
 
 		}
 		effect = {
-			remove_modifier = ut_research_high_tech_computers_research_mod
 			trigger_event = { id = utopia_journal_prod.42 } # site found
 
 		}
@@ -204,7 +207,6 @@ ut_je_ut_research_high_tech_computers_research = {
 
 		}
 		effect = {
-			remove_modifier = ut_research_high_tech_computers_research_mod
 			remove_variable = ut_research_high_tech_computers_var
 
 		}
