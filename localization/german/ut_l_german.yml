@@ -1,4 +1,4 @@
-﻿l_german:
+l_german:
 # Generics
  utopia.yes: "Ja"
  utopia.no: "Nein"
@@ -28,7 +28,7 @@
  ut_heavy_industrial_machinery_je.fail.f: "Sie versprachen eine neue industrielle Morgenröte. Doch was bleibt, ist ein leeres Grundstück, verrostetes Gerüst und Stille, wo einst Motoren dröhnen sollten. Am Ende fehlte es uns nicht an Ehrgeiz, sondern an Koordination - und vielleicht am Mut, es zu Ende zu bringen."
 
  ut_cnc_machines_je: "CNC-Maschinen"
- ut_cnc_machines_je_reason: "Mit dem Einzug der CNC-(Computerized Numerical Control)-Maschinen beginnt eine neue Ära der Präzision und Einheitlichkeit in der Schwerindustrie. Wo einst selbst die ruhigste Hand eines Handwerkers versagen konnte, erledigen nun programmierbare Maschinen komplexe Aufgaben mit unfehlbarer Genauigkeit. Aufwendig von Hand gefertigte Bauteile werden nun gefräst, gebohrt und geschnitten - mit mechanischer Eleganz. Der Fehlerbereich schrumpft auf nahezu null - und mit ihm auch die Kosten für Imperfektion.\nDoch diese Revolution ist mehr als nur technischer Fortschritt. Sie verändert das Wesen der Arbeit selbst. Qualifizierte Facharbeiter werden zu Bedienern und Programmierern, die Maschinen lenken statt Werkzeuge. Die Produktion wird schneller, Bauteile standardisiert, und einst durch menschliche Unterschiede begrenzte Industrien werden durch Automatisierung befreit. Wenn CNC-Maschinen durch die Werkshallen summen, wird Schwerindustrie zur kalkulierten Symphonie."
+ ut_cnc_machines_je_reason: "Mit der Einführung computergesteuerter CNC-Maschinen (Computerized Numerical Control) beginnt eine neue Ära der Präzision und Einheitlichkeit in der Schwerindustrie. Wo einst selbst die ruhigste Hand eines Handwerkers versagen konnte, erledigen nun programmierbare Maschinen komplexe Aufgaben mit unfehlbarer Genauigkeit. Aufwendig von Hand gefertigte Bauteile werden nun gefräst, gebohrt und geschnitten - mit mechanischer Eleganz. Der Fehlerspielraum schrumpft auf nahezu null - und damit auch die Kosten durch Fehler.\nDoch diese Revolution ist mehr als nur technischer Fortschritt. Sie verändert das Wesen der Arbeit selbst. Qualifizierte Facharbeiter werden zu Bedienern und Programmierern, die Maschinen lenken statt Werkzeuge. Die Produktion wird schneller, Bauteile standardisiert, und einst durch menschliche Unterschiede begrenzte Industrien werden durch Automatisierung befreit. Wenn CNC-Maschinen durch die Werkshallen summen, wird Schwerindustrie zur kalkulierten Symphonie."
  ut_cnc_machines_je.success.d: "Die Einführung von CNC-Maschinen markiert einen entscheidenden Schritt in der Automatisierung unserer Industrie. Komplexe Arbeitsprozesse werden nun mit höchster Präzision und Effizienz ausgeführt."
  ut_cnc_machines_je.success.f: "Ein leises Summen ersetzt den Lärm der Werkbänke. Zahnräder drehen sich synchron, Metallspäne tanzen im Takt programmierter Perfektion. In der Werkhalle herrscht kein Chaos mehr, sondern Ordnung - geschaffen nicht von Hand, sondern von Code."
 
@@ -110,7 +110,7 @@
  ut_je_research_institute_founding: "Forschungsinstitut gründen"
  ut_je_research_institute_founding_reason: "Unsere Nation bereitet sich darauf vor, Innovationen zu institutionalisieren, indem sie ein dediziertes Forschungsinstitut gründet. In einer Zeit, in der Ideen Macht verleihen, markiert die Gründung eines solchen Instituts einen monumentalen Schritt nach vorn. Hier werden Köpfe geschärft, Wissen systematisiert und Durchbrüche nicht durch Zufall, sondern durch Design geboren.\nDieses Institut wird zu einem Leuchtturm - es zieht Wissenschaftler, Denker und Technokraten aus allen Ecken der Gesellschaft an. Ein Schmelztiegel der Neugier, in dem das Unmögliche nicht geleugnet, sondern studiert wird."
  ut_je_research_institute_founding.success.d: "Das Forschungsinstitut ist betriebsbereit. Es bietet einen strukturierten Raum für Innovationen, beschleunigt den technologischen Fortschritt und fördert das nationale Prestige."
- ut_je_research_institute_founding.success.f: "Wo einst einsame Erfinder in staubigen Kellern arbeiteten, arbeiten jetzt ganze Fakultäten im Einklang. Tafelbilder gefüllt mit Gleichungen, Labore summen vor Energie - das ist nicht mehr bloße Experimentation. Es ist organisierte Brillanz."
+ ut_je_research_institute_founding.success.f: "Wo einst einsame Erfinder in staubigen Kellern arbeiteten, arbeiten jetzt ganze Fakultäten im Einklang. Tafelbilder gefüllt mit Gleichungen, Labore summen vor Energie - das ist nicht mehr bloßes Experimentieren. Es ist organisierte Brillanz."
  ut_research_institute_found_mod: "Aufbau eines Forschungsinstituts"
  ut_research_institute_found_mod_desc: "Die Grundlagen für ein nationales [concept_ut_research_institute] werden gelegt. Wissenschaftliche Netzwerke entstehen, Ressourcen werden gebündelt, und die Infrastruktur für eine Zukunft des Wissens wächst."
  ut_je_research_institute_founding_goal: "Auf den Abschluss der #BOLD 3-Jahres#!-Gründungsdauer warten"
@@ -1570,15 +1570,15 @@
  ut_humiliate_power_bloc_goal: "Machtblock-Anführer demütigen"
  ut_humiliate_power_bloc_goal_action_name: "Machtblock-Anführer demütigen"
  ut_humiliate_power_bloc_goal_action_notification_name: "Machtblock-Anführer demütigen"
- ut_humiliate_power_bloc_goal_action_notification_desc: "[INITIATOR_COUNTRY.GetName] hat [TARGET_COUNTRY.GetName] demütigt und sie gezwungen, ihrem Machtblock beizutreten."
+ ut_humiliate_power_bloc_goal_action_notification_desc: "[INITIATOR_COUNTRY.GetName] hat [TARGET_COUNTRY.GetName] gedemütigt und gezwungen, seinen Machtblock aufzulösen."
  ut_humiliate_power_bloc_goal_proposal_accepted_name: "Demütigung akzeptiert"
  ut_humiliate_power_bloc_goal_proposal_accepted_desc: "[TARGET_COUNTRY.GetName] hat die Demütigung akzeptiert und wird deinem Machtblock beitreten."
  ut_humiliate_power_bloc_goal_proposal_declined_name: "Demütigung abgelehnt"
  ut_humiliate_power_bloc_goal_proposal_declined_desc: "[TARGET_COUNTRY.GetName] hat die Demütigungsforderung abgelehnt."
  ut_humiliate_power_bloc_goal_proposal_notification_name: "Machtblock-Anführer demütigen - Vorschlag"
- ut_humiliate_power_bloc_goal_proposal_notification_desc: "Ein Vorschlag, [TARGET_COUNTRY.GetName] zu demütigen und sie zu zwingen, deinem Machtblock beizutreten, wurde gesendet."
+ ut_humiliate_power_bloc_goal_proposal_notification_desc: "Ein Vorschlag, [TARGET_COUNTRY.GetName] zu demütigen und zur Auflösung seines Machtblocks zu zwingen, wurde gesendet."
  ut_humiliate_power_bloc_goal_tt: "Zwingt [TARGET_COUNTRY.GetName] dazu, seinen Machtblock aufzulösen.\nDas Land wird deinem Machtblock beitreten, um den eigenen aufzulösen, wird deinen jedoch wahrscheinlich später wieder verlassen."
- ut_humiliate_power_bloc_goal_desc: "Zwinge einen [Concept('concept_humiliation', 'gedemütigten')] rivalisierenden Machtblock-Anführer, deinem Block beizutreten - dadurch wird sein Machtblock aufgelöst. Ein [Concept('concept_humiliation', 'gedemütigtes')] Land gibt zudem wahrscheinlich seinen [concept_ut_nd_path_to_utopia] auf."
+ ut_humiliate_power_bloc_goal_desc: "Zwinge einen [Concept('concept_humiliation', 'gedemütigten')] Anführer eines rivalisierenden Machtblocks, seinen Machtblock aufzulösen. Ein [Concept('concept_humiliation', 'gedemütigtes')] Land gibt zudem wahrscheinlich seinen [concept_ut_nd_path_to_utopia] auf."
  ut_research_agreement: "Forschungsbündnis"
  ut_research_agreement_desc: "Beide Länder vereinbaren, Forschung und Technologie zu teilen, um ihre maximalen [concept_innovation] Fähigkeiten erheblich zu steigern."
  ut_research_agreement_article_short_desc: "[FIRST_COUNTRY.GetAdjectiveNoFormatting] bildet ein Forschungsbündnis mit [SECOND_COUNTRY.GetAdjectiveNoFormatting]."
@@ -1608,7 +1608,7 @@
  ut_research_assistance_treaty_proposal_accepted_name: "$ut_research_assistance_treaty$ Akzeptiert"
  ut_research_assistance_treaty_proposal_accepted_desc: "[TARGET_COUNTRY.GetName] hat unseren Vorschlag zum $ut_research_assistance_treaty$ akzeptiert."
  ut_research_assistance_treaty_proposal_declined_name: "$ut_research_assistance_treaty$ Abgelehnt"
- ut_research_assistance_treaty_proposal_declined_desc: "[TARGET_COUNTRY.GetName] hat unseren Vorschlag zum $ut_research_agreement$ abgelehnt."
+ ut_research_assistance_treaty_proposal_declined_desc: "[TARGET_COUNTRY.GetName] hat unseren Vorschlag zum $ut_research_assistance_treaty$ abgelehnt."
 
 
  ut_democracy_article: "Demokratie verbreiten"
@@ -2783,7 +2783,7 @@
  setting_ut_new_dawn_historical_focus_no_desc: "Alle KI-Nationen haben die gleiche Chance, ihren Fokus zu wählen.\n@warning! Project Utopia wurde mit historischem [concept_ut_nd_focus] getestet."
  rule_ut_ai_tech_buffs: "KI-Technologieboni"
  setting_ut_ai_tech_buffs_yes: "Aktiviert"
- setting_ut_ai_tech_buffs_yes_desc: "KI-Nationen erhalten Boni auf die Technologieverbreitung."
+ setting_ut_ai_tech_buffs_yes_desc: "KI-Nationen erhalten Boni auf technologischen Fortschritt.\n@warning! Erhöht den Schwierigkeitsgrad."
  setting_ut_ai_tech_buffs_no: "Deaktiviert"
  setting_ut_ai_tech_buffs_no_desc: "KI-Nationen erhalten keine Boni auf die Technologieverbreitung."
  rule_ut_tech_preview_cheats: "Project Utopia Cheat-Entscheidungen"
