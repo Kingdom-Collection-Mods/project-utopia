@@ -79,7 +79,7 @@ ut_research_nuclear_weapons_progress_bar = {
 				}
 			}
 		}
-		progress_condition = {
+		if = {
 			limit = {
 				is_ai = yes
 				has_technology_researched = ut_armored_infantry
@@ -103,7 +103,7 @@ ut_research_high_tech_computers_progress_bar = {
 	default_green = yes
 
 	monthly_progress = {
-		progress_condition = {
+		if = {
 			limit = {
 				is_ai = yes
 			}
