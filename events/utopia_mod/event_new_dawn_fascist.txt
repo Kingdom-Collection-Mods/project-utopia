@@ -296,6 +296,7 @@ event_new_dawn_fascist.3 = {
 		default_option = yes
 		highlighted_option = yes
 		trigger = {
+			hidden_trigger = { exists = scope:ut_fascist_scape_goat_target_potential_1 }
 			scope:ut_fascist_scape_goat_target_potential_1 = {
 				ROOT = {
 					country_average_culture_pop_acceptance = { culture = prev value < acceptance_status_3 }
