@@ -147,8 +147,8 @@
  ut_je_ut_research_nuclear_weapons_goal: "Erreicht 100 Forschungsfortschritt"
  ut_research_nuclear_weapons_progress_bar: "Nuklearwaffenforschung"
  ut_research_nuclear_weapons_progress_bar_desc: "Forschungsfortschritt: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/100)"
- ut_research_nuclear_weapons_plant_progress: "Kernkraftwerke"
- ut_research_nuclear_weapons_plant_construction_progress: "Bau von Kernkraftwerken"
+ ut_research_nuclear_weapons_plant_progress: "[GetBuildingType('building_ut_nuclear_power_plant').GetName]"
+ ut_research_nuclear_weapons_plant_construction_progress: "[GetBuildingType('building_ut_nuclear_power_plant_construction_site').GetName]"
  ut_research_nuclear_weapons_ai_progress: "KI mit gepanzerter Infanterie"
  ut_je_ut_research_nuclear_weapons.success.d: "Die Forschung an Nuklearwaffen ist abgeschlossen. Wir haben einen Weg gefunden, Kernenergie militärisch einzusetzen."
  ut_research_nuclear_weapons_mod: "Nuklearwaffen"
@@ -197,8 +197,8 @@
  ut_research_high_tech_computers_progress_bar: "Forschung an Hochleistungscomputern"
  ut_research_high_tech_computers_progress_bar_desc: "Forschungsfortschritt: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/500)"
  ut_research_high_tech_computers_ai_progress: "Grundfortschritt der KI"
- ut_research_high_tech_computers_factory_progress: "Staaten mit Computerfabriken über Stufe 10"
- ut_research_high_tech_computers_large_factory_progress: "Staaten mit Computerfabriken über Stufe 30"
+ ut_research_high_tech_computers_factory_progress: "Staaten mit [GetBuildingType('building_computer_factory').GetName] über [concept_building_level] 10"
+ ut_research_high_tech_computers_large_factory_progress: "Staaten mit [GetBuildingType('building_computer_factory').GetName] über [concept_building_level] 30"
 
  je_ut_new_dawn: "Neuer Aufbruch"
  je_ut_new_dawn_reason: "$concept_ut_new_dawn_desc$\n\n#lore [ROOT.GetCountry.GetCustom('ut_utopia_enabled_on_game_started_loc')]#!"
@@ -909,7 +909,7 @@
  subject_type_ut_commissariat_no_icon: "Kommissariat"
 
  concept_ut_collaborationist_government: "$ut_collaborationist_government$"
- concept_ut_collaborationist_government_desc: "[Concept('concept_ut_nd_fascist_core', 'Faschistische Länder')] können jedes [concept_country] zu ihrer $concept_ut_collaborationist_government$ ([concept_subject]) machen. Eine $concept_ut_collaborationist_government$ ist ein [concept_subject_type], der keine eigenen [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] beginnen kann. Sie kann dazu bewegt werden, an den [Concept('concept_war','$concept_wars|q$')] ihres [Concept('concept_overlord', 'Oberherrn')] teilzunehmen, und muss ihrem $concept_overlord$ jede Woche #v 20%#! ihrer [concept_treasury]-Einnahmen zahlen. Der $concept_overlord$ kann sie zu einem [concept_ut_commissariat] machen, sofern sie keine [concept_great_power] ist."
+ concept_ut_collaborationist_government_desc: "[Concept('concept_ut_nd_fascist_core', 'Faschistische Länder')] können jedes [concept_country] zu ihrer $concept_ut_collaborationist_government$ ([concept_subject]) machen. Eine $concept_ut_collaborationist_government$ ist ein [concept_subject_type], der keine eigenen [Concept('concept_diplomatic_play','$concept_diplomatic_plays|q$')] beginnen kann. Sie kann dazu bewegt werden, an den [Concept('concept_war','$concept_wars|q$')] ihres [Concept('concept_overlord', 'Oberherrn')] teilzunehmen, und muss ihrem $concept_overlord$ jede Woche #v 20%#! ihrer [concept_treasury]-Einnahmen zahlen. Der $concept_overlord$ kann ihre Autonomie auf das [concept_ut_commissariat] reduzieren."
 
  ut_collaborationist_government: "Kollaborationsregierung"
  ut_collaborationist_government_action_name: "$ut_collaborationist_government$"
