@@ -1,4 +1,4 @@
-﻿
+
 pm_precision_tools_heavy_machinery = {
 	texture = "gfx/interface/icons/production_method_icons/radios.dds"
 		
@@ -668,7 +668,6 @@ pm_modern_automobiles = {
 	}
 }
 
-
 pm_heavy_machinery_engines = {
 	texture = "gfx/interface/icons/production_method_icons/ut_motors_1.dds"
 	
@@ -685,7 +684,7 @@ pm_heavy_machinery_engines = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_heavy_machinery_add = 5
+			goods_input_heavy_machinery_add = 6
 			goods_input_steel_add = 50
 			goods_input_oil_add = 50
 			
@@ -719,16 +718,15 @@ pm_electronics_engines = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_heavy_machinery_add = 5
+			goods_input_heavy_machinery_add = 6
 			goods_input_steel_add = 50
 			goods_input_oil_add = 40
 			goods_input_electronics_add = 10
 			goods_input_electricity_add = 20
 			goods_input_computers_add = 1
-			goods_input_software_add = 1
 			
 			# output goods
-			goods_output_engines_add = 155
+			goods_output_engines_add = 160
 		}
 
 		level_scaled = {
@@ -757,16 +755,16 @@ pm_computers_engines = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_heavy_machinery_add = 5
+			goods_input_heavy_machinery_add = 6
 			goods_input_steel_add = 50
 			goods_input_oil_add = 30
 			goods_input_electronics_add = 10
 			goods_input_computers_add = 5
-			goods_input_software_add = 2
+			goods_input_software_add = 3
 			goods_input_electricity_add = 20
 			
 			# output goods
-			goods_output_engines_add = 160
+			goods_output_engines_add = 170
 		}
 
 		level_scaled = {
