@@ -1482,7 +1482,7 @@ pm_synthetic_oil_one_process = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_sugar_add = 30
+			goods_input_sugar_add = 25
 			goods_input_electricity_add = 5
 			
 			# output goods
@@ -1510,7 +1510,7 @@ pm_synthetic_oil_two_process = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_grain_add = 40
+			goods_input_grain_add = 35
 			goods_input_electricity_add = 5
 			
 			# output goods
