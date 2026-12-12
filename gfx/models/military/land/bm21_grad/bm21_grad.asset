@@ -55,13 +55,21 @@ entity = {
     # Vehicle firing states use custom recoil clips and native visual effects.
     get_state_from_parent = yes
     default_state = "idle"
-    state = { name = "idle" animation = "bm21_grad_idle_animation" looping = yes }
-    state = { name = "walk" animation = "bm21_grad_idle_animation" looping = yes }
+    state = { name = "idle" animation = "bm21_grad_idle_animation" looping = yes
+        start_event = { keep_sound = no sound = { soundeffect = "event:/SFX/Animation/vehicles/transport/road_truck/anm_military_transport_road_truck_generic" } }
+    }
+    state = { name = "walk" animation = "bm21_grad_idle_animation" looping = yes
+        start_event = { keep_sound = no sound = { soundeffect = "event:/SFX/Animation/vehicles/transport/road_truck/anm_military_transport_road_truck_generic" } }
+    }
     state = { name = "defend" animation = "bm21_grad_fire_defensive_animation" looping = yes time_offset = { 0.0 5.0 }
+        event = { time = 0.0 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/anm_siege_artillery_fire_defensive_animation" } }
         event = { time = 2.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
-        event = { time = 8.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
+        event = { time = 7.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
+        event = { time = 4.000 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_impact" } }
+        event = { time = 9.000 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_impact" } }
     }
     state = { name = "advance" animation = "bm21_grad_fire_aggressive_animation" looping = yes time_offset = { 0.0 5.0 }
+        event = { time = 0.0 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/anm_siege_artillery_fire_aggressive_animation" } }
         event = { time = 1.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
         event = { time = 1.200 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
         event = { time = 1.400 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
@@ -70,7 +78,18 @@ entity = {
         event = { time = 2.000 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
         event = { time = 2.200 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
         event = { time = 2.400 node = "loc_cannon" trigger_once = no keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_shot" } }
+        event = { time = 5.000 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_impact" } }
+        event = { time = 5.200 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_impact" } }
+        event = { time = 5.400 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_impact" } }
+        event = { time = 5.600 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_impact" } }
+        event = { time = 5.800 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_impact" } }
+        event = { time = 6.000 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/siege_artillery/wpn_artillery_siege_impact" } }
+    
     }
-    state = { name = "victory" animation = "bm21_grad_idle_animation" looping = yes }
-    state = { name = "defeat" animation = "bm21_grad_idle_animation" looping = yes }
+    state = { name = "victory" animation = "bm21_grad_idle_animation" looping = yes
+        start_event = { keep_sound = no sound = { soundeffect = "event:/SFX/Animation/vehicles/transport/road_truck/anm_military_transport_road_truck_generic" } }
+    }
+    state = { name = "defeat" animation = "bm21_grad_idle_animation" looping = yes
+        start_event = { keep_sound = no sound = { soundeffect = "event:/SFX/Animation/generic/tanks/anm_tank_defeat_explosion" } }
+    }
 }
