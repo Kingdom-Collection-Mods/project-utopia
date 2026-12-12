@@ -149,6 +149,7 @@
  ut_research_nuclear_weapons_progress_bar_desc: "Forschungsfortschritt: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/100)"
  ut_research_nuclear_weapons_plant_progress: "[GetBuildingType('building_ut_nuclear_power_plant').GetName]"
  ut_research_nuclear_weapons_plant_construction_progress: "[GetBuildingType('building_ut_nuclear_power_plant_construction_site').GetName]"
+ ut_research_nuclear_weapons_highest_innovation_progress: "Höchste Innovation der Welt"
  ut_research_nuclear_weapons_ai_progress: "KI mit gepanzerter Infanterie"
  ut_je_ut_research_nuclear_weapons.success.d: "Die Forschung an Nuklearwaffen ist abgeschlossen. Wir haben einen Weg gefunden, Kernenergie militärisch einzusetzen."
  ut_research_nuclear_weapons_mod: "Nuklearwaffen"
