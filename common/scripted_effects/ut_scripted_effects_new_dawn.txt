@@ -783,6 +783,41 @@ ut_new_dawn_common_start_phase_2 = {
 	}
 }
 
+ut_clear_new_dawn_pressure_modifiers = {
+	remove_modifier = je_ut_new_dawn_high_pressure_mod
+	remove_modifier = je_ut_new_dawn_very_high_pressure_mod
+}
+
+ut_update_new_dawn_pressure_modifiers = {
+	if = {
+		limit = {
+			scope:journal_entry = {
+				"scripted_bar_progress(je_ut_new_dawn_pressure_points_bar)" >= 90
+			}
+		}
+		remove_modifier = je_ut_new_dawn_high_pressure_mod
+		if = {
+			limit = { NOT = { has_modifier = je_ut_new_dawn_very_high_pressure_mod } }
+			add_modifier = je_ut_new_dawn_very_high_pressure_mod
+		}
+	}
+	else_if = {
+		limit = {
+			scope:journal_entry = {
+				"scripted_bar_progress(je_ut_new_dawn_pressure_points_bar)" >= 50
+			}
+		}
+		remove_modifier = je_ut_new_dawn_very_high_pressure_mod
+		if = {
+			limit = { NOT = { has_modifier = je_ut_new_dawn_high_pressure_mod } }
+			add_modifier = je_ut_new_dawn_high_pressure_mod
+		}
+	}
+	else = {
+		ut_clear_new_dawn_pressure_modifiers = yes
+	}
+}
+
 ut_new_dawn_common_pressure_progress_monthly = {
 	#base
 	set_variable = { name = je_ut_new_dawn_common_pressure_progress_from_sol_yoy value = 0 }

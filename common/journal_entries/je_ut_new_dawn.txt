@@ -854,6 +854,7 @@ je_ut_new_dawn_democratic = {
 		effect = {
 			ut_new_dawn_democrat_progress = yes
 			ut_new_dawn_common_pressure_progress_monthly = yes
+			ut_update_new_dawn_pressure_modifiers = yes
 			if = {
 				limit = {
 					NOT = { has_modifier = je_ut_new_dawn_democrat_focus }
@@ -987,6 +988,7 @@ je_ut_new_dawn_democratic = {
 
 				remove_modifier = je_ut_new_dawn_democratic_power_bloc_mod
 				remove_modifier = je_ut_new_dawn_democratic_fair_elections_mod
+				ut_clear_new_dawn_pressure_modifiers = yes
 			}
 
 			je:je_ut_new_dawn = {
@@ -1137,6 +1139,7 @@ je_ut_new_dawn_autocratic = {
 		effect = {
 			ut_new_dawn_autocrat_progress = yes
 			ut_new_dawn_common_pressure_progress_monthly = yes
+			ut_update_new_dawn_pressure_modifiers = yes
 			if = {
 				limit = {
 					NOT = { has_modifier = je_ut_new_dawn_autocrat_focus }
@@ -1269,6 +1272,7 @@ je_ut_new_dawn_autocratic = {
 				remove_modifier = je_ut_new_dawn_strengthen_power_mod
 				remove_modifier = je_ut_new_dawn_border_dispute_mod
 				remove_modifier = je_ut_new_dawn_suppress_dissidents_mod
+				ut_clear_new_dawn_pressure_modifiers = yes
 			}
 
 			je:je_ut_new_dawn = {
@@ -1487,6 +1491,7 @@ je_ut_new_dawn_fascist = {
 		effect = {
 			ut_new_dawn_fascist_progress = yes
 			ut_new_dawn_common_pressure_progress_monthly = yes
+			ut_update_new_dawn_pressure_modifiers = yes
 			if = {
 				limit = {
 					NOT = { has_modifier = je_ut_new_dawn_fascist_focus }
@@ -1643,6 +1648,7 @@ je_ut_new_dawn_fascist = {
 					}
 					trigger_event = { id = event_new_dawn.213 popup = yes }
 				}
+				ut_clear_new_dawn_pressure_modifiers = yes
 			}
 			if = {
 				limit = { is_player = yes }
@@ -1838,6 +1844,7 @@ je_ut_new_dawn_communist = {
 		effect = {
 			ut_new_dawn_communist_progress = yes
 			ut_new_dawn_common_pressure_progress_monthly = yes
+			ut_update_new_dawn_pressure_modifiers = yes
 			if = {
 				limit = {
 					NOT = { has_modifier = je_ut_new_dawn_communist_focus }
@@ -1954,6 +1961,7 @@ je_ut_new_dawn_communist = {
 				remove_modifier = je_ut_new_dawn_communist_one_block_mod
 				remove_modifier = je_ut_new_dawn_communist_one_people_mod
 				remove_modifier = je_ut_new_dawn_communist_expansion_mod
+				ut_clear_new_dawn_pressure_modifiers = yes
 			}
 
 			je:je_ut_new_dawn = {

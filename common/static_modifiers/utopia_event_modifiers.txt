@@ -506,6 +506,18 @@ je_ut_new_dawn_expansionism_ability_mod = {
 	country_new_dawn_pressure_progress = 0.2
 }
 
+je_ut_new_dawn_high_pressure_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_radicals_from_political_movements_mult = 0.1
+	country_radicals_from_legitimacy_mult = 0.05
+}
+
+je_ut_new_dawn_very_high_pressure_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_radicals_from_political_movements_mult = 0.2
+	country_radicals_from_legitimacy_mult = 0.2
+}
+
 je_ut_new_dawn_fascist_petty_bourgeoisie_in_power_mod = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
 	building_minimum_wage_mult = 0.1

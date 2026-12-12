@@ -757,6 +757,8 @@
 
  je_ut_new_dawn_pressure_points_bar: "Druck"
  je_ut_new_dawn_pressure_points_bar_desc: "Druck: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/100)"
+ je_ut_new_dawn_high_pressure_mod: "Hoher Druck"
+ je_ut_new_dawn_very_high_pressure_mod: "Sehr hoher Druck"
 
  ut_new_dawn_pressure_status_good: "[concept_ut_nd_pressure]: #g Niedrig#!"
  ut_new_dawn_pressure_status_neutral: "[concept_ut_nd_pressure]: Neutral"
