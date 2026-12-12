@@ -666,6 +666,44 @@ pm_modern_automobiles = {
 	}
 }
 
+
+pm_modern_automobiles_2 = {
+	texture = "gfx/interface/icons/production_method_icons/ut_public_motor_carriages.dds"
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+	
+	unlocking_technologies = { 
+		computers
+	}
+	
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_engines_add = 10
+			goods_input_rubber_add = 5
+			goods_input_oil_add = 5
+			goods_input_electricity_add = 5
+			goods_input_heavy_machinery_add = 4
+			goods_input_aluminum_add = 5
+			goods_input_software_add = 1
+
+			# output goods
+			goods_output_automobiles_add = 70
+		}
+
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1500
+			building_employment_machinists_add = 1500
+			building_employment_service_workers_add = 500
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+
 pm_heavy_machinery_engines = {
 	texture = "gfx/interface/icons/production_method_icons/ut_motors_1.dds"
 	
