@@ -939,6 +939,7 @@ ut_unite_against_foreign_core_target_trigger = {
 
 ut_spread_new_dawn_target_trigger = {
 	NOT = { this = root }
+	is_secessionist = no
 	is_revolutionary = no
 	OR = {
 		is_subject = no
