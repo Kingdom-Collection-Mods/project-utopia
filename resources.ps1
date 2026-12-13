@@ -70,7 +70,7 @@ Get-ChildItem -Path $FolderPath -Filter *.txt -File -Recurse | ForEach-Object {
         # --- Gold mines (simple format) ---
         $goldMineMatches = [regex]::Matches($stateBlock, "building_gold_mine\s*=\s*(\d+)")
         foreach ($m in $goldMineMatches) {
-            $rareEarthsAmount += [int]$m.Groups[1].Value
+            $goldTotal += [int]$m.Groups[1].Value
         }
 
         # --- Gold fields (resource block format) ---
