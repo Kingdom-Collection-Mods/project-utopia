@@ -35,6 +35,13 @@ ut_make_collaborationist_government = {
 	}
 
 	valid = {
+		country_rank >= rank_value:major_power
+		scope:target_country = {
+			OR = {
+				country_rank <= rank_value:major_power
+				ROOT = { country_rank >= rank_value:great_power }
+			}
+		}
 		# trigger in addition to some basic validation code-side
 		# scopes: root = holder, creator_country, diplomatic_play, target_country, target_state, stakeholder, target_region, article_options
 	}
