@@ -11,6 +11,7 @@ machinery_farming = {
 
 	modifier = {
 		building_group_bg_agriculture_throughput_add = 0.1
+		building_livestock_ranch_throughput_add = 0.1
 		building_fishing_wharf_throughput_add = 0.2
 	}
 	
@@ -29,6 +30,7 @@ heavy_machinery_farming = {
 	}
 
 	modifier = {
+		building_livestock_ranch_throughput_add = 0.1
 		building_fishing_wharf_throughput_add = 0.2
 	}
 	
@@ -47,6 +49,7 @@ airplane_farming = {
 	}
 	
 	modifier = {
+		building_livestock_ranch_throughput_add = 0.2
 		building_fishing_wharf_throughput_add = 0.2
 	}
 
