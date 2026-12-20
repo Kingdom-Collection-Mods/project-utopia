@@ -791,6 +791,7 @@ ut_clear_new_dawn_pressure_modifiers = {
 ut_update_new_dawn_pressure_modifiers = {
 	if = {
 		limit = {
+			is_player = yes
 			scope:journal_entry = {
 				"scripted_bar_progress(je_ut_new_dawn_pressure_points_bar)" >= 90
 			}
@@ -803,6 +804,7 @@ ut_update_new_dawn_pressure_modifiers = {
 	}
 	else_if = {
 		limit = {
+			is_player = yes
 			scope:journal_entry = {
 				"scripted_bar_progress(je_ut_new_dawn_pressure_points_bar)" >= 50
 			}
