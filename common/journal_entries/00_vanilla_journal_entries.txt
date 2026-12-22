@@ -1,3 +1,5 @@
+# Append outcomes only; vanilla activation, invalidation and progress logic is unchanged.
+# 00_communism.txt
 INJECT:je_social_revolution = {
 	outcome = {
 		header = je_standard_completion_header
@@ -31,6 +33,7 @@ INJECT:je_social_revolution = {
 					value = 5
 				}
 			}
+
 			AND = {
 				OR = {
 					has_law_or_variant = law_type:law_public_health_insurance
@@ -74,6 +77,210 @@ INJECT:je_social_revolution = {
 				add_modifier = {
 					name = modifier_social_revolution
 					days = very_long_modifier_time
+				}
+			}
+		}
+	}
+}
+
+# 00_suffragists.txt
+INJECT:je_suffragists = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_womens_suffrage
+				has_law_or_variant = law_type:law_equal_rights_for_women
+				has_law_or_variant = law_type:law_affirmative_equality
+			}
+			in_election_campaign = yes
+		}
+		effect = {
+			trigger_event = { id = suffragist_events.10 popup = yes }
+		}
+	}
+}
+
+# 00_liberalism.txt
+INJECT:je_liberalism_2 = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_free_trade
+				has_law_or_variant = law_type:law_free_trade_union
+			}
+			scope:journal_entry = {
+				is_goal_complete = yes
+			}
+		}
+		effect = {
+			trigger_event = { id = liberalism.2 }
+		}
+	}
+}
+
+INJECT:je_liberalism_4 = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_freedom_of_conscience
+				has_law_or_variant = law_type:law_total_separation
+			}
+			has_law_or_variant = law_type:law_slavery_banned
+			OR = {
+				has_law_or_variant = law_type:law_multicultural
+				has_law_or_variant = law_type:law_multicultural_globalism
+			}
+			has_law_or_variant = law_type:law_no_migration_controls
+			average_sol >= 12
+		}
+		effect = {
+			trigger_event = { id = liberalism.4 }
+		}
+	}
+}
+
+# 00_fascism.txt
+INJECT:je_ethno_nationalist = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_ethnostate
+				has_law_or_variant = law_type:law_neo_ethno_state
+			}
+			has_law_or_variant = law_type:law_closed_borders
+			custom_tooltip = {
+				text = je_ethno_nationalist_tt
+				NOT = {
+					any_state = {
+						is_homeland_of_country_cultures = ROOT
+						NOT = { owner = ROOT }
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = {
+				name = completed_ethno_nationalism_var
+			}
+			trigger_event = { id = fascism_events.6 }
+		}
+	}
+}
+
+
+# 00_player_objectives_egalitarian_society.txt
+INJECT:je_pass_laws = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_state_religion }
+			OR = {
+				has_law_or_variant = law_type:law_multicultural
+				has_law_or_variant = law_type:law_multicultural_globalism
+			}
+			OR = {
+				has_law_or_variant = law_type:law_public_schools
+				has_law_or_variant = law_type:law_public_universities
+			}
+			has_law_or_variant = law_type:law_protected_speech
+		}
+		effect = {
+			je_pass_laws_cleanup = yes
+		}
+	}
+}
+
+INJECT:je_women_and_children = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_compulsory_primary_school
+				has_law_or_variant = law_type:law_compulsory_secondary_school
+				has_law_or_variant = law_type:law_compulsory_tertiary_school
+			}
+			OR = {
+				has_law_or_variant = law_type:law_womens_suffrage
+				has_law_or_variant = law_type:law_equal_rights_for_women
+				has_law_or_variant = law_type:law_affirmative_equality
+			}
+		}
+
+		effect = {
+			je_women_and_children_cleanup = yes
+		}
+	}
+}
+
+# 05_technocracy.txt
+INJECT:je_technocracy = {
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_technocracy_complete_tt
+				scope:journal_entry ?= {
+					"scripted_bar_progress(je_technocracy_progress_bar)" >= 144
+				}
+			}
+			has_law_or_variant = law_type:law_technocracy
+			has_law_or_variant = law_type:law_appointed_bureaucrats
+			OR = {
+				has_law_or_variant = law_type:law_compulsory_primary_school
+				has_law_or_variant = law_type:law_compulsory_secondary_school
+				has_law_or_variant = law_type:law_compulsory_tertiary_school
+			}
+			OR = {
+				has_law_or_variant = law_type:law_public_schools
+				has_law_or_variant = law_type:law_public_universities
+			}
+			OR = {
+				has_law_or_variant = law_type:law_interventionism
+				has_law_or_variant = law_type:law_command_economy
+				has_law_or_variant = law_type:law_state_capitalism_economy
+				has_law_or_variant = law_type:law_social_market_economy
+			}
+			custom_tooltip = {
+				text = no_revolution_tt
+				NOT = {
+					any_political_movement = {
+						is_insurrectionary = yes
+					}
+				}
+			}
+		}
+		effect = {
+			trigger_event = { id = technocracy.4 }
+		}
+		event_outcome_desc = {
+			first_valid = {
+				triggered_desc = {
+					desc = event_effects_technocracy.4_tt
 				}
 			}
 		}
