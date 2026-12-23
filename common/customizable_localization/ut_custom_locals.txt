@@ -62,7 +62,7 @@
 	text = {
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
-			var:je_ut_new_dawn_core_progress_diff < -0.5
+			var:je_ut_new_dawn_core_progress_diff < -0.1
 		}
 
 		localization_key = ut_progress_trend_down1
@@ -72,7 +72,7 @@
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
 			var:je_ut_new_dawn_core_progress_diff < 0.1
-			var:je_ut_new_dawn_core_progress_diff >  -0.1
+			var:je_ut_new_dawn_core_progress_diff >=  -0.1
 		}
 
 		localization_key = ut_progress_trend_neutral
