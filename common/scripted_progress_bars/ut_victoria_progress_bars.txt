@@ -1195,10 +1195,10 @@ je_ut_new_dawn_pressure_points_bar = {
 					any_scope_war = {
 						# positive multiplier only if war leader
 						OR = {
-							attacker_warleader ?= { this = ROOT.owner }
-							defender_warleader ?= { this = ROOT.owner }
+							attacker_warleader ?= { this = ROOT }
+							defender_warleader ?= { this = ROOT }
 							has_war_support = {
-								target = root.owner
+								target = root
 								value < 100
 							}
 						}
@@ -1212,10 +1212,10 @@ je_ut_new_dawn_pressure_points_bar = {
 					any_scope_war = {
 						# positive multiplier only if war leader
 						OR = {
-							attacker_warleader ?= { this = ROOT.owner }
-							defender_warleader ?= { this = ROOT.owner }
+							attacker_warleader ?= { this = ROOT }
+							defender_warleader ?= { this = ROOT }
 							has_war_support = {
-								target = root.owner
+								target = root
 								value < 100
 							}
 						}
