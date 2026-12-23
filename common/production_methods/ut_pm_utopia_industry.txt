@@ -764,7 +764,7 @@ pm_computers_micro_chips_process  = {
 			
 			
 			# output goods
-			goods_output_computers_add = 230
+			goods_output_computers_add = 220
 		}
 
 		level_scaled = {
@@ -1999,7 +1999,7 @@ ut_pm_offshore_wind_power_plant = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_engines_add = 100
-			goods_input_heavy_machinery_add = 10
+			goods_input_heavy_machinery_add = 20
 			goods_output_high_voltage_electricity_add = 1400
 		}
 
