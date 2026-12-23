@@ -27,7 +27,7 @@
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
 			#probably some action happened like activating a milestone
-			var:je_ut_new_dawn_core_progress_diff < -4
+			var:je_ut_new_dawn_core_progress_diff < -5
 		}
 		localization_key = ut_progress_trend_down_special
 	}
@@ -35,7 +35,7 @@
 	text = {
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
-			var:je_ut_new_dawn_core_progress_diff < -2
+			var:je_ut_new_dawn_core_progress_diff < -3
 		}
 
 		localization_key = ut_progress_trend_down4
@@ -44,7 +44,7 @@
 	text = {
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
-			var:je_ut_new_dawn_core_progress_diff < -1
+			var:je_ut_new_dawn_core_progress_diff < -2
 		}
 
 		localization_key = ut_progress_trend_down3
@@ -53,7 +53,7 @@
 	text = {
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
-			var:je_ut_new_dawn_core_progress_diff < -0.7
+			var:je_ut_new_dawn_core_progress_diff < -1
 		}
 
 		localization_key = ut_progress_trend_down2
@@ -62,7 +62,7 @@
 	text = {
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
-			var:je_ut_new_dawn_core_progress_diff < -0.4
+			var:je_ut_new_dawn_core_progress_diff < -0.5
 		}
 
 		localization_key = ut_progress_trend_down1
@@ -81,7 +81,7 @@
 	text = {
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
-			var:je_ut_new_dawn_core_progress_diff < 0.4
+			var:je_ut_new_dawn_core_progress_diff < 0.5
 		}
 
 		localization_key = ut_progress_trend_up1
@@ -90,7 +90,7 @@
 	text = {
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
-			var:je_ut_new_dawn_core_progress_diff < 0.6
+			var:je_ut_new_dawn_core_progress_diff < 1
 		}
 
 		localization_key = ut_progress_trend_up2
@@ -99,7 +99,7 @@
 	text = {
 		trigger = {
 			has_variable = je_ut_new_dawn_core_progress_diff
-			var:je_ut_new_dawn_core_progress_diff < 1
+			var:je_ut_new_dawn_core_progress_diff < 1.5
 		}
 
 		localization_key = ut_progress_trend_up3
