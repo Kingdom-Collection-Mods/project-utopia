@@ -1018,7 +1018,7 @@
  ut_nd_autocrat_progress_from_opposing_laws: "[concept_ut_nd_core_laws] einer [Concept('concept_ut_nd_stance_autocrat', 'gegnerischen Ideologie')] #tooltippable #tooltip:[ROOT.GetCountry.GetTooltipTag],ut_nd_autocrat_progress_from_opposing_laws_tt beschlossen#!#!"
  ut_nd_autocrat_progress_from_opposing_laws_tt: "Starker Widerspruch: $ut_nd_core_laws_communist$\nLeichter Widerspruch: $ut_nd_core_laws_democrat$"
  ut_nd_autocrat_progress_from_legitimacy: "[concept_legitimacy] von [concept_ut_nd_autocrat_characters] [concept_ruler]"
- ut_nd_autocrat_progress_from_movements: "[concept_political_movement_support] von #bold autokratische#! [Concept('concept_political_movement','$concept_political_movements$')]"
+ ut_nd_autocrat_progress_from_movements: "[concept_political_movement_support] von #bold autokratischen#! [Concept('concept_political_movement','$concept_political_movements$')]"
  ut_nd_autocrat_progress_from_focus: "Autokratischer Fokus"
  ut_nd_autocrat_progress_from_events: "Ereignisse und andere Effekte"
  concept_ut_nd_autocrat_characters: "Autokratische Charaktere"
