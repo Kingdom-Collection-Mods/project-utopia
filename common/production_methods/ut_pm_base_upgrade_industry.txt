@@ -1546,7 +1546,7 @@ ut_pm_plantations_individual_logistics_era_6 = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -1750
+			building_employment_laborers_add = -2000
 		}
 	}
 }
@@ -1573,7 +1573,7 @@ ut_pm_plantations_individual_logistics_era_7 = {
 		}
 
 		level_scaled = {
-			building_employment_laborers_add = -1750
+			building_employment_laborers_add = -2000
 		}
 	}
 }
@@ -1596,6 +1596,34 @@ ut_pm_plantations_connected_logistics = {
 			# input goods
 			goods_input_transportation_add = 5
 			goods_input_trucks_add = 2
+			goods_input_software_add = 1
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = -3000
+		}
+	}
+}
+
+#variant for opium plantations due to lower laborer requirement
+ut_pm_plantations_connected_logistics_minor = {
+	texture = "gfx/interface/icons/production_method_icons/ut_logistics_5.dds"
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 5
+		}
+	}
+
+	unlocking_technologies = {
+		drone_farming
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_transportation_add = 5
+			goods_input_trucks_add = 1
 		}
 
 		level_scaled = {
