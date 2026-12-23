@@ -2022,15 +2022,16 @@ ut_pm_hydro_power_plant = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_steel_add = 200
 			goods_input_engines_add = 100
-			goods_input_heavy_machinery_add = 10
-			goods_output_high_voltage_electricity_add = 2000
+			goods_input_heavy_machinery_add = 50
+			goods_output_high_voltage_electricity_add = 4000
 		}
 
 		level_scaled = {
 			building_employment_laborers_add = 1000
-			building_employment_machinists_add = 6000
-			building_employment_engineers_add = 3000
+			building_employment_machinists_add = 13000
+			building_employment_engineers_add = 6000
 		}
 	}
 }
