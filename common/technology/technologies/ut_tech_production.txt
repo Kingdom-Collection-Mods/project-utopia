@@ -682,6 +682,9 @@ consumer_goods_main_analog = {
 	texture = "gfx/interface/icons/invention_icons/analog_consumer_goods.dds"
 	category = production
 
+	modifier = {
+		building_urban_center_throughput_add = 0.1
+	}
 	
 	unlocking_technologies = {	
 		art_silk
