@@ -563,6 +563,45 @@ ut_communist_enact_law_variants = {
 	}
 }
 
+ut_communist_factory_councils = {
+	is_shown = {
+		has_modifier = ut_new_dawn_core_communist_mod
+		NOT = { has_factory_councils_law_or_amendment = yes }
+	}
+
+	possible = {
+		NOT = { has_factory_councils_law_or_amendment = yes }
+		legitimacy >= 75
+		ig:ig_trade_unions ?= { is_in_government = yes }
+		custom_tooltip = {
+			text = ut_has_new_dawn_progress_50
+			ut_has_new_dawn_progress_core = {
+				VALUE = 50
+			}
+		}
+	}
+
+	when_taken = {
+		active_law:lawgroup_labour_associations ?= {
+			add_amendment = {
+				type = amendment_factory_councils
+				sponsor = PREV.ig:ig_trade_unions
+				cooldown = 6
+			}
+		}
+		custom_tooltip = {
+			text = ut_add_new_dawn_core_progress_neg_10
+			ut_add_new_dawn_core_progress = {
+				VALUE = -10
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 10
+	}
+}
+
 je_ut_software_era_6_add_decision = {
 	is_shown = {
 		has_technology_researched = electronics
