@@ -574,6 +574,13 @@ ut_communist_factory_councils = {
 		legitimacy >= 75
 		ig:ig_trade_unions ?= { is_in_government = yes }
 		custom_tooltip = {
+			text = ut_communist_factory_councils_communist_leader_tt
+			OR = {
+				ruler = { ut_ideology_new_dawn_communist_trigger = yes }
+				ig:ig_trade_unions.leader ?= { ut_ideology_new_dawn_communist_trigger = yes }
+			}
+		}
+		custom_tooltip = {
 			text = ut_has_new_dawn_progress_50
 			ut_has_new_dawn_progress_core = {
 				VALUE = 50
