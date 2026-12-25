@@ -144,11 +144,12 @@
  ut_research_projects_high_tech_computers_button_desc: "Begin a national research program into high-performance computers."
  ut_je_ut_research_nuclear_weapons: "Nuclear Weapons"
  ut_je_ut_research_nuclear_weapons_reason: "With nuclear power now mastered, our scientists can investigate its military applications. A dedicated research program will determine how to harness this immense force as a weapon."
- ut_je_ut_research_nuclear_weapons_goal: "Reach 100 research progress"
+ ut_je_ut_research_nuclear_weapons_goal: "Reach 500 research progress"
  ut_research_nuclear_weapons_progress_bar: "Nuclear Weapons Research"
- ut_research_nuclear_weapons_progress_bar_desc: "Research progress: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/100)"
+ ut_research_nuclear_weapons_progress_bar_desc: "Research progress: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/500)"
  ut_research_nuclear_weapons_plant_progress: "[GetBuildingType('building_ut_nuclear_power_plant').GetName]"
  ut_research_nuclear_weapons_plant_construction_progress: "[GetBuildingType('building_ut_nuclear_power_plant_construction_site').GetName]"
+ ut_research_nuclear_weapons_highest_innovation_progress: "Highest innovation in the world"
  ut_research_nuclear_weapons_ai_progress: "AI with armored infantry"
  ut_je_ut_research_nuclear_weapons.success.d: "Our research into nuclear weapons is complete. We have developed the means to harness nuclear power for military use."
  ut_research_nuclear_weapons_mod: "Nuclear Weapons"
@@ -755,6 +756,8 @@
 
  je_ut_new_dawn_pressure_points_bar: "Pressure"
  je_ut_new_dawn_pressure_points_bar_desc: "Pressure: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/100)"
+ je_ut_new_dawn_high_pressure_mod: "High Pressure"
+ je_ut_new_dawn_very_high_pressure_mod: "Very High Pressure"
 
  ut_new_dawn_pressure_status_good: "[concept_ut_nd_pressure]: #g Low#!"
  ut_new_dawn_pressure_status_neutral: "[concept_ut_nd_pressure]: Neutral"
@@ -1028,7 +1031,7 @@
 
  concept_ut_nd_fascist_core_loc: "[concept_ut_nd_fascist_core]"
  concept_ut_nd_fascist_core: "Fascism"
- concept_ut_nd_fascist_core_desc: "#bold Ideological [concept_ut_nd_progress_points] Gain#!\n- $ut_nd_fascist_progress_from_characters$\n- $ut_nd_fascist_progress_from_igs$\n- $ut_nd_fascist_progress_from_core_laws$\n\n#bold Unlocks [concept_ut_nd_milestones]#!:\n - Unlock Ideologies: [GetIdeology('ideology_patriotic_fascist').GetName], [GetIdeology('ideology_patriotic_fascist').GetName]\n - Unlocks Law Variants: [GetLawType('ut_law_monarchy_corporate_state').GetName]\n - Unlock #tooltippable #tooltip:concept_ut_nd_fascist_core_modifiers_tt Modifiers#!#!\n\n#bold Unlocks [concept_ut_nd_abilities]#!\n - [concept_ut_nd_fascist_petty_bourgeoisie] and [concept_ut_nd_fascist_industrialists] [concept_ut_new_dawn_fascist_petty_vs_big_bourgeoisie]\n- [concept_ut_catalyzed_war] \n - [GetDiplomaticPlayType('dp_ut_fascist_annex_war').GetName] [concept_diplomatic_demand]\n - [GetDiplomaticActionType('ut_establish_commissariat').GetName]\n - [GetDiplomaticActionType('ut_force_regime_change').GetName]\n - Toggleable #tooltippable #tooltip:concept_ut_nd_fascist_core_ability_modifiers_tt Modifiers#!#!\n\n#b Modifiers#!\n[GetStaticModifier('je_ut_new_dawn_fascist_mod').GetDesc]\n\n#b [concept_ut_nd_stance]#!\n$ut_nd_fascist_stance$\n\n#b [concept_ut_nd_path_to_utopia]#!\nTransform your people into a ... utopia, through blind obedience, militarism, and the ruthless subjugation of all who are deemed 'different'. Conquer the world. Create prosperity and unity for the few, at the cost of freedom and dignity for all others.\n\n#i Development Status: Not playable - Preview#!"
+ concept_ut_nd_fascist_core_desc: "#bold Ideological [concept_ut_nd_progress_points] Gain#!\n- $ut_nd_fascist_progress_from_characters$\n- $ut_nd_fascist_progress_from_igs$\n- $ut_nd_fascist_progress_from_core_laws$\n\n#bold Unlocks [concept_ut_nd_milestones]#!:\n - Unlock Ideologies: [GetIdeology('ideology_patriotic_fascist').GetName], [GetIdeology('ut_ideology_laissez_faire_authoritarian').GetName]\n - Unlocks Law Variants: [GetLawType('ut_law_monarchy_corporate_state').GetName]\n - Unlock #tooltippable #tooltip:concept_ut_nd_fascist_core_modifiers_tt Modifiers#!#!\n\n#bold Unlocks [concept_ut_nd_abilities]#!\n - [concept_ut_nd_fascist_petty_bourgeoisie] and [concept_ut_nd_fascist_industrialists] [concept_ut_new_dawn_fascist_petty_vs_big_bourgeoisie]\n - [concept_ut_catalyzed_war] \n - [GetDiplomaticPlayType('dp_ut_fascist_annex_war').GetName] [concept_diplomatic_demand]\n - [GetDiplomaticActionType('ut_establish_commissariat').GetName]\n - [GetDiplomaticActionType('ut_force_regime_change').GetName]\n - Toggleable #tooltippable #tooltip:concept_ut_nd_fascist_core_ability_modifiers_tt Modifiers#!#!\n\n#b Modifiers#!\n[GetStaticModifier('je_ut_new_dawn_fascist_mod').GetDesc]\n\n#b [concept_ut_nd_stance]#!\n$ut_nd_fascist_stance$\n\n#b [concept_ut_nd_path_to_utopia]#!\nTransform your people into a ... utopia, through blind obedience, militarism, and the ruthless subjugation of all who are deemed 'different'. Conquer the world. Create prosperity and unity for the few, at the cost of freedom and dignity for all others.\n\n#i Development Status: Not playable - Preview#!"
  concept_ut_nd_fascist_core_modifiers_tt: "[GetStaticModifier('je_ut_new_dawn_fascist_outlaw_communists_mod').GetName]\n[GetStaticModifier('je_ut_new_dawn_fascist_outlaw_communists_mod').GetDesc]\n\n[GetStaticModifier('je_ut_new_dawn_fascist_form_paramilitary_groups_mod').GetName]\n[GetStaticModifier('je_ut_new_dawn_fascist_form_paramilitary_groups_mod').GetDesc]\n\n[GetStaticModifier('je_ut_new_dawn_fascist_conformity_mod').GetName]\n[GetStaticModifier('je_ut_new_dawn_fascist_conformity_mod').GetDesc]\n\n[GetStaticModifier('je_ut_new_dawn_fascist_volksgemeinschaft_mod').GetName]\n[GetStaticModifier('je_ut_new_dawn_fascist_volksgemeinschaft_mod').GetDesc]\n"
  concept_ut_nd_fascist_core_ability_modifiers_tt: "[GetStaticModifier('je_ut_new_dawn_fascist_outlaw_communists_ability_mod').GetName] (Unlocked by: [GetStaticModifier('je_ut_new_dawn_fascist_outlaw_communists_mod').GetName])\n[GetStaticModifier('je_ut_new_dawn_fascist_outlaw_communists_ability_mod').GetDesc]\n\n[GetStaticModifier('je_ut_new_dawn_fascist_form_paramilitary_groups_ability_mod').GetName] (Unlocked by: [GetStaticModifier('je_ut_new_dawn_fascist_form_paramilitary_groups_mod').GetName])\n[GetStaticModifier('je_ut_new_dawn_fascist_form_paramilitary_groups_ability_mod').GetDesc]\n\n[GetStaticModifier('je_ut_new_dawn_fascist_conformity_ability_mod').GetName] (Unlocked by: [GetStaticModifier('je_ut_new_dawn_fascist_conformity_mod').GetName])\n[GetStaticModifier('je_ut_new_dawn_fascist_conformity_ability_mod').GetDesc]\n\n[GetStaticModifier('je_ut_new_dawn_fascist_volksgemeinschaft_ability_mod').GetName] (Unlocked by: [GetStaticModifier('je_ut_new_dawn_fascist_volksgemeinschaft_mod').GetName])\n[GetStaticModifier('je_ut_new_dawn_fascist_volksgemeinschaft_ability_mod').GetDesc]\n\n[GetStaticModifier('je_ut_new_dawn_unite_heritage_ability_mod').GetName] (Unlocked by: [GetStaticModifier('je_ut_new_dawn_unite_heritage_mod').GetName])\n[GetStaticModifier('je_ut_new_dawn_unite_heritage_ability_mod').GetDesc]\n\n[GetStaticModifier('je_ut_new_dawn_expansionism_ability_mod').GetName] (Unlocked by: [GetStaticModifier('je_ut_new_dawn_expansionism_mod').GetName])\n[GetStaticModifier('je_ut_new_dawn_expansionism_ability_mod').GetDesc]\n"
  ut_nd_fascist_stance: "Favorable: [concept_ut_nd_fascist_core]\nNeutral: [concept_ut_nd_autocrat_core]\nOppose: [concept_ut_nd_democrat_core], [concept_ut_nd_communist_core]"
@@ -1324,6 +1327,9 @@
 
  ut_communist_enact_law_variants: "Enact Law Variants"
  ut_communist_enact_law_variants_desc: "Allows the enactment of special law variants exclusive to the [concept_ut_nd_communist_core] path."
+ ut_communist_factory_councils: "Establish Factory Councils"
+ ut_communist_factory_councils_desc: "Establish factory councils to give workers a greater role in the workplace."
+ ut_communist_factory_councils_communist_leader_tt: "The [concept_ruler] or [concept_leader] of the Trade Unions is a [concept_ut_nd_communist_characters]"
 
  ut_democrat_enact_law_variants: "Enact Law Variants"
  ut_democrat_enact_law_variants_desc: "Allows the enactment of special law variants exclusive to the [concept_ut_nd_democrat_core] path."
@@ -1575,7 +1581,6 @@
  ut_humiliate_power_bloc_goal_proposal_declined_desc: "[TARGET_COUNTRY.GetName] has rejected the humiliation demand."
  ut_humiliate_power_bloc_goal_proposal_notification_name: "Humiliate Power Bloc Leader Proposal"
  ut_humiliate_power_bloc_goal_proposal_notification_desc: "A proposal to humiliate [TARGET_COUNTRY.GetName] and dissolve their power bloc has been sent."
- ut_humiliate_power_bloc_goal_tt: "Forces [TARGET_COUNTRY.GetName] to dissolve their power bloc.\nThey will join your power bloc to dissolve their own, but are likely to leave yours afterward."
  ut_humiliate_power_bloc_goal_desc: "Force a [Concept('concept_humiliation', 'humiliated')] rival power bloc leader to dissolve their power bloc. A humiliated country is also likely to abandon its [concept_ut_nd_path_to_utopia]."
  ut_research_agreement: "Research Agreement"
  ut_research_agreement_desc: "Both countries agree to share research and technology to increase their maximum [concept_innovation] capabilities significantly."
@@ -2224,7 +2229,8 @@
  pm_base_building_ut_power_grid_base: "Power Grid Base"
 
  pm_truck_production: "Truck Production"
- pm_modern_automobiles: "Modern Automobiles"
+ pm_modern_automobiles: "Partial Automation"
+ pm_modern_automobiles_2: "Connected Automation"
 
  pm_heavy_machinery_buildings: "Crane and Excavator Construction"
 
@@ -2271,6 +2277,7 @@
  ut_pm_plantations_individual_logistics_era_6: "Truck Logistics"
  ut_pm_plantations_individual_logistics_era_7: "Truck Logistics"
  ut_pm_plantations_connected_logistics: "Connected Logistics"
+ ut_pm_plantations_connected_logistics_minor: "Connected Logistics"
 
  ut_pm_research_department: "Social Science Department"
  ut_pm_research_department_principle_movement: "International Science Department"
@@ -2584,6 +2591,7 @@
  smart_irrigation_building_vineyard: "Smart Irrigation"
  smart_irrigation_building_coffee_plantation: "Smart Irrigation"
  smart_irrigation_building_cotton_plantation: "Smart Irrigation"
+ smart_irrigation_building_dye_plantation: "Smart Irrigation"
  smart_irrigation_building_opium_plantation: "Smart Irrigation"
 
  agricultural_mechanization: "Diesel Tractors"

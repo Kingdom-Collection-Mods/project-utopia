@@ -66,6 +66,10 @@ entity = {
     state = { name = "advance" animation = "trl3d_lvt4_walk_animation" looping = yes
         event = { time = 0.0 keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/heavy_tank/anm_heavy_tank_idle_animation" } }
     }
-    state = { name = "victory" animation = "trl3d_lvt4_idle_animation" looping = yes }
-    state = { name = "defeat" animation = "trl3d_lvt4_idle_animation" looping = yes }
+    state = { name = "victory" animation = "trl3d_lvt4_idle_animation" looping = yes
+        start_event = { keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/heavy_tank/anm_heavy_tank_idle_animation" } }
+    }
+    state = { name = "defeat" animation = "trl3d_lvt4_idle_animation" looping = yes
+        start_event = { keep_sound = no sound = { soundeffect = "event:/SFX/Animation/weapons/artillery/heavy_tank/anm_heavy_tank_defeat_animation" } }
+    }
 }

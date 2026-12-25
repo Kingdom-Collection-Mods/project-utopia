@@ -31,6 +31,7 @@ heavy_industry_harbor = {
 	
 	modifier = {
 		ship_supply_capacity_mult = 0.1
+		building_shipyard_throughput_add = 0.2
     }
 	
 	ai_weight = {
@@ -50,6 +51,7 @@ ultra_heavy_industry_harbor = {
 	
 	modifier = {
 		ship_supply_capacity_mult = 0.1
+		building_shipyard_throughput_add = 0.2
     }
 
 	ai_weight = {
@@ -90,6 +92,7 @@ ut_intermodal_container = {
 	modifier = {
 		building_trade_center_throughput_add = 0.2
 		building_port_throughput_add = 0.2
+		building_shipyard_throughput_add = 0.2
     }
 
 	ai_weight = {
@@ -279,6 +282,7 @@ ut_anti_tank = {
 	}
 
 	modifier = {
+		goods_output_ammunition_mult = 0.1
 		building_munition_plant_throughput_add = 0.2
     }
 	
@@ -500,6 +504,7 @@ ut_tank_autoloader = {
 
 	modifier = {
 		unit_kill_rate_add = 0.05
+		building_munition_plant_throughput_add = 0.2
     }
 	
 	ai_weight = {
@@ -522,6 +527,8 @@ ut_tank_future = {
 	modifier = {
 		unit_army_offense_add = 5
 		goods_output_utopia_tanks_mult = 0.25
+		goods_output_ammunition_mult = 0.1
+		building_munition_plant_throughput_add = 0.2
     }
 
 	ai_weight = {

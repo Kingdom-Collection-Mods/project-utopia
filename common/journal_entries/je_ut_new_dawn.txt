@@ -854,6 +854,7 @@ je_ut_new_dawn_democratic = {
 		effect = {
 			ut_new_dawn_democrat_progress = yes
 			ut_new_dawn_common_pressure_progress_monthly = yes
+			ut_update_new_dawn_pressure_modifiers = yes
 			if = {
 				limit = {
 					NOT = { has_modifier = je_ut_new_dawn_democrat_focus }
@@ -960,21 +961,21 @@ je_ut_new_dawn_democratic = {
 			remove_modifier = ut_new_dawn_core_democratic_mod
 			remove_variable = ut_new_dawn_bar_freeze
 
-			save_scope_as = ut_new_dawn_core_country
-			every_country = {
-				limit = {
-					is_player = yes
-					NOT = { this = root }
-					root = { country_rank > rank_value:minor_power }
-				}
-				trigger_event = { id = event_new_dawn.211 popup = yes }
-			}
-			if = {
-				limit = { is_player = yes }
-				trigger_event = { id = event_new_dawn.4 popup = yes }
-			}
-
 			hidden_effect = {
+				save_scope_as = ut_new_dawn_core_country
+				every_country = {
+					limit = {
+						is_player = yes
+						NOT = { this = root }
+						root = { country_rank > rank_value:minor_power }
+					}
+					trigger_event = { id = event_new_dawn.211 popup = yes }
+				}
+				if = {
+					limit = { is_player = yes }
+					trigger_event = { id = event_new_dawn.4 popup = yes }
+				}
+
 				remove_modifier = ut_new_dawn_core_external_cooperative_focus_mod
 				remove_modifier = ut_new_dawn_core_external_offensive_focus_mod
 				remove_modifier = ut_new_dawn_core_internal_bad_times_focus_mod
@@ -987,6 +988,7 @@ je_ut_new_dawn_democratic = {
 
 				remove_modifier = je_ut_new_dawn_democratic_power_bloc_mod
 				remove_modifier = je_ut_new_dawn_democratic_fair_elections_mod
+				ut_clear_new_dawn_pressure_modifiers = yes
 			}
 
 			je:je_ut_new_dawn = {
@@ -1137,6 +1139,7 @@ je_ut_new_dawn_autocratic = {
 		effect = {
 			ut_new_dawn_autocrat_progress = yes
 			ut_new_dawn_common_pressure_progress_monthly = yes
+			ut_update_new_dawn_pressure_modifiers = yes
 			if = {
 				limit = {
 					NOT = { has_modifier = je_ut_new_dawn_autocrat_focus }
@@ -1245,21 +1248,22 @@ je_ut_new_dawn_autocratic = {
 			remove_modifier = ut_new_dawn_core_autocratic_mod
 			remove_variable = ut_new_dawn_bar_freeze
 
-			save_scope_as = ut_new_dawn_core_country
-			every_country = {
-				limit = {
-					is_player = yes
-					NOT = { this = root }
-					root = { country_rank > rank_value:minor_power }
-				}
-				trigger_event = { id = event_new_dawn.212 popup = yes }
-			}
-			if = {
-				limit = { is_player = yes }
-				trigger_event = { id = event_new_dawn.4 popup = yes }
-			}
 
 			hidden_effect = {
+				save_scope_as = ut_new_dawn_core_country
+				every_country = {
+					limit = {
+						is_player = yes
+						NOT = { this = root }
+						root = { country_rank > rank_value:minor_power }
+					}
+					trigger_event = { id = event_new_dawn.212 popup = yes }
+				}
+				if = {
+					limit = { is_player = yes }
+					trigger_event = { id = event_new_dawn.4 popup = yes }
+				}
+				
 				remove_modifier = ut_new_dawn_core_external_cooperative_focus_mod
 				remove_modifier = ut_new_dawn_core_external_offensive_focus_mod
 				remove_modifier = ut_new_dawn_core_internal_bad_times_focus_mod
@@ -1269,6 +1273,7 @@ je_ut_new_dawn_autocratic = {
 				remove_modifier = je_ut_new_dawn_strengthen_power_mod
 				remove_modifier = je_ut_new_dawn_border_dispute_mod
 				remove_modifier = je_ut_new_dawn_suppress_dissidents_mod
+				ut_clear_new_dawn_pressure_modifiers = yes
 			}
 
 			je:je_ut_new_dawn = {
@@ -1487,6 +1492,7 @@ je_ut_new_dawn_fascist = {
 		effect = {
 			ut_new_dawn_fascist_progress = yes
 			ut_new_dawn_common_pressure_progress_monthly = yes
+			ut_update_new_dawn_pressure_modifiers = yes
 			if = {
 				limit = {
 					NOT = { has_modifier = je_ut_new_dawn_fascist_focus }
@@ -1643,11 +1649,12 @@ je_ut_new_dawn_fascist = {
 					}
 					trigger_event = { id = event_new_dawn.213 popup = yes }
 				}
-			}
-			if = {
-				limit = { is_player = yes }
-				trigger_event = { id = event_new_dawn.4 popup = no }
-				trigger_event = { id = event_new_dawn_fascist.161 popup = yes }
+				ut_clear_new_dawn_pressure_modifiers = yes
+				if = {
+					limit = { is_player = yes }
+					trigger_event = { id = event_new_dawn.4 popup = no }
+					trigger_event = { id = event_new_dawn_fascist.161 popup = yes }
+				}
 			}
 
 			custom_tooltip ={
@@ -1838,6 +1845,7 @@ je_ut_new_dawn_communist = {
 		effect = {
 			ut_new_dawn_communist_progress = yes
 			ut_new_dawn_common_pressure_progress_monthly = yes
+			ut_update_new_dawn_pressure_modifiers = yes
 			if = {
 				limit = {
 					NOT = { has_modifier = je_ut_new_dawn_communist_focus }
@@ -1924,21 +1932,22 @@ je_ut_new_dawn_communist = {
 			remove_modifier = ut_new_dawn_core_communist_mod
 			remove_variable = ut_new_dawn_bar_freeze
 
-			save_scope_as = ut_new_dawn_core_country
-			every_country = {
-				limit = {
-					is_player = yes
-					NOT = { this = root }
-					root = { country_rank > rank_value:minor_power }
-				}
-				trigger_event = { id = event_new_dawn.214 popup = yes }
-			}
-			if = {
-				limit = { is_player = yes }
-				trigger_event = { id = event_new_dawn.4 popup = yes }
-			}
-
 			hidden_effect = {
+
+				save_scope_as = ut_new_dawn_core_country
+				every_country = {
+					limit = {
+						is_player = yes
+						NOT = { this = root }
+						root = { country_rank > rank_value:minor_power }
+					}
+					trigger_event = { id = event_new_dawn.214 popup = yes }
+				}
+				if = {
+					limit = { is_player = yes }
+					trigger_event = { id = event_new_dawn.4 popup = yes }
+				}
+				
 				remove_modifier = ut_new_dawn_core_external_cooperative_focus_mod
 				remove_modifier = ut_new_dawn_core_external_offensive_focus_mod
 				remove_modifier = ut_new_dawn_core_internal_bad_times_focus_mod
@@ -1954,6 +1963,7 @@ je_ut_new_dawn_communist = {
 				remove_modifier = je_ut_new_dawn_communist_one_block_mod
 				remove_modifier = je_ut_new_dawn_communist_one_people_mod
 				remove_modifier = je_ut_new_dawn_communist_expansion_mod
+				ut_clear_new_dawn_pressure_modifiers = yes
 			}
 
 			je:je_ut_new_dawn = {

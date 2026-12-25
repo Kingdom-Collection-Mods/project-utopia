@@ -122,7 +122,7 @@
 	s:STATE_BRUNSWICK = {
 		change_resource_potential = {
 			type = building_bauxite_mine
-			amount = 22
+			amount = 17
 		}
 	}
 	s:STATE_BAVARIA = {
@@ -200,7 +200,7 @@
 	s:STATE_OLD_CASTILE = {
 		change_resource_potential = {
 			type = building_bauxite_mine
-			amount = 2
+			amount = 3
 		}
 	}
 	s:STATE_BASQUE_COUNTRY = {
@@ -578,7 +578,7 @@
 	s:STATE_EASTERN_CUBA = {
 		change_resource_potential = {
 			type = building_bauxite_mine
-			amount = 2
+			amount = 3
 		}
 	}
 	s:STATE_ZULIA = {
@@ -602,7 +602,7 @@
 	s:STATE_POTOSI = {
 		change_resource_potential = {
 			type = building_bauxite_mine
-			amount = 6
+			amount = 3
 		}
 	}
 	s:STATE_LIMA = {
@@ -848,7 +848,7 @@
 	s:STATE_DELHI = {
 		change_resource_potential = {
 			type = building_bauxite_mine
-			amount = 2
+			amount = 3
 		}
 	}
 	s:STATE_SINDH = {
@@ -986,7 +986,7 @@
 	s:STATE_KANTO = {
 		change_resource_potential = {
 			type = building_bauxite_mine
-			amount = 24
+			amount = 21
 		}
 	}
 	s:STATE_TOKAI = {
@@ -1004,7 +1004,7 @@
 	s:STATE_KANSAI = {
 		change_resource_potential = {
 			type = building_bauxite_mine
-			amount = 9
+			amount = 6
 		}
 	}
 	s:STATE_KYUSHU = {
@@ -1022,13 +1022,13 @@
 	s:STATE_CHUGOKU = {
 		change_resource_potential = {
 			type = building_bauxite_mine
-			amount = 5
+			amount = 2
 		}
 	}
 	s:STATE_SHIKOKU = {
 		change_resource_potential = {
 			type = building_bauxite_mine
-			amount = 19
+			amount = 2
 		}
 	}
 	s:STATE_SEOUL = {
@@ -1274,6 +1274,18 @@ ut_utopia_spawn_rare_earths_effect = {
 			amount = 10
 		}
 	}
+	s:STATE_BOHEMIA = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 5
+		}
+	}
+	s:STATE_TYROL = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 2
+		}
+	}
 	s:STATE_BAVARIA = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
@@ -1286,10 +1298,46 @@ ut_utopia_spawn_rare_earths_effect = {
 			amount = 10
 		}
 	}
+	s:STATE_GALICIA = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 2
+		}
+	}
+	s:STATE_ASTURIAS = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 2
+		}
+	}
+	s:STATE_BEIRA = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 2
+		}
+	}
 	s:STATE_WESTERN_SERBIA = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
 			amount = 10
+		}
+	}
+	s:STATE_MURCIA = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 2
+		}
+	}
+	s:STATE_ENTRE_DOURO_E_MINHO = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 2
+		}
+	}
+	s:STATE_INNER_MOROCCO = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 3
 		}
 	}
 	s:STATE_IVORY_COAST = {
@@ -1652,6 +1700,12 @@ ut_utopia_spawn_rare_earths_effect = {
 			amount = 6
 		}
 	}
+	s:STATE_BAJIO = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 4
+		}
+	}
 	s:STATE_YUCATAN = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
@@ -1841,13 +1895,43 @@ ut_utopia_spawn_rare_earths_effect = {
 	s:STATE_LA_PAZ = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
-			amount = 2
+			amount = 6
+		}
+	}
+	s:STATE_POTOSI = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 4
 		}
 	}
 	s:STATE_CAJAMARCA = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
 			amount = 4
+		}
+	}
+	s:STATE_LIMA = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 6
+		}
+	}
+	s:STATE_JUJUY = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 3
+		}
+	}
+	s:STATE_TUCUMAN = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 3
+		}
+	}
+	s:STATE_SANTIAGO = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 5
 		}
 	}
 	s:STATE_ARAUCANIA = {
@@ -1901,7 +1985,7 @@ ut_utopia_spawn_rare_earths_effect = {
 	s:STATE_MINAS_GERAIS = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
-			amount = 9
+			amount = 11
 		}
 	}
 	s:STATE_RIO_DE_JANEIRO = {
@@ -1914,6 +1998,12 @@ ut_utopia_spawn_rare_earths_effect = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
 			amount = 1
+		}
+	}
+	s:STATE_GREATER_CAUCASUS = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 3
 		}
 	}
 	s:STATE_ASSAM = {
@@ -1931,7 +2021,7 @@ ut_utopia_spawn_rare_earths_effect = {
 	s:STATE_MYSORE = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
-			amount = 1
+			amount = 7
 		}
 	}
 	s:STATE_TRAVANCORE = {
@@ -1946,16 +2036,28 @@ ut_utopia_spawn_rare_earths_effect = {
 			amount = 1
 		}
 	}
+	s:STATE_BOMBAY = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 3
+		}
+	}
 	s:STATE_TENASSERIM = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
 			amount = 4
 		}
 	}
+	s:STATE_KACHIN = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 3
+		}
+	}
 	s:STATE_MANDALAY = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
-			amount = 5
+			amount = 7
 		}
 	}
 	s:STATE_PEGU = {
@@ -2040,6 +2142,48 @@ ut_utopia_spawn_rare_earths_effect = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
 			amount = 4
+		}
+	}
+	s:STATE_TOHOKU = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 2
+		}
+	}
+	s:STATE_HOKUSHINETSU = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 3
+		}
+	}
+	s:STATE_KANSAI = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 1
+		}
+	}
+	s:STATE_KYUSHU = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 1
+		}
+	}
+	s:STATE_SEOUL = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 2
+		}
+	}
+	s:STATE_SARIWON = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 2
+		}
+	}
+	s:STATE_PYONGYANG = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 5
 		}
 	}
 	s:STATE_MALAYA = {
@@ -2189,19 +2333,13 @@ ut_utopia_spawn_rare_earths_effect = {
 	s:STATE_URAL = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
-			amount = 6
+			amount = 8
 		}
 	}
-	# s:STATE_CHUKOTKA = {
-	# 	change_resource_potential = {
-	# 		type = building_rare_earths_mine
-	# 		amount = 4
-	# 	}
-	# }
 	s:STATE_KAMCHATKA = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
-			amount = 2
+			amount = 6
 		}
 	}
 	s:STATE_OKHOTSK = {
@@ -2225,7 +2363,7 @@ ut_utopia_spawn_rare_earths_effect = {
 	s:STATE_ARKHANGELSK = {
 		change_resource_potential = {
 			type = building_rare_earths_mine
-			amount = 8
+			amount = 10
 		}
 	}
 	s:STATE_KURSK = {
@@ -2265,15 +2403,15 @@ ut_utopia_spawn_rare_earths_effect = {
 		}
 	}
 	s:STATE_AMUR = {
-            change_resource_potential = {
-                type = building_rare_earths_mine
-                amount = 18
-            }
-        }
-        s:STATE_CHELYABINSK = {
-            change_resource_potential = {
-                type = building_rare_earths_mine
-                amount = 9
-            }
-        }
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 18
+		}
+	}
+	s:STATE_CHELYABINSK = {
+		change_resource_potential = {
+			type = building_rare_earths_mine
+			amount = 12
+		}
+	}
 }

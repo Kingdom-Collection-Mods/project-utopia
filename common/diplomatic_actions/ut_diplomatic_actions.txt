@@ -37,14 +37,7 @@
 		}
 	}
 	
-	accept_effect = {
-		custom_tooltip = {
-			text = ut_humiliate_power_bloc_goal_tt
-			# scope:target_country = {
-			# 	join_power_bloc = root
-			# }
-		}
-		
+	accept_effect = {		
 		scope:target_country = {
 			power_bloc ?= {
 				destroy_power_bloc = yes

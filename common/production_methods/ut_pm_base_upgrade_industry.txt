@@ -410,7 +410,7 @@ pm_heavy_machinery_building_coal_mine = {
 			goods_input_software_add = 1
 			
 			# output goods
-			goods_output_coal_add = 150
+			goods_output_coal_add = 160
 		}
 
 		level_scaled = {
@@ -418,7 +418,7 @@ pm_heavy_machinery_building_coal_mine = {
 			building_employment_shopkeepers_add = 500
 			building_employment_service_workers_add = 250
 			building_employment_laborers_add = 2000
-			building_employment_machinists_add = 1250
+			building_employment_machinists_add = 1000
 			building_employment_engineers_add = 1000
 		}
 	}
@@ -648,6 +648,42 @@ pm_modern_automobiles = {
 			# input goods
 			goods_input_engines_add = 10
 			goods_input_rubber_add = 5
+			goods_input_oil_add = 10
+			goods_input_heavy_machinery_add = 2
+			goods_input_aluminum_add = 5
+
+			# output goods
+			goods_output_automobiles_add = 60
+		}
+
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1500
+			building_employment_machinists_add = 1500
+			building_employment_service_workers_add = 500
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+
+
+pm_modern_automobiles_2 = {
+	texture = "gfx/interface/icons/production_method_icons/ut_public_motor_carriages.dds"
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+	
+	unlocking_technologies = { 
+		computers
+	}
+	
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_engines_add = 10
+			goods_input_rubber_add = 5
 			goods_input_oil_add = 5
 			goods_input_electricity_add = 5
 			goods_input_heavy_machinery_add = 4
@@ -667,7 +703,6 @@ pm_modern_automobiles = {
 		}
 	}
 }
-
 
 pm_heavy_machinery_engines = {
 	texture = "gfx/interface/icons/production_method_icons/ut_motors_1.dds"
@@ -713,22 +748,21 @@ pm_electronics_engines = {
 	}
 	
 	unlocking_technologies = {
-		electronics_motors_production
+		computers
 	}
 	
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_heavy_machinery_add = 5
+			goods_input_heavy_machinery_add = 6
 			goods_input_steel_add = 50
 			goods_input_oil_add = 40
-			goods_input_electronics_add = 10
+			goods_input_electronics_add = 6
 			goods_input_electricity_add = 20
 			goods_input_computers_add = 1
-			goods_input_software_add = 1
 			
 			# output goods
-			goods_output_engines_add = 155
+			goods_output_engines_add = 160
 		}
 
 		level_scaled = {
@@ -757,16 +791,16 @@ pm_computers_engines = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_heavy_machinery_add = 5
+			goods_input_heavy_machinery_add = 6
 			goods_input_steel_add = 50
 			goods_input_oil_add = 30
 			goods_input_electronics_add = 10
-			goods_input_computers_add = 5
-			goods_input_software_add = 2
+			goods_input_computers_add = 3
+			goods_input_software_add = 3
 			goods_input_electricity_add = 20
 			
 			# output goods
-			goods_output_engines_add = 160
+			goods_output_engines_add = 170
 		}
 
 		level_scaled = {
@@ -874,7 +908,7 @@ pm_supermarket = {
 		workforce_scaled = {
 			goods_input_glass_add = 3
 			goods_input_steel_add = 2
-			goods_input_electronics_add = 2
+			goods_input_electronics_add = 1
 			goods_input_electricity_add = 2
 			goods_output_services_add = 70
 		}
@@ -1189,7 +1223,7 @@ pm_assembly_lines_building_heavy_machinery_furniture = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_electricity_add = 10
-			goods_input_electronics_add = 2
+			goods_input_electronics_add = 1
 			goods_input_tools_add = 3
 			goods_input_heavy_machinery_add = 1
 		}
@@ -1257,13 +1291,14 @@ pm_assembly_lines_building_heavy_machinery_tools = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_oil_add = 5
-			goods_input_electricity_add = 10
-			goods_input_heavy_machinery_add = 1
+			goods_input_electricity_add = 8
+			goods_input_electronics_add = 2
 		}
 
 		level_scaled = {
 			building_employment_laborers_add = -2500
 			building_employment_machinists_add = -500
+			building_employment_shopkeepers_add = -100
 		}
 	}
 
@@ -1446,8 +1481,8 @@ pm_automatic_power_looms_2 = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 5				# x40 =  200
-			goods_input_electronics_add = 5
+			goods_input_tools_add = 4				# x40 =  200
+			goods_input_electronics_add = 4
 			goods_input_electricity_add = 10			# x30 =  300
 		}
 
@@ -1507,8 +1542,7 @@ ut_pm_plantations_individual_logistics_era_6 = {
 		workforce_scaled = {
 			# input goods
 			goods_input_transportation_add = 3
-			goods_input_trucks_add = 3
-			goods_input_heavy_machinery_add = 1
+			goods_input_trucks_add = 1
 		}
 
 		level_scaled = {
@@ -1535,8 +1569,7 @@ ut_pm_plantations_individual_logistics_era_7 = {
 		workforce_scaled = {
 			# input goods
 			goods_input_transportation_add = 3
-			goods_input_trucks_add = 3
-			goods_input_heavy_machinery_add = 1
+			goods_input_trucks_add = 1
 		}
 
 		level_scaled = {
@@ -1562,8 +1595,35 @@ ut_pm_plantations_connected_logistics = {
 		workforce_scaled = {
 			# input goods
 			goods_input_transportation_add = 5
-			goods_input_trucks_add = 5
-			goods_input_heavy_machinery_add = 1
+			goods_input_trucks_add = 2
+			goods_input_software_add = 1
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = -3000
+		}
+	}
+}
+
+#variant for opium plantations due to lower laborer requirement
+ut_pm_plantations_connected_logistics_minor = {
+	texture = "gfx/interface/icons/production_method_icons/ut_logistics_5.dds"
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 5
+		}
+	}
+
+	unlocking_technologies = {
+		drone_farming
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# input goods
+			goods_input_transportation_add = 5
+			goods_input_trucks_add = 1
 		}
 
 		level_scaled = {
@@ -1582,12 +1642,12 @@ ut_pm_soft_drinks = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_sugar_add = 25				# x30 =   750
+			goods_input_sugar_add = 25
 			goods_input_aluminum_add = 10
 
 			# output goods
-			goods_output_soft_drinks_add = 60			# x30 =  3000
-			goods_output_groceries_add = -30			# x30 = -1200
+			goods_output_soft_drinks_add = 70
+			goods_output_groceries_add = -30
 		}
 
 		level_scaled = {

@@ -1192,12 +1192,34 @@ je_ut_new_dawn_pressure_points_bar = {
 			if = {
 				limit = {
 					has_modifier = ut_new_dawn_core_fascist_mod
+					any_scope_war = {
+						# positive multiplier only if war leader
+						OR = {
+							attacker_warleader ?= { this = ROOT }
+							defender_warleader ?= { this = ROOT }
+							has_war_support = {
+								target = root
+								value < 100
+							}
+						}
+					}
 				}
 				multiply = 4
 			}
 			if = {
 				limit = {
 					has_modifier = ut_new_dawn_core_autocratic_mod
+					any_scope_war = {
+						# positive multiplier only if war leader
+						OR = {
+							attacker_warleader ?= { this = ROOT }
+							defender_warleader ?= { this = ROOT }
+							has_war_support = {
+								target = root
+								value < 100
+							}
+						}
+					}
 				}
 				multiply = 2
 			}

@@ -79,6 +79,15 @@ ut_research_nuclear_weapons_progress_bar = {
 				}
 			}
 		}
+		progress_condition = {
+			limit = {
+				has_global_highest_innovation = yes
+			}
+			add = {
+				desc = "ut_research_nuclear_weapons_highest_innovation_progress"
+				value = 0.5
+			}
+		}
 		if = {
 			limit = {
 				is_ai = yes
@@ -93,7 +102,7 @@ ut_research_nuclear_weapons_progress_bar = {
 
 	start_value = 0
 	min_value = 0
-	max_value = 100
+	max_value = 500
 }
 
 ut_research_high_tech_computers_progress_bar = {

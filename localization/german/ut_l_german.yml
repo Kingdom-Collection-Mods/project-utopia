@@ -144,11 +144,12 @@
  ut_research_projects_high_tech_computers_button_desc: "Beginnt ein nationales Forschungsprogramm für Hochleistungscomputer."
  ut_je_ut_research_nuclear_weapons: "Nuklearwaffen"
  ut_je_ut_research_nuclear_weapons_reason: "Nachdem wir die Kernenergie nutzbar gemacht haben, können unsere Wissenschaftler ihre militärischen Anwendungen untersuchen. Ein gezieltes Forschungsprogramm soll zeigen, wie sich diese immense Kraft als Waffe einsetzen lässt."
- ut_je_ut_research_nuclear_weapons_goal: "Erreicht 100 Forschungsfortschritt"
+ ut_je_ut_research_nuclear_weapons_goal: "Erreicht 500 Forschungsfortschritt"
  ut_research_nuclear_weapons_progress_bar: "Nuklearwaffenforschung"
- ut_research_nuclear_weapons_progress_bar_desc: "Forschungsfortschritt: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/100)"
+ ut_research_nuclear_weapons_progress_bar_desc: "Forschungsfortschritt: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/500)"
  ut_research_nuclear_weapons_plant_progress: "[GetBuildingType('building_ut_nuclear_power_plant').GetName]"
  ut_research_nuclear_weapons_plant_construction_progress: "[GetBuildingType('building_ut_nuclear_power_plant_construction_site').GetName]"
+ ut_research_nuclear_weapons_highest_innovation_progress: "Höchste Innovation der Welt"
  ut_research_nuclear_weapons_ai_progress: "KI mit gepanzerter Infanterie"
  ut_je_ut_research_nuclear_weapons.success.d: "Die Forschung an Nuklearwaffen ist abgeschlossen. Wir haben einen Weg gefunden, Kernenergie militärisch einzusetzen."
  ut_research_nuclear_weapons_mod: "Nuklearwaffen"
@@ -756,6 +757,8 @@
 
  je_ut_new_dawn_pressure_points_bar: "Druck"
  je_ut_new_dawn_pressure_points_bar_desc: "Druck: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/100)"
+ je_ut_new_dawn_high_pressure_mod: "Hoher Druck"
+ je_ut_new_dawn_very_high_pressure_mod: "Sehr hoher Druck"
 
  ut_new_dawn_pressure_status_good: "[concept_ut_nd_pressure]: #g Niedrig#!"
  ut_new_dawn_pressure_status_neutral: "[concept_ut_nd_pressure]: Neutral"
@@ -1015,7 +1018,7 @@
  ut_nd_autocrat_progress_from_opposing_laws: "[concept_ut_nd_core_laws] einer [Concept('concept_ut_nd_stance_autocrat', 'gegnerischen Ideologie')] #tooltippable #tooltip:[ROOT.GetCountry.GetTooltipTag],ut_nd_autocrat_progress_from_opposing_laws_tt beschlossen#!#!"
  ut_nd_autocrat_progress_from_opposing_laws_tt: "Starker Widerspruch: $ut_nd_core_laws_communist$\nLeichter Widerspruch: $ut_nd_core_laws_democrat$"
  ut_nd_autocrat_progress_from_legitimacy: "[concept_legitimacy] von [concept_ut_nd_autocrat_characters] [concept_ruler]"
- ut_nd_autocrat_progress_from_movements: "[concept_political_movement_support] von #bold autokratische#! [Concept('concept_political_movement','$concept_political_movements$')]"
+ ut_nd_autocrat_progress_from_movements: "[concept_political_movement_support] von #bold autokratischen#! [Concept('concept_political_movement','$concept_political_movements$')]"
  ut_nd_autocrat_progress_from_focus: "Autokratischer Fokus"
  ut_nd_autocrat_progress_from_events: "Ereignisse und andere Effekte"
  concept_ut_nd_autocrat_characters: "Autokratische Charaktere"
@@ -1325,6 +1328,9 @@
 
  ut_communist_enact_law_variants: "Gesetz-Varianten erlassen"
  ut_communist_enact_law_variants_desc: "Erlaubt den Erlass besonderer Gesetzesvarianten, die auf [concept_ut_nd_communist_core] Pfad zugeschnitten sind, um die Bedürfnisse und Werte der Bevölkerung besser zu erfüllen."
+ ut_communist_factory_councils: "Fabrikräte einrichten"
+ ut_communist_factory_councils_desc: "Richtet Fabrikräte ein, um Arbeitern eine größere Rolle am Arbeitsplatz zu geben."
+ ut_communist_factory_councils_communist_leader_tt: "Der [concept_ruler] oder [concept_leader] der Gewerkschaften gehört zu den [concept_ut_nd_communist_characters]"
 
  ut_democrat_enact_law_variants: "Gesetz-Varianten erlassen"
  ut_democrat_enact_law_variants_desc: "Erlaubt den Erlass besonderer Gesetzesvarianten, die auf [concept_ut_nd_democrat_core] Pfad zugeschnitten sind, um die Bedürfnisse und Werte der Bevölkerung besser zu erfüllen."
@@ -1577,7 +1583,6 @@
  ut_humiliate_power_bloc_goal_proposal_declined_desc: "[TARGET_COUNTRY.GetName] hat die Demütigungsforderung abgelehnt."
  ut_humiliate_power_bloc_goal_proposal_notification_name: "Machtblock-Anführer demütigen - Vorschlag"
  ut_humiliate_power_bloc_goal_proposal_notification_desc: "Ein Vorschlag, [TARGET_COUNTRY.GetName] zu demütigen und zur Auflösung seines Machtblocks zu zwingen, wurde gesendet."
- ut_humiliate_power_bloc_goal_tt: "Zwingt [TARGET_COUNTRY.GetName] dazu, seinen Machtblock aufzulösen.\nDas Land wird deinem Machtblock beitreten, um den eigenen aufzulösen, wird deinen jedoch wahrscheinlich später wieder verlassen."
  ut_humiliate_power_bloc_goal_desc: "Zwinge einen [Concept('concept_humiliation', 'gedemütigten')] Anführer eines rivalisierenden Machtblocks, seinen Machtblock aufzulösen. Ein [Concept('concept_humiliation', 'gedemütigtes')] Land gibt zudem wahrscheinlich seinen [concept_ut_nd_path_to_utopia] auf."
  ut_research_agreement: "Forschungsbündnis"
  ut_research_agreement_desc: "Beide Länder vereinbaren, Forschung und Technologie zu teilen, um ihre maximalen [concept_innovation] Fähigkeiten erheblich zu steigern."
@@ -2227,6 +2232,7 @@
 
  pm_truck_production: "LKW-Produktion"
  pm_modern_automobiles: "Moderne Automobile"
+ pm_modern_automobiles_2: "Moderne Automobile 2"
 
  pm_heavy_machinery_buildings: "Kran- und Baggerbau"
 
@@ -2273,6 +2279,7 @@
  ut_pm_plantations_individual_logistics_era_6: "LKW-Transport"
  ut_pm_plantations_individual_logistics_era_7: "LKW-Transport"
  ut_pm_plantations_connected_logistics: "Vernetzter Transport"
+ ut_pm_plantations_connected_logistics_minor: "Vernetzter Transport"
 
  ut_pm_research_department: "Institut für Sozialwissenschaften"
  ut_pm_research_department_principle_movement: "Internationales Wissenschafts-Institut"
@@ -2586,6 +2593,7 @@
  smart_irrigation_building_vineyard: "Intelligente Bewässerung"
  smart_irrigation_building_coffee_plantation: "Intelligente Bewässerung"
  smart_irrigation_building_cotton_plantation: "Intelligente Bewässerung"
+ smart_irrigation_building_dye_plantation: "Intelligente Bewässerung"
  smart_irrigation_building_opium_plantation: "Intelligente Bewässerung"
 
  agricultural_mechanization: "Schwere Traktoren"

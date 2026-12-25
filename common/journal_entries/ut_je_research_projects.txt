@@ -113,7 +113,7 @@ ut_je_ut_research_nuclear_weapons = {
 			custom_tooltip = {
 				text = ut_je_ut_research_nuclear_weapons_goal
 				scope:journal_entry = {
-					"scripted_bar_progress(ut_research_nuclear_weapons_progress_bar)" >= 100
+					"scripted_bar_progress(ut_research_nuclear_weapons_progress_bar)" >= 500
 				}
 			}
 			any_scope_building = {

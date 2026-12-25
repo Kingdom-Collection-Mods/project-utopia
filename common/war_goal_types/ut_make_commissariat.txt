@@ -35,6 +35,10 @@ ut_make_commissariat = {
 	}
 
 	valid = {
+		country_rank >= rank_value:great_power
+		scope:target_country = {
+			country_rank <= rank_value:major_power
+		}
 		# trigger in addition to some basic validation code-side
 		# scopes: root = holder, creator_country, diplomatic_play, target_country, target_state, stakeholder, target_region, article_options
 	}
@@ -44,7 +48,7 @@ ut_make_commissariat = {
 
 		add = {
 			desc = "MANEUVERS_BASE_VALUE"
-			value = 10
+			value = 20
 		}
 
 		scope:target_country = {
@@ -66,6 +70,8 @@ ut_make_commissariat = {
 		scope:target_country = {
 			add = country_infamy_value
 		}
+
+		multiply = 1.25
 
 		multiply = {
 			desc = "INFAMY_FROM_LOYAL_SUBJECT"

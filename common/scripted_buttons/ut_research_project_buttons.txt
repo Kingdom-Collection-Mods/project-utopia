@@ -12,6 +12,7 @@
 		produced_bureaucracy > 500
 		has_variable = ut_research_institute_found_done
 		has_technology_researched = nuclear_power_research
+		has_technology_researched = ut_military_complex
 		any_scope_state = {
 			is_incorporated = yes
 			is_split_state = no
@@ -64,12 +65,17 @@ ut_research_projects_nuclear_weapons_button = {
 	}
 
 	possible = {
-		has_technology_researched = nuclear_power
+		has_technology_researched = nuclear_power_research
 		NOT = { has_technology_researched = ut_anti_tank_guided_two }
 		NOT = { has_journal_entry = ut_je_ut_research_nuclear_weapons }
 		has_variable = ut_research_institute_found_done
-		any_scope_building = {
-			is_building_type = building_ut_research_institute
+		has_building = building_ut_research_institute
+		trigger_if = {
+			limit = {
+				is_ai = yes
+			}
+			has_technology_researched = nuclear_power
+			has_technology_researched = ut_armored_infantry #todo ai doesn't build nuclear power plants
 		}
 	}
 
@@ -99,12 +105,10 @@ ut_research_projects_high_tech_computers_button = {
 	}
 
 	possible = {
-		has_technology_researched = electronics
+		NOT = { has_technology_researched = high_tech_computers }
+		has_technology_researched = computers
 		NOT = { has_variable = ut_research_high_tech_computers_var }
 		NOT = { has_journal_entry = ut_je_ut_research_high_tech_computers_research }
-		produced_bureaucracy > 500
-		has_variable = ut_research_institute_found_done
-		has_technology_researched = computers
 		any_scope_state = {
 			is_incorporated = yes
 			is_split_state = no
