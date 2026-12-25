@@ -720,7 +720,7 @@ pm_heavy_machinery_engines = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_heavy_machinery_add = 6
+			goods_input_heavy_machinery_add = 5
 			goods_input_steel_add = 50
 			goods_input_oil_add = 50
 			
@@ -795,7 +795,7 @@ pm_computers_engines = {
 			goods_input_steel_add = 50
 			goods_input_oil_add = 30
 			goods_input_electronics_add = 10
-			goods_input_computers_add = 5
+			goods_input_computers_add = 3
 			goods_input_software_add = 3
 			goods_input_electricity_add = 20
 			
